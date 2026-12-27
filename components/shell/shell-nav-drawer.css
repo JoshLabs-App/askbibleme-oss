@@ -1,0 +1,174 @@
+/** 左上用户菜单 — 对齐 App `ShellNavDrawer` 羊皮卷底 */
+
+.shell-nav-drawer-row {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.shell-nav-drawer-row:hover {
+  background: rgb(var(--ab-c-cream-100-rgb) / 0.72);
+}
+
+.shell-nav-drawer-row:active {
+  background: rgb(var(--ab-c-cream-100-rgb) / 0.85);
+}
+
+.shell-nav-drawer-row-text {
+  font-size: calc(16px * var(--app-text-scale, 1));
+  line-height: 1.375;
+  color: var(--ab-ink-body);
+}
+
+.shell-nav-drawer-row-detail {
+  margin-top: 2px;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  line-height: 1.42;
+  color: color-mix(in srgb, var(--ab-ink-body) 55%, transparent);
+}
+
+.shell-nav-drawer-row-stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.member-reading-sync-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(var(--ab-c-ink-900-rgb) / 0.42);
+  padding: 12px;
+  padding-top: max(24px, var(--askbible-safe-top));
+  padding-bottom: max(12px, var(--askbible-safe-bottom));
+}
+
+.member-reading-sync-sheet-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: min(78cqh, 560px);
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid rgb(var(--ab-c-amber-800-rgb) / 0.18);
+  background: rgb(var(--ab-c-cream-100-rgb) / 0.98);
+  box-shadow: 0 12px 40px rgb(var(--ab-c-black-rgb) / 0.18);
+}
+
+.member-reading-sync-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgb(var(--ab-c-umber-700-rgb) / 0.12);
+}
+
+.member-reading-sync-sheet-title {
+  margin: 0;
+  font-size: calc(16px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.member-reading-sync-sheet-close {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  font-size: calc(13px * var(--app-text-scale, 1));
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 72%, transparent);
+  cursor: pointer;
+}
+
+.member-reading-sync-sheet-meta {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgb(var(--ab-c-umber-700-rgb) / 0.08);
+}
+
+.member-reading-sync-sheet-meta-label {
+  margin: 0;
+  font-size: calc(11px * var(--app-text-scale, 1));
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 58%, transparent);
+}
+
+.member-reading-sync-sheet-meta-value {
+  margin: 4px 0 0;
+  font-size: calc(14px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink-body);
+}
+
+.member-reading-sync-sheet-meta-error {
+  margin: 6px 0 0;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  line-height: 1.42;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 72%, transparent);
+}
+
+.member-reading-sync-sheet-hint {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 68%, transparent);
+}
+
+.member-reading-sync-sheet-actions {
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgb(var(--ab-c-umber-700-rgb) / 0.1);
+}
+
+.member-reading-sync-sheet-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: calc(13px * var(--app-text-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.member-reading-sync-sheet-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.member-reading-sync-sheet-btn--primary {
+  background: var(--ab-c-bark-700);
+  color: var(--ab-c-cream-100);
+}
+
+.dark .member-reading-sync-sheet-card {
+  background: rgb(var(--ab-c-bark-800-rgb) / 0.98);
+  border-color: rgb(var(--ab-c-tan-150-rgb) / 0.14);
+}
+
+.dark .member-reading-sync-sheet-title,
+.dark .member-reading-sync-sheet-meta-value {
+  color: var(--ab-c-cream-100);
+}
+
+.dark .member-reading-sync-sheet-close,
+.dark .member-reading-sync-sheet-meta-label,
+.dark .member-reading-sync-sheet-hint,
+.dark .member-reading-sync-sheet-meta-error {
+  color: rgb(var(--ab-c-cream-100-rgb) / 0.62);
+}
+
+.dark .member-reading-sync-sheet-btn--primary {
+  background: rgb(var(--ab-c-tan-150-rgb) / 0.22);
+  color: var(--ab-c-cream-100);
+}

@@ -1,0 +1,412 @@
+/* 用户菜单底部弹卡（D-291，O-55 方案 B，components/shell/ShellUserSheetContent.tsx）
+   只用语义令牌，浅深色自动跟随。 */
+
+.shell-user-avatar-initial {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.shell-user-sheet {
+  position: absolute;
+  inset: auto 0 0 0;
+  max-height: calc(100cqh - var(--askbible-safe-top) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 auto;
+  max-width: 32rem;
+  padding: 0.5rem 1rem calc(var(--ab-native-chrome-clear, calc(max(1.25rem, var(--askbible-safe-bottom)) - 0.75rem)) + 0.75rem);
+  border-radius: 22px 22px 0 0;
+  background: var(--ab-surface);
+  color: var(--ab-ink);
+  box-shadow: 0 -6px 24px color-mix(in srgb, var(--ab-ink) 18%, transparent);
+}
+
+.shell-user-sheet__grab {
+  width: 38px;
+  height: 5px;
+  margin: 0 auto 0.75rem;
+  border-radius: 3px;
+  background: var(--ab-border);
+}
+
+.shell-user-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.shell-user-sheet__account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ab-surface-elevated);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shell-user-sheet__account[aria-disabled="true"] {
+  cursor: default;
+}
+
+.shell-user-sheet__signin {
+  width: 100%;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ab-logo-gold);
+  color: var(--ab-surface);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell-user-sheet__avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--ab-logo-gold);
+  color: var(--ab-surface);
+}
+
+.shell-user-sheet__account-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.shell-user-sheet__account-text b {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell-user-sheet__account-text span {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--ab-ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell-user-sheet__seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ab-ink-secondary) 10%, transparent);
+}
+
+.shell-user-sheet__seg button {
+  flex: 1;
+  min-height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ab-ink-secondary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.shell-user-sheet__seg button.is-on {
+  background: var(--ab-surface-elevated);
+  color: var(--ab-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ab-ink) 14%, transparent);
+}
+
+.shell-user-sheet__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.shell-user-sheet__tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ab-surface-elevated);
+  color: var(--ab-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 奇数格时最后一格占满一行 */
+.shell-user-sheet__tile:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+.shell-user-sheet__tile small {
+  font-size: 11px;
+  color: var(--ab-ink-muted);
+}
+
+.shell-user-sheet__tile b {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell-user-sheet__list {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ab-surface-elevated);
+}
+
+.shell-user-sheet__list > .h-1 {
+  display: none;
+}
+
+.shell-user-sheet__row,
+.shell-user-sheet__list .shell-nav-drawer-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.875rem;
+  border: 0;
+  border-top: 0.5px solid var(--ab-hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ab-ink);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shell-user-sheet__list > :first-child,
+.shell-user-sheet__list > .h-1 + * {
+  border-top: 0;
+}
+
+.shell-user-sheet__list .shell-nav-drawer-row-text {
+  color: inherit;
+  font-size: inherit;
+}
+
+.shell-user-sheet__row-detail,
+.shell-user-sheet__list .shell-nav-drawer-row-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 0;
+  font-size: 13px;
+  text-align: right;
+  color: var(--ab-ink-muted);
+}
+
+.shell-user-sheet__check {
+  color: var(--ab-accent);
+}
+
+.shell-user-sheet__subhead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+}
+
+.shell-user-sheet__subhead strong {
+  font-size: 16px;
+}
+
+.shell-user-sheet__back {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink);
+  cursor: pointer;
+}
+
+.shell-user-sheet__link {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 探索页「设置」卡下面那行小字：版本 · 更新时间，登录后带注销账号 */
+.shell-user-sheet__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  margin: -0.25rem 0 0;
+  padding: 0 0.875rem;
+  color: var(--ab-ink-muted);
+  font-size: 12px;
+}
+
+.shell-user-sheet__foot button {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shell-user-sheet__version-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  background: var(--ab-surface-elevated);
+}
+
+.shell-user-sheet__version-meta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shell-user-sheet__version-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.shell-user-sheet__version-time {
+  font-size: 12px;
+  color: var(--ab-ink-muted);
+}
+
+.shell-user-sheet__version-hint {
+  font-size: 12px;
+  color: var(--ab-accent-ink);
+}
+
+.shell-user-sheet__update-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border-strong);
+  background: var(--ab-accent-soft);
+  color: var(--ab-accent-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell-user-sheet__update-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.shell-user-sheet__reminder-row {
+  cursor: default;
+}
+
+.shell-user-sheet__reminder-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shell-user-sheet__badge {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--ab-ink-secondary) 12%, transparent);
+  color: var(--ab-ink-muted);
+}
+
+.shell-user-sheet__badge.is-on {
+  background: var(--ab-accent-soft);
+  color: var(--ab-accent-ink);
+}
+
+.shell-user-sheet__time-input {
+  border: 1px solid var(--ab-hairline);
+  border-radius: 8px;
+  padding: 0.2rem 0.45rem;
+  background: var(--ab-surface);
+  color: var(--ab-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 圣经页右上角设置卡片里的三项（part="prefs"）：字号点按轮换 · 译本 · 语言 */
+.shell-user-sheet__mini-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.shell-user-sheet__mini-pill {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(var(--ab-c-umber-500-rgb) / 0.07);
+  color: var(--ab-ink-tertiary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* 嵌在阅读设置卡（Aa）里：两颗并排，样式同卡里其它按钮 */
+.read-bible-settings-sheet .shell-user-sheet__mini-pills {
+  flex-direction: row;
+  gap: 6px;
+}
+.read-bible-settings-sheet .shell-user-sheet__mini-pill {
+  flex: 1 1 0;
+  height: 32px;
+  border: 1px solid var(--ab-read-control-border);
+  border-radius: 8px;
+  background: var(--ab-read-control-fill);
+  color: var(--ab-ink);
+  text-align: center;
+}

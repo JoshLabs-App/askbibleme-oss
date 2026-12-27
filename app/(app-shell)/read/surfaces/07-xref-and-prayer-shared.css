@@ -1,0 +1,225 @@
+/* 经文交叉引用：节号即入口 */
+button.read-chapter-verse-num {
+  display: inline;
+  margin: 0;
+  margin-right: 0.5ch;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.84em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 72%, transparent);
+  cursor: pointer;
+}
+
+button.read-chapter-verse-inline-num {
+  position: relative;
+  top: -0.28em;
+  display: inline-block;
+  margin: -0.28em 0.06em -0.28em -0.16em;
+  padding: 0.24em 0.2em;
+  border: none;
+  border-radius: 0.25rem;
+  background: transparent;
+  font: inherit;
+  font-size: 0.76em;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button.read-chapter-verse-num--xref:hover,
+button.read-chapter-verse-inline-num--xref:hover {
+  color: var(--ab-c-amber-600);
+}
+
+.dark button.read-chapter-verse-num--xref:hover,
+.dark button.read-chapter-verse-inline-num--xref:hover {
+  color: var(--ab-logo-gold);
+}
+
+.dark button.read-chapter-verse-num {
+  color: color-mix(in srgb, var(--ab-c-cream-200) 72%, transparent);
+}
+
+/* 有交叉引用的节号：琥珀色强调（对齐 iOS/Android verseNum，弱于整节书签底） */
+.read-chapter-verse-num--xref,
+button.read-chapter-verse-num--xref,
+.read-chapter-verse-inline-num--xref,
+button.read-chapter-verse-inline-num--xref {
+  color: color-mix(in srgb, var(--ab-c-amber-600) 88%, var(--ab-c-amber-800));
+}
+
+.dark .read-chapter-verse-num--xref,
+.dark button.read-chapter-verse-num--xref,
+.dark .read-chapter-verse-inline-num--xref,
+.dark button.read-chapter-verse-inline-num--xref {
+  color: var(--ab-logo-gold);
+}
+
+.read-chapter-xref-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ab-c-ink-900) 28%, transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.read-chapter-xref-sheet-backdrop--open {
+  opacity: 1;
+}
+
+.read-chapter-xref-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 28rem);
+  max-height: min(78cqh, 28rem);
+  overflow: hidden;
+  margin: 0 0 max(0.75rem, var(--askbible-safe-bottom));
+  padding: 1rem 1.1rem 0;
+  border-radius: 1rem 1rem 0.65rem 0.65rem;
+  border: 1px solid var(--parchment-control-border, var(--ab-read-control-border));
+  color: var(--ab-c-ink-900);
+  box-shadow: 0 -8px 32px color-mix(in srgb, var(--ab-c-ink-900) 18%, transparent);
+  transform: translateY(12px);
+  transition: transform 0.22s ease;
+}
+
+.dark .read-chapter-xref-sheet {
+  border-color: var(--parchment-control-border, var(--ab-read-control-border));
+  color: var(--ab-c-cream-100);
+}
+
+.read-chapter-xref-sheet--open {
+  transform: translateY(0);
+}
+
+.read-chapter-xref-sheet-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.read-chapter-xref-sheet-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1.1rem;
+  margin-right: -0.15rem;
+  padding-right: 0.15rem;
+}
+
+.read-chapter-xref-sheet-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.read-chapter-xref-sheet-close {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+}
+
+.read-chapter-xref-sheet-section + .read-chapter-xref-sheet-section {
+  margin-top: 0.85rem;
+}
+
+.read-chapter-xref-sheet-section-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 52%, transparent);
+  margin-bottom: 0.4rem;
+}
+
+.read-chapter-xref-sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.read-chapter-xref-sheet-list li + li {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ab-c-umber-500) 12%, transparent);
+}
+
+.read-chapter-xref-sheet-snippet {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 450;
+  line-height: 1.48;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.read-chapter-xref-sheet-snippet--loading {
+  color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.read-chapter-xref-sheet-link {
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: color-mix(in srgb, var(--ab-c-amber-800) 92%, currentColor);
+}
+
+.read-chapter-xref-sheet-link:hover,
+.read-chapter-xref-sheet-link:focus-visible {
+  text-decoration: none;
+}
+
+.dark .read-chapter-xref-sheet-link {
+  color: color-mix(in srgb, var(--ab-c-tan-150) 88%, currentColor);
+}
+
+.read-chapter-xref-sheet-empty {
+  font-size: 0.88rem;
+  color: color-mix(in srgb, currentColor 58%, transparent);
+}
+
+/* 圣经首页：轮播经文与羊皮卷主色对齐（覆盖 Rotator 内 text-ink） */
+.read-bible-read-home-verse blockquote p,
+.read-bible-read-home-verse blockquote footer {
+  color: color-mix(in srgb, var(--ab-c-ink-900) 94%, transparent);
+}
+
+.dark .read-bible-read-home-verse blockquote p,
+.dark .read-bible-read-home-verse blockquote footer {
+  color: color-mix(in srgb, var(--ab-c-paper-50) 90%, transparent);
+}
+
+/* ── 祷告 /prayer：与读经共用羊皮卷与版式变量 ── */
+.prayer-on-parchment {
+  --prayer-line: color-mix(in srgb, currentColor 15%, transparent);
+  --prayer-line-emphasis: color-mix(in srgb, currentColor 24%, transparent);
+  color: color-mix(in srgb, var(--ab-c-ink-900) 94%, transparent);
+}
+
+.dark .prayer-on-parchment {
+  color: color-mix(in srgb, var(--ab-c-cream-100) 94%, transparent);
+  --prayer-line: color-mix(in srgb, var(--ab-c-cream-100) 14%, transparent);
+  --prayer-line-emphasis: color-mix(in srgb, var(--ab-c-cream-100) 22%, transparent);
+}
+
+/* 横线：兄弟分隔、顶/底边 */
+
+/* 竖线：引用、提示 */

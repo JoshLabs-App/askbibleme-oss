@@ -1,0 +1,473 @@
+/* 读经规划页局部配色：明暗两套（暗色下深棕字压深底看不清，2026-12-02） */
+:root {
+  --rp-ink-rgb: var(--ab-c-bark-850-rgb);
+  --rp-brown-rgb: 77 53 34;
+  --rp-card-rgb: var(--ab-c-paper-50-rgb);
+  --rp-selected-rgb: 255 236 191;
+}
+
+html.dark {
+  --rp-ink-rgb: 244 235 225;
+  --rp-brown-rgb: 216 200 180;
+  --rp-card-rgb: 44 36 29;
+  --rp-selected-rgb: 82 60 26;
+}
+
+.reading-planner-flow {
+  min-height: 100%;
+  background: transparent;
+}
+
+.reading-planner-flow__inner {
+  margin-inline: auto;
+  display: flex;
+  min-height: 100%;
+  max-width: 32rem;
+  flex-direction: column;
+  padding: calc(var(--askbible-safe-top) + 1rem) 1.25rem max(1rem, var(--askbible-safe-bottom));
+}
+
+.reading-planner-flow__header {
+  padding-top: 0.375rem;
+}
+
+.reading-planner-flow__top-actions {
+  display: flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reading-planner-flow__top-side {
+  width: 2.75rem;
+}
+
+.reading-planner-flow__back,
+.reading-planner-flow__skip {
+  border: 0;
+  background: transparent;
+  padding: 0.25rem;
+  font-size: 1.0625rem;
+  color: rgb(var(--rp-brown-rgb) / 0.88);
+}
+
+.reading-planner-flow__back {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.reading-planner-flow__brand {
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgb(var(--rp-brown-rgb));
+}
+
+.reading-planner-flow__brand-line {
+  margin: 0.5rem auto 0;
+  height: 1px;
+  width: 5.375rem;
+  background: rgb(var(--ab-c-gold-rgb) / 0.62);
+}
+
+.reading-planner-flow__progress {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: rgb(var(--rp-brown-rgb) / 0.76);
+}
+
+.reading-planner-flow__dots {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.reading-planner-flow__dot {
+  height: 5px;
+  width: 1.5rem;
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-gold-rgb) / 0.28);
+}
+
+.reading-planner-flow__dot--active {
+  background: var(--ab-c-gold);
+}
+
+.reading-planner-flow__content {
+  flex: 1;
+  margin-top: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.reading-planner-flow__footer {
+  padding-top: 0.5rem;
+  padding-bottom: 0.375rem;
+}
+
+.reading-planner-flow__primary {
+  display: inline-flex;
+  min-height: 3.375rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9999px;
+  padding-inline: 1.125rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  /* 金底配深字（白字只有 1.8:1，O-45，2026-12-02）；金底明暗不变，字也不随主题变 */
+  color: var(--ab-c-ink-900);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.reading-planner-flow__primary:disabled {
+  opacity: 0.45;
+}
+
+.reading-planner-flow__primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.reading-planner-flow__secondary {
+  display: block;
+  margin-top: 0.875rem;
+  text-align: center;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--rp-brown-rgb) / 0.72);
+  text-decoration: underline;
+}
+
+.reading-planner-title {
+  text-align: center;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgb(var(--rp-ink-rgb));
+}
+
+.reading-planner-title--step2 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.reading-planner-subtitle {
+  margin-top: 0.375rem;
+  padding-inline: 0.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  color: rgb(var(--rp-ink-rgb) / 0.74);
+}
+
+.reading-planner-card-list {
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.reading-planner-card {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 1.125rem;
+  border: 1px solid rgb(var(--ab-c-amber-800-rgb) / 0.2);
+  background: rgb(var(--rp-card-rgb) / 0.88);
+  padding: 0.75rem;
+}
+
+.reading-planner-card__icon {
+  display: inline-flex;
+  width: 2.375rem;
+  height: 2.375rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6875rem;
+  background: rgb(var(--ab-c-gold-rgb) / 0.16);
+}
+
+.reading-planner-card__title {
+  font-size: 1rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  color: rgb(var(--rp-ink-rgb));
+}
+
+.reading-planner-card__desc {
+  margin-top: 0.1875rem;
+  white-space: pre-line;
+  font-size: 0.875rem;
+  line-height: 1.3125rem;
+  color: rgb(var(--rp-ink-rgb) / 0.76);
+}
+
+.reading-planner-learn-more {
+  display: block;
+  margin-top: 0.875rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: rgb(var(--rp-brown-rgb) / 0.82);
+  text-decoration: underline;
+}
+
+.reading-planner-section {
+  margin-top: 1rem;
+}
+
+.reading-planner-section--muted {
+  margin-top: 1.125rem;
+}
+
+.reading-planner-section-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--ab-c-gold);
+}
+
+.reading-planner-section-label--muted {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgb(var(--rp-brown-rgb) / 0.55);
+}
+
+.reading-planner-pace-list {
+  margin-top: 0.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.reading-planner-pace-card {
+  position: relative;
+  width: 100%;
+  border-radius: 1.125rem;
+  border: 1px solid rgb(var(--ab-c-amber-800-rgb) / 0.2);
+  background: rgb(var(--rp-card-rgb) / 0.92);
+  padding: 0.875rem 2.75rem 0.875rem 0.875rem;
+  text-align: left;
+}
+
+.reading-planner-pace-card--selected {
+  border-width: 2px;
+  border-color: rgb(var(--ab-c-gold-rgb) / 0.92);
+  background: rgb(var(--rp-selected-rgb) / 0.94);
+}
+
+.reading-planner-pace-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reading-planner-pace-card__title {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: rgb(var(--rp-ink-rgb));
+}
+
+.reading-planner-pace-card__badge {
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-gold-rgb) / 0.22);
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: rgb(var(--rp-brown-rgb) / 0.88);
+}
+
+.reading-planner-pace-card__body {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: rgb(var(--rp-ink-rgb) / 0.8);
+}
+
+.reading-planner-pace-card__reference {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: rgb(var(--rp-brown-rgb) / 0.72);
+  text-decoration: underline;
+}
+
+.reading-planner-pace-card__check {
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.reading-planner-other {
+  margin-top: 1.25rem;
+  border-top: 1px solid rgb(var(--ab-c-amber-800-rgb) / 0.18);
+  padding-top: 0.875rem;
+}
+
+.reading-planner-other__toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--rp-brown-rgb) / 0.78);
+  text-align: left;
+}
+
+.reading-planner-other__hint {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: rgb(var(--rp-brown-rgb) / 0.58);
+}
+
+.reading-planner-other__list {
+  margin: 0.625rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.reading-planner-other__row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--ab-c-amber-800-rgb) / 0.14);
+  background: rgb(var(--rp-card-rgb) / 0.55);
+  padding: 0.625rem;
+  text-align: left;
+}
+
+.reading-planner-other__row--selected {
+  border-color: rgb(var(--ab-c-gold-rgb) / 0.65);
+  background: rgb(var(--rp-selected-rgb) / 0.4);
+}
+
+.reading-planner-other__row-text {
+  flex: 1;
+}
+
+.reading-planner-other__row-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(var(--rp-ink-rgb) / 0.88);
+}
+
+.reading-planner-other__row-meta {
+  margin-top: 0.125rem;
+  font-size: 0.6875rem;
+  color: rgb(var(--rp-brown-rgb) / 0.55);
+}
+
+.reading-planner-other__row-blurb {
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: rgb(var(--rp-brown-rgb) / 0.58);
+}
+
+.reading-planner-start-day {
+  margin-top: 0.75rem;
+  border-top: 1px solid rgb(var(--ab-c-amber-800-rgb) / 0.14);
+  padding-top: 0.875rem;
+}
+
+.reading-planner-start-day__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(var(--rp-ink-rgb));
+}
+
+.reading-planner-start-day__hint {
+  margin-top: 0.375rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: rgb(var(--rp-brown-rgb) / 0.58);
+}
+
+.reading-planner-start-day__row {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+.reading-planner-start-day__step {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--ab-c-amber-800-rgb) / 0.2);
+  background: rgb(var(--rp-card-rgb) / 0.92);
+}
+
+.reading-planner-start-day__step:disabled {
+  opacity: 0.4;
+}
+
+.reading-planner-start-day__value {
+  display: flex;
+  min-width: 7.5rem;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.reading-planner-start-day__prefix {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--rp-brown-rgb) / 0.58);
+}
+
+.reading-planner-start-day__input {
+  min-width: 2.75rem;
+  border: 0;
+  border-bottom: 2px solid rgb(var(--ab-c-gold-rgb) / 0.7);
+  background: transparent;
+  padding: 0.125rem 0.375rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgb(var(--rp-ink-rgb));
+}
+
+/* 暗色：第二页的弱化小标题、说明与「建议起步」徽章在暗底上只有 3.7–4.5:1，提亮（2026-12-02） */
+html.dark .reading-planner-section-label--muted,
+html.dark .reading-planner-other__hint,
+html.dark .reading-planner-other__row-meta,
+html.dark .reading-planner-other__row-blurb,
+html.dark .reading-planner-start-day__hint,
+html.dark .reading-planner-start-day__prefix,
+html.dark .reading-planner-pace-card__reference {
+  color: rgb(var(--rp-brown-rgb) / 0.78);
+}
+
+html.dark .reading-planner-pace-card__badge {
+  color: rgb(var(--rp-ink-rgb));
+}

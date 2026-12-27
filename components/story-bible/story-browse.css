@@ -1,0 +1,467 @@
+/* 故事版圣经的长卷、书架和书页（D-533）：只用 app/tokens.css 语义令牌 */
+.story-page {
+  color: var(--ab-ink);
+  font-family: var(--ab-font-sans);
+}
+
+.story-page-head {
+  padding-top: 14px;
+}
+
+.story-page-head h1 {
+  margin: 0;
+  font-family: var(--ab-font-serif);
+  font-size: calc(27px * var(--app-text-scale, 1));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.story-page-head p {
+  margin: 3px 0 0;
+  color: var(--ab-ink-muted);
+  font-size: calc(14px * var(--app-text-scale, 1));
+}
+
+.story-resume {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--ab-radius-card);
+  background: var(--ab-ink);
+  color: var(--ab-bg-site);
+  text-align: left;
+  cursor: pointer;
+}
+
+.story-resume-play {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--ab-bg-site);
+  color: var(--ab-ink);
+}
+
+.story-resume-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.story-resume-text > span:first-child {
+  color: color-mix(in srgb, var(--ab-bg-site) 80%, transparent);
+  font-size: calc(13px * var(--app-text-scale, 1));
+}
+
+.story-resume-text strong {
+  overflow: hidden;
+  font-family: var(--ab-font-serif);
+  font-size: calc(20px * var(--app-text-scale, 1));
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.story-resume-bar {
+  height: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ab-bg-site) 22%, transparent);
+}
+
+.story-resume-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ab-c-amber-300);
+  transform-origin: left;
+}
+
+.story-views {
+  display: flex;
+  gap: 22px;
+  margin: 18px 0 12px;
+  border-bottom: 1px solid var(--ab-hairline);
+}
+
+.story-views button {
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ab-ink-muted);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  cursor: pointer;
+}
+
+.story-views button[aria-pressed="true"] {
+  border-color: var(--ab-accent-ink);
+  color: var(--ab-ink);
+  font-weight: 600;
+}
+
+/* 长卷：左边一条线从起初连到末了 */
+.story-eras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-era {
+  position: relative;
+  padding-left: 26px;
+}
+
+.story-era::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 2px;
+  background: var(--ab-hairline);
+  content: "";
+}
+
+.story-era:first-child::before {
+  top: 32px;
+}
+
+.story-era:last-child::before {
+  bottom: auto;
+  height: 32px;
+}
+
+.story-era::after {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ab-c-sand-500);
+  border-radius: 999px;
+  background: var(--ab-bg-site);
+  content: "";
+}
+
+.story-era[data-heard]::after {
+  border-color: var(--ab-accent-ink);
+}
+
+.story-era[data-heard="all"]::after {
+  background: var(--ab-accent-ink);
+}
+
+.story-era-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.story-era-head:disabled {
+  cursor: default;
+}
+
+.story-era-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.story-era-text strong {
+  font-family: var(--ab-font-serif);
+  font-size: calc(19px * var(--app-text-scale, 1));
+  line-height: 1.3;
+}
+
+.story-era-text span {
+  color: var(--ab-ink-muted);
+  font-size: calc(13px * var(--app-text-scale, 1));
+}
+
+.story-era-head img {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--ab-hairline);
+  object-fit: cover;
+}
+
+.story-era[data-empty]::after {
+  top: 16px;
+  border-color: var(--ab-border);
+}
+
+.story-era[data-empty]:first-child::before {
+  top: 22px;
+}
+
+.story-era[data-empty]:last-child::before {
+  height: 22px;
+}
+
+/* 还没录的段收成一行 */
+.story-era[data-empty] .story-era-head {
+  min-height: 44px;
+  padding: 0;
+}
+
+.story-era[data-empty] .story-era-text {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.story-era[data-empty] strong {
+  color: var(--ab-ink-secondary);
+  font-size: calc(16px * var(--app-text-scale, 1));
+  font-weight: 400;
+}
+
+.story-era-body {
+  padding: 2px 0 22px;
+}
+
+.story-era-body > img {
+  display: block;
+  width: 100%;
+  border-radius: var(--ab-radius-card);
+  background: var(--ab-hairline);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.story-era-books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.story-era-books a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ab-border);
+  border-radius: 999px;
+  color: var(--ab-ink);
+  font-size: calc(14.5px * var(--app-text-scale, 1));
+}
+
+.story-era-books a span {
+  color: var(--ab-ink-muted);
+  font-size: calc(12.5px * var(--app-text-scale, 1));
+}
+
+/* 长卷和书页里的章条：不套框，只用细线分开，章名用衬线 */
+.story-lines .story-row {
+  border-bottom: 1px solid var(--ab-hairline);
+}
+
+.story-lines .story-row-main {
+  padding-right: 4px;
+  padding-left: 0;
+}
+
+.story-lines .story-row-script {
+  border-left: 0;
+}
+
+.story-lines .story-row-bar {
+  right: 4px;
+  left: 48px;
+}
+
+.story-lines .story-row-text strong {
+  font-family: var(--ab-font-serif);
+  font-size: calc(17px * var(--app-text-scale, 1));
+}
+
+.story-row[data-heard] .story-row-play {
+  background: transparent;
+  color: var(--ab-ink-muted);
+}
+
+.story-row[data-heard] .story-row-text strong {
+  color: var(--ab-ink-secondary);
+}
+
+/* 书架 */
+.story-case {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 28px;
+  padding-top: 4px;
+}
+
+.story-case h2 {
+  margin: 0 0 8px;
+  color: var(--ab-ink-muted);
+  font-size: calc(13.5px * var(--app-text-scale, 1));
+  font-weight: 600;
+}
+
+.story-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 3px;
+}
+
+.story-spine {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  justify-content: center;
+  width: calc(var(--story-spine-w) * 1em);
+  min-height: 9.4em;
+  padding: 0.8em 0;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--story-spine) 84%, var(--ab-ink));
+  box-shadow: 0 4px 0 -1px var(--ab-c-tan-200);
+  color: var(--ab-bg-site);
+  font-family: var(--ab-font-serif);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  font-weight: 600;
+  line-height: 1;
+}
+
+.story-spine > span {
+  position: relative;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.story-spine > i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: color-mix(in srgb, var(--ab-ink) 30%, transparent);
+}
+
+.story-spine[data-empty] {
+  border: 1px dashed var(--ab-ink-faint);
+  background: transparent;
+  color: var(--ab-ink-muted);
+  font-weight: 400;
+}
+
+/* 书页 */
+.story-book-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.story-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ab-ink);
+  color: var(--ab-bg-site);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.story-jump {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.story-jump button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ab-surface);
+  color: var(--ab-ink);
+  font-size: calc(14px * var(--app-text-scale, 1));
+  cursor: pointer;
+}
+
+.story-jump button span {
+  color: var(--ab-ink-muted);
+}
+
+.story-part {
+  scroll-margin-top: 72px;
+}
+
+.story-part h2 {
+  margin: 0;
+  padding: 18px 0 4px;
+  color: var(--ab-ink-secondary);
+  font-family: var(--ab-font-serif);
+  font-size: calc(16px * var(--app-text-scale, 1));
+  font-weight: 700;
+}
+
+@container app (min-width: 900px) {
+  .read-bible-parchment-shell .read-bible-parchment-column.read-bible-parchment-column--story {
+    max-width: 1000px;
+  }
+
+  .explore-prose-page.story-page {
+    max-width: 1000px;
+  }
+
+  .story-page-head h1 {
+    font-size: calc(34px * var(--app-text-scale, 1));
+  }
+
+  .story-resume {
+    max-width: 520px;
+  }
+
+  .story-era-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0 28px;
+  }
+
+  .story-lines[data-cols] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+}

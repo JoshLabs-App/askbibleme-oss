@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AskBible 信仰平台 · 安静地，回到圣经</title>
+    <meta name="description" content="AskBible.me 信仰平台：汇聚寻到（读经）、听到（讲道）、查到（查经）、看到（3D 圣经地图）与唱到（诗歌）五款围绕圣经的纯净应用。" />
+    <link rel="canonical" href="https://askbible.me/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AskBible.me" />
+    <meta property="og:title" content="AskBible 信仰平台 · 安静地，回到圣经" />
+    <meta property="og:description" content="五款围绕圣经的纯净应用：寻到、听到、查到、看到与唱到。免费、零广告，一个通行证互通。" />
+    <meta property="og:url" content="https://askbible.me/" />
+    <meta property="og:image" content="https://askbible.me/hub-assets/icon-askbible.png" />
+    <link rel="icon" href="/hub-assets/icon-askbible.png" type="image/png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
+    <link rel="preload" as="image" href="/hub-assets/daily/bg-%%bg%%.webp" media="(max-width: 899px)" fetchpriority="high" />
+    <link rel="stylesheet" href="/hub-assets/hub.css?v=20261216e" />
+  </head>
+  <body class="hub-home">
+    <div class="hub-wrap">
+      <header class="hub-top">
+        <a class="hub-brand" href="/">
+          <svg width="24" height="24" viewBox="126 136 509 509" aria-hidden="true">
+            <path fill="currentColor" d="M 517.40625 144.195312 L 243.5625 144.195312 C 182.515625 144.195312 133.675781 193.03125 133.675781 254.082031 L 133.675781 604.671875 C 133.675781 623.855469 149.375 637.808594 166.816406 637.808594 L 517.40625 637.808594 C 578.453125 637.808594 627.292969 588.972656 627.292969 527.925781 L 627.292969 254.082031 C 627.292969 193.03125 578.453125 144.195312 517.40625 144.195312 Z M 308.097656 426.757812 C 288.910156 426.757812 273.214844 411.0625 273.214844 391.875 C 273.214844 372.6875 288.910156 356.988281 308.097656 356.988281 C 327.285156 356.988281 342.984375 372.6875 342.984375 391.875 C 342.984375 411.0625 327.285156 426.757812 308.097656 426.757812 Z M 449.378906 425.015625 C 430.195312 425.015625 414.496094 409.316406 414.496094 390.128906 C 414.496094 370.945312 430.195312 355.246094 449.378906 355.246094 C 468.566406 355.246094 484.265625 370.945312 484.265625 390.128906 C 484.265625 409.316406 468.566406 425.015625 449.378906 425.015625 Z" />
+          </svg>
+          <span data-i18n="brand">AskBible 信仰平台</span>
+        </a>
+        <div class="hub-langs" role="group" aria-label="Language">
+          <button type="button" class="hub-lang" data-lang="zh-CN" aria-pressed="true">简体</button>
+          <button type="button" class="hub-lang" data-lang="zh-TW" aria-pressed="false">繁體</button>
+          <button type="button" class="hub-lang" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- 手机首页：一段经文，五扇门（D-519）；宽屏仍是下面的三栏画廊。占位符由 src/index.js 写入当天内容 -->
+        <section class="hub-day" aria-label="AskBible">
+          <a class="hub-day-hero" data-day-link="xd" href="https://xd.askbible.me/web" style="--hub-day-bg: url(/hub-assets/daily/bg-%%bg%%.webp)">
+            <span class="hub-day-verse" data-day="verse">%%verse%%</span>
+            <span class="hub-day-ref" data-day="ref">%%ref%%</span>
+          </a>
+          <div class="hub-day-sheet">
+            <nav class="hub-five" aria-label="Applications">
+            <a href="https://xd.askbible.me/web"><img src="/hub-assets/icon-askbible.webp" width="50" height="50" alt="" /><b data-app-id="xd" data-app-field="verb">读圣经</b></a>
+            <a href="https://td.askbible.me/web/"><img src="/hub-assets/icon-tingdao.webp" width="50" height="50" alt="" /><b data-app-id="td" data-app-field="verb">听道</b></a>
+            <a href="https://cd.askbible.me/web/"><img src="/hub-assets/icon-chadao.webp" width="50" height="50" alt="" /><b data-app-id="cd" data-app-field="verb">查经</b></a>
+            <a href="https://kd.askbible.me/web"><img src="/hub-assets/icon-kandao.webp" width="50" height="50" alt="" /><b data-app-id="kd" data-app-field="verb">看地图</b></a>
+            <a href="https://sg.askbible.me/web/"><img src="/hub-assets/icon-tovcore.webp" width="50" height="50" alt="" /><b data-app-id="sg" data-app-field="verb">唱诗歌</b></a>
+            </nav>
+            <h2 class="hub-day-title" data-i18n="doors">今天这段经文，从五扇门走进去</h2>
+            <div class="hub-doors">
+              <a class="hub-door hub-door--kd" data-day-link="kd" href="https://kd.askbible.me/web" style="--hub-day-map: url(/hub-assets/daily/%%id%%.webp?v=2)"><span class="hub-door-app"><img src="/hub-assets/icon-kandao.webp" width="22" height="22" alt="" /><span data-app-id="kd" data-app-field="short">看到</span></span><span><b data-day="place">%%place%%</b><small data-day="placeBy"></small></span></a>
+              <a class="hub-door hub-door--td" data-day-link="td" href="https://td.askbible.me/web/"><span class="hub-door-app"><span data-app-id="td" data-app-field="short">听到</span></span><b data-day="td">%%td%%</b><small data-day="tdBy">%%tdBy%%</small></a>
+              <a class="hub-door hub-door--sg" data-day-link="sg" href="https://sg.askbible.me/web/"><span class="hub-door-app"><img src="/hub-assets/icon-tovcore.webp" width="22" height="22" alt="" /><span data-app-id="sg" data-app-field="short">唱到</span></span><b data-day="sg">%%sg%%</b><small data-day="sgBy"></small></a>
+              <a class="hub-door hub-door--cd" data-day-link="cd" href="https://cd.askbible.me/web/"><span class="hub-door-app"><img src="/hub-assets/icon-chadao.webp" width="22" height="22" alt="" /><span data-app-id="cd" data-app-field="short">查到</span></span><b data-day="cd">%%cd%%</b><small data-day="cdBy">%%cdBy%%</small></a>
+            </div>
+            <h2 class="hub-day-title" data-i18n="getApps">下载五款软件</h2>
+            <p class="hub-get-note" id="hub-get-note"></p>
+            <ul class="hub-get" id="hub-get"></ul>
+          </div>
+        </section>
+        <section class="hub-hero">
+          <p class="hub-eyebrow" data-i18n="eyebrow">ASKBIBLE.ME · 圣经与信仰应用矩阵</p>
+          <div class="hub-rule" aria-hidden="true"></div>
+          <h1 class="hub-title" data-i18n="title">安静地，回到圣经。</h1>
+          <p class="hub-sub" data-i18n="sub">五款围绕圣经的纯净应用，免费、零广告，一个通行证全部互通。</p>
+        </section>
+
+        <nav class="hub-picks" aria-label="Applications">
+          <button type="button" class="hub-pick" data-app="xd" aria-current="true">
+            <img src="/hub-assets/icon-askbible.webp" width="48" height="48" alt="" />
+            <span data-app-id="xd" data-app-field="short">寻到</span>
+          </button>
+          <button type="button" class="hub-pick" data-app="td" aria-current="false">
+            <img src="/hub-assets/icon-tingdao.webp" width="48" height="48" alt="" />
+            <span data-app-id="td" data-app-field="short">听到</span>
+          </button>
+          <button type="button" class="hub-pick" data-app="cd" aria-current="false">
+            <img src="/hub-assets/icon-chadao.webp" width="48" height="48" alt="" />
+            <span data-app-id="cd" data-app-field="short">查到</span>
+          </button>
+          <button type="button" class="hub-pick" data-app="kd" aria-current="false">
+            <img src="/hub-assets/icon-kandao.webp" width="48" height="48" alt="" />
+            <span data-app-id="kd" data-app-field="short">看到</span>
+          </button>
+          <button type="button" class="hub-pick" data-app="sg" aria-current="false">
+            <img src="/hub-assets/icon-tovcore.webp" width="48" height="48" alt="" />
+            <span data-app-id="sg" data-app-field="short">唱到</span>
+          </button>
+        </nav>
+
+        <section class="hub-stage">
+          <ul class="hub-items hub-items--left" aria-label="Applications">
+            <li class="hub-item" data-app="xd" aria-current="true">
+              <button type="button" class="hub-item-pick">
+                <img class="hub-item-icon" src="/hub-assets/icon-askbible.webp" width="44" height="44" alt="" />
+                <span class="hub-item-copy">
+                  <span class="hub-item-name" data-app-id="xd" data-app-field="name">寻到 · AskBible</span>
+                  <span class="hub-item-desc" data-app-id="xd" data-app-field="tag">安静读经、章节朗读、读经计划、人物馆与救赎全景。提供网页版、iPhone、iPad 与 Android。</span>
+                </span>
+              </button>
+              <a class="hub-item-intro" href="https://xd.askbible.me/" data-i18n="enterIntro">项目说明</a>
+            </li>
+            <li class="hub-item" data-app="td" aria-current="false">
+              <button type="button" class="hub-item-pick">
+                <img class="hub-item-icon" src="/hub-assets/icon-tingdao.webp" width="44" height="44" alt="" />
+                <span class="hub-item-copy">
+                  <span class="hub-item-name" data-app-id="td" data-app-field="name">听到 · Tingdao</span>
+                  <span class="hub-item-desc" data-app-id="td" data-app-field="tag">按圣经书卷编排的中文查经与主日讲道，可边听边看文字稿，支持后台与锁屏连播。</span>
+                </span>
+              </button>
+              <a class="hub-item-intro" href="https://td.askbible.me/" data-i18n="enterIntro">项目说明</a>
+            </li>
+            <li class="hub-item" data-app="cd" aria-current="false">
+              <button type="button" class="hub-item-pick">
+                <img class="hub-item-icon" src="/hub-assets/icon-chadao.webp" width="44" height="44" alt="" />
+                <span class="hub-item-copy">
+                  <span class="hub-item-name" data-app-id="cd" data-app-field="name">查到 · ChaDao</span>
+                  <span class="hub-item-desc" data-app-id="cd" data-app-field="tag">给小组长与个人使用的归纳法查经工具，一章一课：观察、解释、神学综合与应用。</span>
+                </span>
+              </button>
+              <a class="hub-item-intro" href="https://cd.askbible.me/" data-i18n="enterIntro">项目说明</a>
+            </li>
+          </ul>
+          <div class="hub-center">
+            <div class="hub-glow">
+              <div class="hub-phone">
+                <a class="hub-screen" id="hub-screen" href="https://xd.askbible.me/web">
+                  <img id="hub-poster" src="/hub-assets/screen-xd.webp?v=2" loading="lazy" width="390" height="844" alt="" decoding="async" />
+                </a>
+              </div>
+            </div>
+            <div class="hub-actions" id="hub-actions">
+              <a class="hub-btn-primary" href="https://xd.askbible.me/web"><span data-i18n="web">网页版</span></a>
+            </div>
+          </div>
+          <ul class="hub-items hub-items--right" aria-label="Applications">
+            <li class="hub-item" data-app="kd" aria-current="false">
+              <button type="button" class="hub-item-pick">
+                <img class="hub-item-icon" src="/hub-assets/icon-kandao.webp" width="44" height="44" alt="" />
+                <span class="hub-item-copy">
+                  <span class="hub-item-name" data-app-id="kd" data-app-field="name">看到 · SeeBible</span>
+                  <span class="hub-item-desc" data-app-id="kd" data-app-field="tag">真实 3D 圣地高程、全圣经 32 条历史路线与 7 大时代微缩实景，跟着经文走进现场。</span>
+                </span>
+              </button>
+              <a class="hub-item-intro" href="https://kd.askbible.me/" data-i18n="enterIntro">项目说明</a>
+            </li>
+            <li class="hub-item" data-app="sg" aria-current="false">
+              <button type="button" class="hub-item-pick">
+                <img class="hub-item-icon" src="/hub-assets/icon-tovcore.webp" width="44" height="44" alt="" />
+                <span class="hub-item-copy">
+                  <span class="hub-item-name" data-app-id="sg" data-app-field="name">唱到 · TovCore</span>
+                  <span class="hub-item-desc" data-app-id="sg" data-app-field="tag">像电影评级一样看一首诗歌的神学；精选电台、歌谱、专辑与主日诗歌推荐（兼容 tovcore.com）。</span>
+                </span>
+              </button>
+              <a class="hub-item-intro" href="https://sg.askbible.me/" data-i18n="enterIntro">项目说明</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="hub-passport">
+          <div class="hub-passport-chain" aria-hidden="true"><img src="/hub-assets/icon-askbible.webp" width="28" height="28" alt="" /><img src="/hub-assets/icon-tingdao.webp" width="28" height="28" alt="" /><img src="/hub-assets/icon-chadao.webp" width="28" height="28" alt="" /><img src="/hub-assets/icon-kandao.webp" width="28" height="28" alt="" /><img src="/hub-assets/icon-tovcore.webp" width="28" height="28" alt="" /></div>
+          <p class="hub-passport-body" data-i18n="passportBody">一个邮箱登录，五款应用的读经计划与进度自动互通；不登录也能使用全部公开内容。</p>
+        </section>
+      </main>
+
+      <footer class="hub-footer">
+        <nav>
+          <a href="/privacy" data-i18n="privacy">隐私政策</a>
+          <a href="mailto:hello@askbible.me" data-i18n="contact">联系我们</a>
+          <a href="/llms.txt">LLMs.txt</a>
+        </nav>
+        <span>© AskBible.me</span>
+      </footer>
+    </div>
+    <script type="application/json" id="hub-daily">%%json%%</script>
+    <script src="/hub-assets/hub.js?v=20261216e"></script>
+  </body>
+</html>

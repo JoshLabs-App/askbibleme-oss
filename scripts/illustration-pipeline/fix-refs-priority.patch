@@ -1,0 +1,13 @@
+--- a/build-extra.mjs	2026-12-21 06:04:27
++++ b/build-extra.mjs	2026-12-21 06:04:27
+@@ -94,8 +94,9 @@
+ /** 脉络里没有「章:节」段落时会退化成只有书名，仓库检查会报「经文看不懂或为空」；此时用本行自己写的 refs */
+ function pickRefs(book, chapter, own) {
+   const auto = refsFromLm(book, chapter);
+-  if (refsHitsChapter(auto, chapter)) return auto;
++  /* 先信文案自己写的 refs：它对着实际画的那一幕；落不到本章才退回脉络重算 */
+   if (refsHitsChapter(own, chapter)) return String(own).trim();
++  if (refsHitsChapter(auto, chapter)) return auto;
+   return auto;
+ }
+ 

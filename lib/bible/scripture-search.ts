@@ -1,0 +1,119 @@
+import {
+  scriptureBooks,
+  testamentForBookNumber,
+  type ScriptureTestament,
+} from "@/lib/bible/scripture-books";
+import { isSameAsPreviousVerseMarker } from "@/lib/bible/resolve-same-as-previous-verse";
+
+export type ScriptureSearchHit = {
+  bookId: string;
+  bookName: string;
+  chapter: number;
+  verse: number;
+  text: string;
+  /** 「相近的经文」（盲搜）里一句话跨了几节时，最后一节的节号。 */
+  verseEnd?: number;
+  /** 来自盲搜（不是一字不差）。 */
+  fuzzy?: boolean;
+  /** 盲搜时原文里对上的字的位置 [起, 止)，供高亮。 */
+  marks?: Array<[number, number]>;
+};
+
+export const SCRIPTURE_SEARCH_MIN_LEN = 1;
+/** 一次最多列出的条数；总数另报（D-30，原来 40） */
+export const SCRIPTURE_SEARCH_LIMIT = 500;
+
+export type ScriptureSearchChapterRef = {
+  bookId: string;
+  chapter: number;
+};
+
+export type ScriptureSearchScope = "all" | ScriptureTestament | "chapter";
+
+export const DEFAULT_SCRIPTURE_SEARCH_SCOPE: ScriptureSearchScope = "all";
+
+export function isBookInScriptureSearchScope(bookId: string, scope: ScriptureSearchScope): boolean {
+  if (scope === "all") return true;
+  if (scope === "chapter") return false;
+  const book = scriptureBooks.find((b) => b.bookId === bookId);
+  if (!book) return false;
+  return testamentForBookNumber(book.bookNumber) === scope;
+}
+
+export function isVerseInScriptureSearchScope(
+  bookId: string,
+  chapter: number,
+  scope: ScriptureSearchScope,
+  chapterRef?: ScriptureSearchChapterRef | null,
+): boolean {
+  if (scope === "all") return true;
+  if (scope === "chapter") {
+    return Boolean(
+      chapterRef &&
+        bookId === chapterRef.bookId &&
+        Number.isInteger(chapter) &&
+        chapter === chapterRef.chapter,
+    );
+  }
+  return isBookInScriptureSearchScope(bookId, scope);
+}
+
+export function normalizeScriptureSearchQuery(raw: string): string {
+  return raw.trim().replace(/\s+/g, " ");
+}
+
+export function parseScriptureSearchQueryParam(
+  raw: string | string[] | null | undefined,
+): string {
+  const s = Array.isArray(raw) ? raw[0] : raw;
+  return normalizeScriptureSearchQuery(s ?? "");
+}
+
+type ScriptureSearchTextSegment = {
+  text: string;
+  match: boolean;
+};
+
+/** 按搜索词切分经文（大小写不敏感），供章页关键词高亮。 */
+export function splitTextByScriptureSearchKeyword(
+  text: string,
+  keyword: string,
+): ScriptureSearchTextSegment[] {
+  const q = normalizeScriptureSearchQuery(keyword);
+  if (!q) return [{ text, match: false }];
+  const lowerText = text.toLowerCase();
+  const lowerQ = q.toLowerCase();
+  const segments: ScriptureSearchTextSegment[] = [];
+  let cursor = 0;
+  while (cursor < text.length) {
+    const idx = lowerText.indexOf(lowerQ, cursor);
+    if (idx < 0) {
+      segments.push({ text: text.slice(cursor), match: false });
+      break;
+    }
+    if (idx > cursor) {
+      segments.push({ text: text.slice(cursor, idx), match: false });
+    }
+    segments.push({ text: text.slice(idx, idx + q.length), match: true });
+    cursor = idx + q.length;
+  }
+  return segments.length ? segments : [{ text, match: false }];
+}
+
+function bookNameForId(bookId: string): string {
+  return scriptureBooks.find((b) => b.bookId === bookId)?.bookName ?? bookId;
+}
+
+export function hitsFromRows(
+  rows: { book_id: string; chapter: number; verse: number; text: string }[],
+): ScriptureSearchHit[] {
+  return rows
+    .filter((row) => !isSameAsPreviousVerseMarker(String(row.text ?? "")))
+    .map((row) => ({
+      bookId: String(row.book_id),
+      bookName: bookNameForId(String(row.book_id)),
+      chapter: Number(row.chapter),
+      verse: Number(row.verse),
+      text: String(row.text ?? "").trim(),
+    }));
+}

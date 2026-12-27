@@ -1,0 +1,136 @@
+import { findFirstStringValue, parseRemoteChapterContent, type RemoteChapterVerseRow } from "@/lib/bible/providers/content-parser";
+import type { BibleTranslationMeta } from "@/lib/bible/translations-types";
+
+const API_BIBLE_BASE_URL = "https://api.scripture.api.bible/v1";
+const API_BIBLE_KEY = process.env.API_BIBLE_KEY?.trim() || "";
+
+type ApiBibleVersion = {
+  id?: string;
+  abbreviation?: string;
+  name?: string;
+  nameLong?: string;
+};
+
+
+async function apiBibleFetchJson(url: string): Promise<unknown | null> {
+  if (!API_BIBLE_KEY) return null;
+  try {
+    const res = await fetch(url, {
+      headers: {
+        "api-key": API_BIBLE_KEY,
+        Accept: "application/json",
+      },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+
+
+function stripHtmlTags(raw: string): string {
+  return String(raw || "")
+    .replace(/<\s*br\s*\/?\s*>/gi, "\n")
+    .replace(/<\/(p|div|section|article|header|footer|h[1-6]|li|tr|table)>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\r/g, "")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function parseApiBibleHtmlChapterContent(raw: string): ReturnType<typeof parseRemoteChapterContent> {
+  const html = String(raw || "");
+  const rows: Array<{ verse: number; text: string }> = [];
+  const verseRe = /<span[^>]*data-number="(\d+)"[^>]*class="v"[^>]*>[^<]*<\/span>([\s\S]*?)(?=<span[^>]*data-number="\d+"[^>]*class="v"|<\/p>|$)/gi;
+  for (const match of html.matchAll(verseRe)) {
+    const verse = Number(match[1]);
+    const text = stripHtmlTags(match[2] || "").replace(/\s+/g, " ").trim();
+    if (Number.isInteger(verse) && verse > 0 && text) {
+      rows.push({ verse, text });
+    }
+  }
+  return rows.sort((a, b) => a.verse - b.verse);
+}
+
+async function resolveApiBibleVersionId(meta: BibleTranslationMeta): Promise<string | null> {
+  if (!API_BIBLE_KEY) return null;
+  const remoteId = meta.remoteId?.trim();
+  if (remoteId) return remoteId;
+  const lookup = meta.id.trim().toUpperCase();
+  const queries = [
+    `${API_BIBLE_BASE_URL}/bibles?language=eng&abbreviation=${encodeURIComponent(lookup)}`,
+    `${API_BIBLE_BASE_URL}/bibles?language=eng&name=${encodeURIComponent(meta.labelEn)}`,
+  ];
+  for (const url of queries) {
+    const json = await apiBibleFetchJson(url);
+    const data = json && typeof json === "object" ? (json as Record<string, unknown>).data : null;
+    if (!Array.isArray(data)) continue;
+    const found = data.find((item) => {
+      if (!item || typeof item !== "object") return false;
+      const bible = item as ApiBibleVersion;
+      const abbr = String(bible.abbreviation || "").trim().toUpperCase();
+      const name = String(bible.name || bible.nameLong || "").trim().toUpperCase();
+      return abbr === lookup || name === lookup || name.includes(lookup);
+    }) as ApiBibleVersion | undefined;
+    const versionId = String(found?.id || "").trim();
+    if (versionId) return versionId;
+  }
+  return null;
+}
+
+async function fetchApiBiblePassageContent(url: string): Promise<string | null> {
+  if (!API_BIBLE_KEY) return null;
+  try {
+    const res = await fetch(url, {
+      headers: {
+        "api-key": API_BIBLE_KEY,
+        Accept: "application/json",
+      },
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as {
+      data?: { content?: string; text?: string };
+      content?: string;
+      text?: string;
+    };
+    const direct =
+      (typeof json?.data?.content === "string" && json.data.content.trim() ? json.data.content : null) ||
+      (typeof json?.data?.text === "string" && json.data.text.trim() ? json.data.text : null) ||
+      (typeof json?.content === "string" && json.content.trim() ? json.content : null) ||
+      (typeof json?.text === "string" && json.text.trim() ? json.text : null);
+    return direct ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadApiBibleChapterRows(
+  meta: BibleTranslationMeta,
+  bookId: string,
+  chapter: number,
+): Promise<RemoteChapterVerseRow[] | null> {
+  const bibleId = await resolveApiBibleVersionId(meta);
+  if (!bibleId) return null;
+  const passageId = `${String(bookId || "").trim().toUpperCase()}.${chapter}`;
+  const urls = [
+    `${API_BIBLE_BASE_URL}/bibles/${encodeURIComponent(bibleId)}/passages/${encodeURIComponent(
+      passageId,
+    )}?content-type=html&include-notes=true&include-titles=true&include-chapter-numbers=true&include-verse-numbers=true`,
+    `${API_BIBLE_BASE_URL}/bibles/${encodeURIComponent(bibleId)}/passages/${encodeURIComponent(
+      passageId,
+    )}?content-type=text&include-notes=true&include-titles=true&include-chapter-numbers=true&include-verse-numbers=true`,
+    `${API_BIBLE_BASE_URL}/bibles/${encodeURIComponent(bibleId)}/passages/${encodeURIComponent(passageId)}`,
+  ];
+  for (const url of urls) {
+    const content = await fetchApiBiblePassageContent(url);
+    if (!content) continue;
+    const rows = content.includes('data-number="')
+      ? parseApiBibleHtmlChapterContent(content)
+      : parseRemoteChapterContent(content);
+    if (rows.length > 0) return rows;
+  }
+  return null;
+}

@@ -1,0 +1,379 @@
+/* 圣经 /read 与祷告 /prayer 共用：羊皮卷全幅底 + 内层滚动（顶/底缘 mask 渐隐；底缘渐隐区在底栏上方） */
+.read-bible-parchment-shell {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: transparent;
+}
+
+/* 实际滚动区：底缘 mask 渐隐；顶缘在普通 Tab 页保持 0px 锐利标题，仅章页浮动顶栏下渐隐 56px（对齐 iOS/Android ParchmentFadePreset） */
+.read-bible-parchment-scroll {
+  --read-parchment-edge-fade-top: 0px;
+  /* 主 Tab 页：渐隐区整体抬到底栏上方，底栏上沿处正好淡到 0（原先从屏幕最底起算，大半截被实底底栏盖住，底栏上沿仍 57% 不透明＝硬切） */
+  --read-parchment-edge-fade-bottom: 72px;
+  --read-parchment-edge-clear-bottom: var(--shell-bottom-dock-clearance, 0px);
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* 底部留白走变量：内容自己滚的页面（搜索）把这段留白挪进内层滚动区 */
+  --read-parchment-scroll-pad-bottom: max(
+    calc(5.75rem + var(--askbible-safe-bottom)),
+    calc(var(--shell-bottom-dock-clearance, 0px) + var(--read-parchment-edge-fade-bottom) + 1rem)
+  );
+  padding-bottom: var(--read-parchment-scroll-pad-bottom);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--ab-c-white) var(--read-parchment-edge-fade-top),
+    var(--ab-c-white) calc(100% - var(--read-parchment-edge-clear-bottom) - var(--read-parchment-edge-fade-bottom)),
+    transparent calc(100% - var(--read-parchment-edge-clear-bottom)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--ab-c-white) var(--read-parchment-edge-fade-top),
+    var(--ab-c-white) calc(100% - var(--read-parchment-edge-clear-bottom) - var(--read-parchment-edge-fade-bottom)),
+    transparent calc(100% - var(--read-parchment-edge-clear-bottom)),
+    transparent 100%
+  );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* `/read`、`/prayer` 首页：标题 → 内容 → 目录顺序排版；整列在此区内纵向滚动 */
+.read-bible-parchment-scroll.read-bible-parchment-scroll--read-home {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* 外层不滚、高度锁死，由页面里的内层区域自己滚（经文搜索：输入框钉住，只有结果区动）。
+   底部留白和渐隐照旧：留白交给内层滚动区，渐隐的 mask 还在这一层。 */
+.read-bible-parchment-scroll.read-bible-parchment-scroll--inner-scroll {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.read-bible-parchment-scroll.read-bible-parchment-scroll--inner-scroll > .read-bible-parchment-column {
+  flex: 1 1 auto;
+  --read-scripture-search-pad-bottom: calc(
+    var(--read-parchment-scroll-pad-bottom) + var(--read-parchment-pad-bottom)
+  );
+  padding-bottom: 0;
+}
+
+/* @deprecated 探索/长文已与 shell tab scroll mask 对齐；保留类名避免旧链接失效 */
+
+.read-bible-parchment-scroll--read-home > .read-bible-parchment-column {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  --read-parchment-column-max: 28rem;
+  /* 圣经首页顶部只留安全区 + 0.75rem（JOSHUA 2026-12-09「上面空太多」，原 3rem） */
+  --read-parchment-pad-top: calc(
+    0.75rem + var(--askbible-safe-top)
+  );
+  /* 主页内容左右各 16，与底部媒体栏、主图标栏同宽（JOSHUA 2026-12-09「是不是要同宽」） */
+  --read-parchment-pad-x: max(1rem, calc(var(--askbible-safe-left) + 0.25rem));
+  --read-parchment-pad-x-end: max(1rem, calc(var(--askbible-safe-right) + 0.25rem));
+  max-width: min(var(--read-parchment-column-max), 100%);
+}
+
+/* 版心列：字族见 `.read-bible-typography`（与本列同元素叠加） */
+.read-bible-parchment-column {
+  --read-parchment-pad-x: max(1.4rem, calc(var(--askbible-safe-left) + 0.35rem));
+  --read-parchment-pad-x-end: max(1.4rem, calc(var(--askbible-safe-right) + 0.35rem));
+  --read-parchment-pad-top: calc(
+    4.5rem + var(--askbible-safe-top)
+  );
+  --read-parchment-pad-bottom: calc(50px + var(--askbible-safe-bottom));
+  max-width: min(var(--read-parchment-column-max, 28rem), 100%);
+  margin-inline: auto;
+  padding: var(--read-parchment-pad-top) var(--read-parchment-pad-x) var(--read-parchment-pad-bottom);
+}
+
+@container app (min-width: 768px) {
+  .read-bible-parchment-column {
+    --read-parchment-pad-x: max(1.75rem, calc(var(--askbible-safe-left) + 0.5rem));
+    --read-parchment-pad-x-end: max(1.75rem, calc(var(--askbible-safe-right) + 0.5rem));
+  }
+}
+
+/* 读经章 / 今日：经文自然穿过悬浮播放栏后方与底边，至底部主图标栏上缘才柔和断开隐藏；滚动底留白仍避让完整播放栏 */
+
+.read-bible-parchment-scroll:has(.read-chapter-header) {
+  --read-parchment-edge-fade-top: 56px;
+  --read-parchment-edge-fade-bottom: 18px;
+  --read-parchment-edge-clear-bottom: max(0px, calc(var(--shell-bottom-tabbar-clearance, 0px) - 18px));
+  --read-parchment-scroll-pad-bottom: max(
+    calc(11rem + var(--askbible-safe-bottom)),
+    calc(var(--shell-bottom-dock-clearance, 0px) + 1.5rem)
+  );
+}
+
+html[data-shell-scripture-dock="1"] .read-bible-parchment-scroll,
+html[data-plan-play-dock="1"] .read-bible-parchment-scroll,
+.read-bible-parchment-scroll:has(.read-plan-play-screen__dock--active) {
+  --read-parchment-edge-fade-bottom: 18px;
+  --read-parchment-edge-clear-bottom: max(0px, calc(var(--shell-bottom-tabbar-clearance, 0px) - 18px));
+  --read-parchment-scroll-pad-bottom: max(
+    calc(11rem + var(--askbible-safe-bottom)),
+    calc(var(--shell-bottom-dock-clearance, 0px) + 1.5rem)
+  );
+}
+
+/* 有播放坞的非读经章页（圣经目录、今日等）：内容在播放坞上沿柔和淡出，不再从播放坞后面和它与底栏之间的缝里硬露出来
+   （JOSHUA 2026-12-10「主图标内容扣面需要阴影过度过去」）。读经章页经文仍按原设计穿过播放坞。 */
+html[data-shell-scripture-dock="1"] .read-bible-parchment-scroll:not(:has(.read-chapter-header)),
+html[data-plan-play-dock="1"] .read-bible-parchment-scroll:not(:has(.read-chapter-header)) {
+  --read-parchment-edge-fade-bottom: 56px;
+  --read-parchment-edge-clear-bottom: max(0px, calc(var(--shell-bottom-dock-clearance, 0px) - 20px));
+}
+
+.read-bible-parchment-column--read-chapter {
+  position: relative;
+  --read-parchment-pad-top: calc(
+    4.5rem + var(--askbible-safe-top)
+  );
+}
+
+.read-chapter-header {
+  position: relative;
+  width: 100%;
+  padding: 0.25rem 0 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ab-c-amber-800) 22%, transparent);
+  text-align: center;
+}
+
+.read-chapter-title {
+  margin: 0 auto;
+  max-width: 100%;
+  font-size: var(--read-bible-chapter-title-font-size, clamp(1.375rem, 4.8cqw, 1.6rem));
+  /* 书名与章号跟正文同一字体（默认宋体；Aa 切黑体时一起换），D-305 */
+  font-family: var(--read-scripture-font-family, var(--ab-font-serif));
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ab-c-ink-900);
+}
+
+.read-chapter-title-chapter {
+  font-weight: 600;
+}
+
+.read-chapter-ending {
+  width: 100%;
+}
+
+.read-chapter-end-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 5rem;
+  margin-bottom: 3.125rem;
+  padding-top: 0;
+}
+
+.read-chapter-end-nav-side {
+  flex: 1;
+  min-width: 0;
+}
+
+.read-chapter-end-nav-side--next {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.read-chapter-end-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 78%, transparent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.read-chapter-end-nav-link:hover {
+  color: var(--ab-c-ink-900);
+}
+
+.read-chapter-end-nav-link--next {
+  justify-content: flex-end;
+}
+
+.read-chapter-end-nav-center {
+  flex-shrink: 0;
+  max-width: 7.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ab-c-ink-900);
+  cursor: pointer;
+}
+
+.read-chapter-spread-after--web-extras {
+  display: none;
+}
+
+@container app (min-width: 1024px) {
+  .read-chapter-spread-after--web-extras {
+    display: block;
+  }
+
+  .read-chapter-end-nav {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.dark .read-chapter-title,
+.dark .read-chapter-end-nav-center {
+  color: var(--ab-c-paper-50);
+}
+
+.dark .read-chapter-end-nav-link {
+  color: color-mix(in srgb, var(--ab-c-tan-200) 82%, transparent);
+}
+
+.dark .read-chapter-header {
+  border-bottom-color: color-mix(in srgb, var(--ab-c-cream-100) 18%, transparent);
+}
+
+/* 上下两截：上半截（标题、输入框、范围）不动，下半截结果区自己滚。
+   宿主给了固定高度（搜索页、宽屏面板、读经侧栏）就钉住；没给就退回整块跟着内容长。 */
+.read-scripture-search {
+  width: 100%;
+  max-width: min(var(--read-parchment-column-max, 28rem), 100%);
+  margin-inline: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.read-scripture-search-head {
+  flex: none;
+}
+
+.read-scripture-search-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* 滚动条的位置一直留着：结果从没有到很多，结果区宽度不变 */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ab-border) transparent;
+  padding-bottom: calc(1rem + var(--read-scripture-search-pad-bottom, 0px));
+}
+
+.read-scripture-search-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: color-mix(in srgb, var(--ab-c-ink-900) 94%, transparent);
+}
+
+.read-scripture-search-lead {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  text-align: center;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 88%, transparent);
+}
+
+/* 搜索范围：与设置里的字号切换同一款——整行浅底胶囊、无边框，选中白底深字（JOSHUA 2026-12-10「这里不好看」） */
+.read-scripture-search-scope {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  margin: 0 0 0.875rem;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(var(--ab-c-umber-500-rgb) / 0.07);
+}
+
+.read-scripture-search-scope-btn {
+  flex: 1 1 0;
+  min-height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ab-c-umber-500);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.read-scripture-search-scope-btn.is-active {
+  background: rgb(var(--ab-c-paper-50-rgb));
+  color: var(--ab-c-bark-800);
+  font-weight: 600;
+}
+
+.read-scripture-search-field {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.read-scripture-search-recent {
+  margin: 0.25rem 0 0.35rem;
+}
+
+.read-scripture-search-recent-title {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 82%, transparent);
+}
+
+/* 纸纹（2026-12-05 美化）：羊皮底上叠 3.5% 细噪点，内联 SVG 不足 1KB、无额外请求 */
+.app-shell-parchment-backdrop::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* 章页停在最顶时不做顶部渐隐：顶部按钮排在这一带，渐隐会把它们淡掉（2026-12-05 JOSHUA） */
+.read-bible-parchment-scroll[data-at-top],
+.read-bible-parchment-scroll[data-at-top]:has(.read-chapter-header) {
+  --read-parchment-edge-fade-top: 0px;
+}

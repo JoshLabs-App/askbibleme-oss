@@ -1,0 +1,773 @@
+/* 读经插图（D-544）：段间整幅图、文中小标记、卡片。只用 app/tokens.css 的语义令牌；字号跟读经字号或 --app-text-scale 走 */
+
+/* ── 图注和类别标签（图注、卡片共用） ── */
+.read-illust-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin: 0.45rem 0 0;
+  font-family: var(--ab-font-sans);
+  font-size: calc(12px * var(--app-text-scale, 1));
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ab-ink-muted);
+}
+
+/* 图下一句「画的是什么」+ 右侧「配图 恰当 不恰当」：同一行放不下时整组换到下一行 */
+.read-illust-cap {
+  flex-wrap: wrap;
+}
+.read-illust-brief {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+.read-illust-rate {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 0.9em;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.read-illust-rate-done {
+  color: var(--ab-ink-secondary);
+}
+.read-illust-plate--hidden {
+  margin-block: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--ab-ink-muted);
+  border-radius: 8px;
+}
+.read-illust-plate--hidden .read-illust-cap {
+  margin: 0;
+}
+
+/* 非生成图的详细图注：每项一行，标签加粗 */
+.read-illust-cap--detail {
+  display: block;
+}
+.read-illust-cap-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+/* 连续简约图注：纯文字、沿用页面底色，无框无分隔线（规范见 docs/design-ios-alignment.md） */
+.read-illust-cap-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-size: calc(15px * var(--app-text-scale, 1));
+  color: var(--ab-ink);
+}
+.read-illust-cap-title b {
+  font-weight: 700;
+}
+.read-illust-cap-text {
+  font-size: calc(15px * var(--app-text-scale, 1));
+  line-height: 1.6;
+  color: var(--ab-ink);
+}
+.read-illust-cap-meta {
+  color: var(--ab-ink-muted);
+}
+.read-illust-cap-rel {
+  margin: 0;
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.6;
+  color: var(--ab-ink-secondary);
+}
+.read-illust-cap-rel-tag {
+  margin-right: 0.5em;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  color: var(--ab-ink-muted);
+}
+.read-illust-cap-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.read-illust-cap-more {
+  margin-left: 0.5em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  color: var(--ab-accent-ink);
+  cursor: pointer;
+}
+.read-illust-cap-src {
+  font-size: calc(11px * var(--app-text-scale, 1));
+  color: var(--ab-ink-faint);
+}
+.read-illust-cap-src a {
+  color: inherit;
+  text-decoration: underline;
+}
+.read-illust-cap-src .read-illust-report {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ── 多张图的轮播：横向吸附滑动 + 分页点 ── */
+.read-illust-car-stage {
+  position: relative;
+}
+.read-illust-car-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--ab-radius-md);
+  background: var(--ab-surface-sunken);
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+  -webkit-overflow-scrolling: touch;
+}
+.read-illust-car-track::-webkit-scrollbar {
+  display: none;
+}
+.read-illust-car-slide {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  max-height: 60cqh;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.read-illust-car-pick {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.read-illust-car-slide img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.read-illust-car-count {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--ab-font-sans);
+  font-size: calc(12px * var(--app-text-scale, 1));
+  font-variant-numeric: tabular-nums;
+  color: var(--ab-c-paper-50);
+  background: color-mix(in srgb, var(--ab-c-ink-900) 55%, transparent);
+  pointer-events: none;
+}
+.read-illust-car-arrow {
+  position: absolute;
+  top: 50%;
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ab-c-paper-50);
+  background: color-mix(in srgb, var(--ab-c-ink-900) 55%, transparent);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.read-illust-car-arrow--prev {
+  left: 0.5rem;
+}
+.read-illust-car-arrow--next {
+  right: 0.5rem;
+}
+/* 手指上不放箭头（滑就行）；有鼠标的桌面才显示 */
+@media (hover: hover) and (pointer: fine) {
+  .read-illust-car-arrow {
+    display: inline-flex;
+  }
+}
+.read-illust-car-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.15rem;
+}
+.read-illust-car-dot {
+  position: relative;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.read-illust-car-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--ab-border-strong);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.read-illust-car-dot--on::before {
+  background: var(--ab-ink);
+  transform: scale(1.3);
+}
+.read-illust-car-track:focus-visible,
+.read-illust-car-dot:focus-visible,
+.read-illust-car-arrow:focus-visible,
+.read-illust-car-pick:focus-visible,
+.read-illust-lightbox-close:focus-visible {
+  outline: 2px solid var(--ab-accent-ink);
+  outline-offset: 2px;
+}
+
+/* ── 点大图放大：全屏，仍可左右切换 ── */
+.read-illust-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: var(--askbible-safe-top, 0px) 0 var(--askbible-safe-bottom, 0px);
+  color: var(--ab-c-paper-50);
+  background: color-mix(in srgb, var(--ab-c-ink-900) 94%, transparent);
+}
+.read-illust-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  font-family: var(--ab-font-sans);
+  font-size: calc(14px * var(--app-text-scale, 1));
+}
+.read-illust-lightbox-count {
+  font-variant-numeric: tabular-nums;
+}
+.read-illust-lightbox-close {
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+.read-illust-lightbox-stage {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.read-illust-lightbox-stage .read-illust-car-track {
+  width: 100%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.read-illust-car-track--full .read-illust-car-slide {
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.read-illust-lightbox-title {
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+  font-family: var(--ab-font-sans);
+  font-size: calc(14px * var(--app-text-scale, 1));
+}
+.read-illust-lightbox .read-illust-car-dot::before {
+  background: color-mix(in srgb, var(--ab-c-paper-50) 40%, transparent);
+}
+.read-illust-lightbox .read-illust-car-dot--on::before {
+  background: var(--ab-c-paper-50);
+}
+
+/* 图注旁的「纠错」：文字小、点按区大 */
+.read-illust-report {
+  margin: -0.6rem -0.5rem;
+  padding: 0.6rem 0.5rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ab-accent-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.read-illust-kind {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--ab-ink-secondary);
+}
+
+.read-illust-kind--model,
+.read-illust-kind--route,
+.read-illust-kind--recon {
+  color: var(--ab-accent-ink);
+}
+
+/* ── 段间整幅图 ── */
+.read-illust-plate {
+  margin: 0.4rem 0 1.5rem;
+}
+
+.read-illust-plate-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.read-illust-plate-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60cqh;
+  object-fit: cover;
+  border-radius: var(--ab-radius-md);
+  background: var(--ab-surface);
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+}
+
+/* ── 文中小标记：小圆图 + 细底线 ── */
+.read-illust-mark {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--ab-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 同一个人再次出现：能点，但只留很淡的点线 */
+.read-illust-mark--quiet {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ab-border);
+}
+
+/* 地名：和人名区分开，都很淡。地名是短横虚线，小图是圆角方块（人名是点线、圆头像） */
+.read-illust-mark--place {
+  text-decoration-style: dashed;
+  text-decoration-color: var(--ab-ink-faint);
+}
+
+.read-illust-mark--place.read-illust-mark--quiet {
+  text-decoration-style: dashed;
+  text-decoration-color: var(--ab-border);
+}
+
+/* 原文参考词：点线 + 淡 accent，和地名虚线、人名实线区分 */
+.read-illust-mark--orig {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ab-accent-ink);
+}
+
+.read-illust-mark--note {
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ab-ink-faint);
+}
+
+.read-illust-mark-thumb {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.read-illust-mark-thumb img {
+  display: inline-block;
+  width: 1.02em;
+  height: 1.02em;
+  margin: 0 0.16em 0 0.06em;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: -0.14em;
+  box-shadow: 0 0 0 1px var(--ab-border-strong);
+}
+
+.read-illust-mark-thumb--place img {
+  border-radius: 0.2em;
+  box-shadow: 0 0 0 1px var(--ab-border);
+}
+
+/* 神学辨正小图标：节末，行内，不占行、不撑高；颜色用强调墨色令牌 */
+.read-illust-mark-thumb--doctrine {
+  display: inline-flex;
+  margin-left: 0.3em;
+  vertical-align: -0.2em;
+  color: var(--ab-accent-ink);
+  opacity: 0.8;
+}
+
+/* 异端辨识小图标：节末，行内，同神学辨正（颜色用强调墨色令牌） */
+.read-illust-mark-thumb--heresy {
+  display: inline-flex;
+  margin-left: 0.3em;
+  vertical-align: -0.2em;
+  color: var(--ab-accent-ink);
+  opacity: 0.8;
+}
+
+.read-doctrine-entry + .read-doctrine-entry {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ab-border);
+}
+
+.read-illust-mark:focus-visible,
+.read-illust-mark-thumb:focus-visible,
+.read-illust-plate-btn:focus-visible,
+.read-illust-report:focus-visible,
+.read-illust-rel:focus-visible {
+  outline: 2px solid var(--ab-accent-ink);
+  outline-offset: 2px;
+}
+
+/* ── 卡片内容（外壳沿用串珠弹层） ── */
+.read-chapter-xref-sheet.read-illust-sheet {
+  max-height: min(82cqh, 40rem);
+}
+
+.read-illust-sheet-img {
+  display: block;
+  width: 100%;
+  max-height: 46cqh;
+  object-fit: contain;
+  border-radius: var(--ab-radius-md);
+  background: var(--ab-surface);
+}
+
+.read-illust-sheet-portrait {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--ab-border);
+}
+
+.read-illust-sheet-note {
+  margin: var(--ab-space-sm) 0 0;
+  font-family: var(--ab-font-sans);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  line-height: 1.65;
+  color: var(--ab-ink-secondary);
+}
+
+.read-illust-sheet-meta {
+  margin: var(--ab-space-sm) 0 0;
+  font-family: var(--ab-font-sans);
+  font-size: calc(12px * var(--app-text-scale, 1));
+  line-height: 1.5;
+  color: var(--ab-ink-muted);
+}
+
+.read-illust-sheet-rels {
+  display: flex;
+  gap: var(--ab-space-sm);
+  margin-top: var(--ab-space-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.read-illust-rel {
+  flex: 0 0 96px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--ab-font-sans);
+  font-size: calc(12px * var(--app-text-scale, 1));
+  line-height: 1.35;
+  color: var(--ab-ink-secondary);
+}
+
+.read-illust-rel img {
+  display: block;
+  width: 96px;
+  height: 72px;
+  margin-bottom: 4px;
+  border-radius: var(--ab-radius-sm);
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+}
+
+.read-illust-sheet-more {
+  display: inline-block;
+  margin-top: var(--ab-space-md);
+  font-family: var(--ab-font-sans);
+  font-size: calc(14px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+}
+
+/* ── 地点卡片多出来的几块 ── */
+.read-illust-sheet-heading {
+  margin: var(--ab-space-md) 0 0;
+  font-family: var(--ab-font-sans);
+  font-size: calc(13px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink-secondary);
+}
+
+.read-illust-sheet-events {
+  margin: var(--ab-space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ab-font-sans);
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.55;
+  color: var(--ab-ink-secondary);
+}
+
+.read-illust-sheet-events li + li {
+  margin-top: var(--ab-space-sm);
+}
+
+.read-illust-sheet-ref {
+  margin-right: 0.5em;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+}
+
+.read-illust-sheet-mapbtn {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.read-illust-sheet-map {
+  display: block;
+  width: 100%;
+  height: 52cqh;
+  margin-top: var(--ab-space-md);
+  border: 0;
+  border-radius: var(--ab-radius-md);
+  background: var(--ab-surface);
+}
+
+/* ── 原文参考词卡 ── */
+.read-orig-word-sheet .read-chapter-xref-sheet-title {
+  font-family: var(--ab-font-sans);
+}
+
+.read-orig-word-original {
+  margin: var(--ab-space-sm) 0 0;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  color: var(--ab-ink);
+}
+
+.read-orig-word-defs {
+  margin: var(--ab-space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ab-font-sans);
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.65;
+  color: var(--ab-ink-secondary);
+}
+
+.read-orig-word-defs li + li {
+  margin-top: var(--ab-space-xs);
+}
+
+.read-orig-word-renderings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-space-xs);
+  margin: var(--ab-space-sm) 0 0;
+}
+
+.read-orig-word-rendering {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  padding: 0.2em 0.6em;
+  border-radius: 999px;
+  background: var(--ab-surface);
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+  font-family: var(--ab-font-sans);
+  font-size: calc(13px * var(--app-text-scale, 1));
+  color: var(--ab-ink-secondary);
+}
+
+.read-orig-word-count {
+  font-size: 0.85em;
+  color: var(--ab-ink-muted);
+}
+
+/* ── 路线图：「看到」地图按章出好的静态图（O-97）。读到才取，先按 8:5 占好位置不跳版 ── */
+.read-illust-plate-btn img.read-illust-route-shot {
+  aspect-ratio: 8 / 5;
+  max-height: none;
+}
+
+/* 深色下地图压暗一点，不刺眼 */
+.dark .read-illust-plate-btn img.read-illust-route-shot {
+  filter: brightness(0.86);
+}
+
+/* 点图后的全屏地图层：沿用同一个卡片外壳，铺满，地图占满标题以下 */
+.read-chapter-xref-sheet.read-illust-sheet.read-illust-sheet--full {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding-top: max(0.75rem, var(--askbible-safe-top));
+  border: 0;
+  border-radius: 0;
+}
+
+.read-illust-sheet--full .read-chapter-xref-sheet-header {
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.read-illust-sheet--full .read-chapter-xref-sheet-scroll {
+  display: flex;
+  margin: 0 -1.1rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+.read-illust-sheet-map.read-illust-sheet-map--full {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* ── 路线示意小图（没有上面那张图的章，或那张图取不到时）：走向和地名，底下一层淡海岸线 ── */
+.read-illust-route-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ab-radius-md);
+  background: var(--ab-surface);
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+  font-family: var(--ab-font-sans);
+}
+
+/* 很淡的海岸线：只帮人认方位，不抢路线 */
+.read-illust-route-coast {
+  fill: none;
+  stroke: var(--ab-ink-faint);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+
+/* 大河比海岸线更淡 */
+.read-illust-route-coast--river {
+  stroke-width: 0.6;
+  opacity: 0.32;
+}
+
+.read-illust-route-line {
+  fill: none;
+  stroke: var(--ab-accent-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.read-illust-route-line--sea {
+  stroke-dasharray: 4 3;
+}
+
+.read-illust-route-start {
+  fill: var(--ab-surface);
+  stroke: var(--ab-accent-ink);
+  stroke-width: 1.4;
+}
+
+.read-illust-route-end {
+  fill: var(--ab-accent-ink);
+}
+
+.read-illust-route-name {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--ab-ink-secondary);
+}
+
+.read-illust-route-other circle {
+  fill: var(--ab-ink-faint);
+}
+
+.read-illust-route-other text {
+  font-size: 8.5px;
+  fill: var(--ab-ink-faint);
+}
+
+.read-illust-sheet-debated {
+  color: var(--ab-ink-muted);
+}
+
+/* 词条注释卡：一句话 + 现代怎么理解，外壳沿用人物 / 地点卡 */
+.read-word-note-gist {
+  margin: var(--ab-space-sm) 0 0;
+  font-size: calc(16px * var(--app-text-scale, 1));
+  line-height: 1.6;
+  color: var(--ab-ink);
+}
+
+.read-word-note-modern {
+  margin: var(--ab-space-xs) 0 0;
+  font-family: var(--ab-font-sans);
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.65;
+  color: var(--ab-ink-secondary);
+}
+
+.read-word-note-figure {
+  margin: var(--ab-space-sm) 0 0;
+}
+
+/* 章头卡底样式（iOS 分组卡片，规范见 docs/design-ios-alignment.md）；结构与细节样式在 ReadChapterHeadCard.css */
+.read-chapter-context {
+  margin: var(--ab-space-md) 0 var(--ab-space-lg);
+  padding: 0 var(--ab-space-md) var(--ab-space-md);
+  border-radius: var(--ab-radius-card);
+  background: var(--ab-surface);
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+}
+
+.read-chapter-context-text {
+  margin: 0;
+  font-family: var(--ab-font-sans);
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.65;
+  color: var(--ab-ink-secondary);
+}

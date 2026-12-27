@@ -1,0 +1,132 @@
+/* 章头说明（2026-12-25 JOSHUA：和博物馆图注一样不突出）：无框无底色无分隔线的连续纯文字，字号字色同图注令牌；顶行文体 + 怎样读、背景、同记载、底行链接 */
+.read-chapter-context.read-chapter-head {
+  --guide-color: var(--ab-ink-tertiary);
+  margin: var(--ab-space-sm) 0 var(--ab-space-md);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--ab-font-sans);
+}
+
+.read-chapter-head-top,
+.read-chapter-head-links {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--ab-space-md);
+}
+
+.read-chapter-head-top {
+  justify-content: space-between;
+}
+
+.read-chapter-head-genre {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-space-xs);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  font-weight: 400;
+  color: var(--ab-ink-muted);
+}
+
+.read-chapter-head-dot {
+  display: none;
+}
+
+/* 次级文字按钮：卡里所有可点的链接都用这一种 */
+.read-chapter-head-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--ab-font-sans);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.read-chapter-head-btn--inline {
+  min-height: 32px;
+}
+
+.read-chapter-head-body {
+  padding-bottom: var(--ab-space-xs);
+}
+
+.read-chapter-head .read-chapter-context-text {
+  font-size: calc(15px * var(--app-text-scale, 1));
+  line-height: 1.6;
+  color: var(--ab-ink);
+}
+
+.read-chapter-head-notes {
+  padding-bottom: var(--ab-space-sm);
+}
+
+.read-chapter-head-note {
+  margin: 0 0 var(--ab-space-xs);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  line-height: 1.6;
+  color: var(--ab-ink);
+}
+
+.read-chapter-head-note b {
+  font-weight: 700;
+  color: var(--ab-ink);
+}
+
+.read-chapter-head-ref--first {
+  margin-left: 0;
+  margin-right: var(--ab-space-sm);
+}
+
+.read-chapter-head-parallels {
+  padding: 0 0 var(--ab-space-sm);
+}
+
+.read-chapter-head-parallel {
+  margin: 0;
+  font-size: calc(15px * var(--app-text-scale, 1));
+  line-height: 1.6;
+  color: var(--ab-ink-muted);
+}
+
+.read-chapter-head-ref {
+  margin-left: var(--ab-space-sm);
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.read-chapter-head-ref + .read-chapter-head-ref::before {
+  content: "·";
+  margin-right: var(--ab-space-sm);
+  color: var(--ab-ink-muted);
+}
+
+
+.read-chapter-head-links > * + *::before {
+  content: "·";
+  margin-right: var(--ab-space-md);
+  color: var(--ab-ink-muted);
+}
+
+.read-chapter-head-sheet-intro {
+  margin: 0 0 var(--ab-space-sm);
+  font-size: calc(15px * var(--app-text-scale, 1));
+  line-height: 1.7;
+  color: var(--ab-ink);
+}
+
+.read-chapter-head-sheet-tips {
+  margin: 0 0 var(--ab-space-sm);
+  padding-left: 1.25em;
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.7;
+  color: var(--ab-ink-secondary);
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ECD9B9" />
+    <meta name="apple-mobile-web-app-title" content="圣经" />
+    <title>寻到 · AskBible.me — 安静地，回到经文</title>
+    <meta
+      name="description"
+      content="寻到（AskBible.me）是一个让人重新进入圣经的安静入口。"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <script>
+      (function () {
+        var dark = false;
+        try {
+          var mode = localStorage.getItem("askbible-theme-mode");
+          dark = mode === "dark" || (mode !== "light" && !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
+        } catch (e) {}
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute("content", dark ? "#1C1410" : "#ECD9B9");
+      })();
+      /* O-44：发版传播的那一分钟，新旧 index.html 与 /assets/ 分包可能对不上（404 → 白屏）。
+         只在网页（http/https）上：/assets/ 脚本或样式、懒加载分包失败时延迟刷新，60 秒内最多 2 次。 */
+      (function () {
+        if (!/^https?:$/.test(location.protocol)) return;
+        if (/^(pack\.askbible\.local|appassets\.androidplatform\.net)$/.test(location.hostname)) return;
+        var KEY = "askbible-asset-reload";
+        var fired = false;
+        /* 正在离开本页时（WebKit 一开始跳转就掐断本页还在下的分包 / 样式并报 error），那不是分包缺失，
+           不许重载：否则重载会盖掉用户要去的新页面（2026-12-13 发布前检查 iPad 横屏被拦的根因）。 */
+        var leaving = 0;
+        function markLeaving() {
+          leaving = Date.now();
+        }
+        window.addEventListener("beforeunload", markLeaving);
+        window.addEventListener("pagehide", markLeaving);
+        /* 重载预算用尽仍缺分包时，给一个安静风格的恢复界面：这些 <link> 的 error 不进 React 边界，
+           所以这里自己渲染「重新加载」按钮（data-kernel-error-boundary=1 与 React 边界一致），不让页面空白。 */
+        function showRecovery() {
+          if (leaving && Date.now() - leaving < 5000) return;
+          var render = function () {
+            if (!document.body || document.querySelector('[data-kernel-error-boundary="1"]')) return;
+            if (leaving && Date.now() - leaving < 5000) return;
+            var en = /^en/i.test(document.documentElement.lang || "");
+            var wrap = document.createElement("div");
+            wrap.setAttribute("role", "alert");
+            wrap.setAttribute("data-kernel-error-boundary", "1");
+            wrap.setAttribute("style", "min-height:70dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--ab-c-bark-800,#4A3B2A);font-family:inherit;");
+            var title = document.createElement("p");
+            title.setAttribute("style", "margin:0;font-size:16px;font-weight:600;");
+            title.textContent = en ? "Page could not load" : "页面加载遇到问题";
+            var hint = document.createElement("p");
+            hint.setAttribute("style", "margin:0;max-width:20rem;font-size:13.5px;line-height:1.6;color:var(--ab-c-umber-500,#7A6A55);");
+            hint.textContent = en ? "Please reload to restore the page." : "请轻点下方按钮重新载入当前页面。";
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("style", "margin-top:4px;border:0;border-radius:12px;padding:10px 20px;background:var(--ab-c-amber-800,#8A5A2B);color:var(--ab-c-paper-50,#F7EFE1);font-size:14px;font-weight:600;cursor:pointer;");
+            btn.textContent = en ? "Reload" : "重新加载";
+            btn.addEventListener("click", function () { location.reload(); });
+            wrap.appendChild(title);
+            wrap.appendChild(hint);
+            wrap.appendChild(btn);
+            document.body.appendChild(wrap);
+          };
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render, { once: true });
+          else render();
+        }
+        function reloadSoon() {
+          if (fired) return true;
+          if (leaving && Date.now() - leaving < 5000) return false;
+          try {
+            var now = Date.now();
+            var log = JSON.parse(sessionStorage.getItem(KEY) || "[]").filter(function (t) {
+              return now - t < 60000;
+            });
+            if (log.length >= 2) { showRecovery(); return false; }
+            log.push(now);
+            sessionStorage.setItem(KEY, JSON.stringify(log));
+          } catch (e) {
+            showRecovery();
+            return false;
+          }
+          fired = true;
+          setTimeout(function () {
+            if (leaving && Date.now() - leaving < 5000) return;
+            location.reload();
+          }, 1500);
+          return true;
+        }
+        window.addEventListener(
+          "error",
+          function (ev) {
+            var el = ev.target;
+            if (!el || el === window) return;
+            var url = el.src || el.href || "";
+            if ((el.tagName === "SCRIPT" || el.tagName === "LINK") && url.indexOf("/assets/") !== -1) reloadSoon();
+          },
+          true,
+        );
+        window.addEventListener("vite:preloadError", function (ev) {
+          if (reloadSoon()) ev.preventDefault();
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // D-304 冷开提速：页面一开始就并行拉本页数据（首次来访章页经文 / 人物库数据），代码到了直接用 window.__abEarlyFetch
+      (function () {
+        try {
+          if ("AskBibleBridge" in window || location.hostname === "pack.askbible.local") return;
+          var p = location.pathname, url = null, opt = undefined;
+          var m = /^(?:\/web)?\/read\/([a-z0-9]{3})\/\d+/i.exec(p);
+          if (m) {
+            var lcRaw = "";
+            try { lcRaw = localStorage.getItem("selah-locale-v1") || ""; } catch (e) {}
+            var fam = /zh-TW|zh-Hant/i.test(lcRaw) ? "zh-hant" : /^en/i.test(lcRaw) ? "en" : (!lcRaw && !/^zh/i.test(navigator.language || "zh") ? "en" : "zh-hans");
+            var defTid = fam === "zh-hant" ? "cuv-trad" : fam === "en" ? "web-en" : "cuv-simp";
+            var tid = defTid;
+            try {
+              var trRaw = localStorage.getItem("selah_read_bible_translation_v1");
+              if (trRaw) {
+                var parsedTr = JSON.parse(trRaw);
+                var pt = parsedTr && typeof parsedTr.primaryTranslationId === "string" ? parsedTr.primaryTranslationId : "";
+                var staticFam = {
+                  "cuv-simp": "zh-hans", "cbs-zh": "zh-hans", "otb-zh-hans": "zh-hans", "swcb-zh": "zh-hans",
+                  "cuv-trad": "zh-hant", "otb-zh-hant": "zh-hant",
+                  "web-en": "en", "ust-en": "en", "kjv": "en", "asv": "en", "bbe-en": "en", "dby-en": "en", "gnv-en": "en", "otb-en-gb": "en", "ylt-en": "en"
+                };
+                if (pt && staticFam[pt] === fam) tid = pt;
+                else if (pt === "esv" && fam === "en") tid = "web-en";
+              }
+            } catch (e) {}
+            url = "/scripture/" + tid + "/" + m[1].toUpperCase() + ".json"; opt = { cache: "force-cache" };
+          } else if (/^(?:\/web)?\/(?:explore\/figures|figures)(?:\/|$)/.test(p)) {
+            url = "/api-static/explore-figures.json";
+          }
+          if (/^(?:\/web)?\/(panorama|journey)$/.test(p)) {
+            // 地图是内嵌的 kd.askbible.me：先建好连接，省掉 iframe 起步时的 DNS/TLS 往返（D-304）
+            var pc = document.createElement("link");
+            pc.rel = "preconnect"; pc.href = "https://kd.askbible.me"; pc.crossOrigin = "anonymous";
+            document.head.appendChild(pc);
+            var pc2 = document.createElement("link");
+            pc2.rel = "preconnect"; pc2.href = "https://kd.askbible.me";
+            document.head.appendChild(pc2);
+            // 直接在 HTML 里起地图 iframe（覆盖新老用户与三语），不等外壳代码；KandaoMapStage 挂载后接管这同一个 iframe（D-304）
+            if (/^(?:\/web)?\/panorama$/.test(p) && !location.search) {
+              var rawLc = localStorage.getItem("selah-locale-v1") || "";
+              var lang = /zh-TW|zh-Hant/i.test(rawLc) ? "zh-TW" : /^en/i.test(rawLc) ? "en" : (!rawLc && !/^zh/i.test(navigator.language || "zh") ? "en" : "zh-CN");
+              var KD_MAP = {EXO:"EXOD",DEU:"DEUT",JOS:"JOSH",JDG:"JUDG",RUT:"RUTH","1SA":"1SAM","2SA":"2SAM","1KI":"1KGS","2KI":"2KGS","1CH":"1CHR","2CH":"2CHR",EZR:"EZRA",EST:"ESTH",PSA:"PS",PRO:"PROV",ECC:"ECCL",SNG:"SONG",EZK:"EZEK",JOL:"JOEL",AMO:"AMOS",OBA:"OBAD",JON:"JONAH",NAM:"NAH",ZEP:"ZEPH",ZEC:"ZECH",MAT:"MATT",MRK:"MARK",LUK:"LUKE",JHN:"JOHN",ACT:"ACTS","1CO":"1COR","2CO":"2COR",PHP:"PHIL","1TH":"1THESS","2TH":"2THESS","1TI":"1TIM","2TI":"2TIM",TIT:"TITUS",PHM:"PHLM","1PE":"1PET","2PE":"2PET","1JN":"1JOHN","2JN":"2JOHN","3JN":"3JOHN",JUD:"JUDE"};
+              var kdBook = "gen", kdCh = 1;
+              try {
+                var last = JSON.parse(localStorage.getItem("askbible-read-last-v1") || "null");
+                if (last && last.bookId) {
+                  var upper = String(last.bookId).trim().toUpperCase();
+                  kdBook = KD_MAP[upper] || upper;
+                  var c = Number(last.chapter);
+                  if (c >= 1) kdCh = Math.floor(c);
+                }
+              } catch (e) {}
+              var f = document.createElement("iframe");
+              f.id = "ab-kd-early"; f.title = "看到 · 3D 圣经地图"; f.allow = "fullscreen; autoplay";
+              f.src = "https://kd.askbible.me/?book=" + encodeURIComponent(kdBook) + "&ch=" + kdCh + "&embed=1&ref=askbible-panorama&lang=" + encodeURIComponent(lang) + "&hud=0&seamless=1&tab=read&bottomOffset=68";
+              // 顶部安全区一起带上，否则冷开时 kd 顶栏退回 12px 撞刘海（kd D-372）：先取原生壳注入值，再量 env(safe-area-inset-top)
+              try {
+                var topInset = Number((window.__ASKBIBLE_INIT__ || {}).topInset) || 0;
+                if (!(topInset > 0)) {
+                  var probe = document.createElement("div");
+                  probe.style.cssText = "position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none";
+                  document.documentElement.appendChild(probe);
+                  topInset = probe.getBoundingClientRect().height || 0;
+                  probe.remove();
+                }
+                if (topInset > 0) f.src += "&topOffset=" + Math.min(120, Math.round(topInset));
+              } catch (e) {}
+              f.setAttribute("style", "position:fixed;inset:0;width:100%;height:100dvh;border:0;z-index:10;background:#1C1410");
+              f.onload = function () { f.setAttribute("data-frame-loaded", "1"); };
+              // 地图舞台挂上后「看到」会发 kandao:stage-tone：以它为就绪信号，外壳再开始下载 / 执行（D-304）
+              window.addEventListener("message", function (ev) {
+                if (ev.origin !== "https://kd.askbible.me" || !ev.data || ev.data.type !== "kandao:stage-tone") return;
+                f.setAttribute("data-tone", String(ev.data.tone || ""));
+                if (!f.hasAttribute("data-loaded")) { f.setAttribute("data-loaded", "1"); f.dispatchEvent(new Event("ab-ready")); }
+              });
+              document.body.appendChild(f);
+            }
+          }
+          if (/^(?:\/web)?\/read/.test(p)) {
+            var l = document.createElement("link");
+            l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "anonymous"; l.href = "/api-static/bible-translations-catalog.json";
+            document.head.appendChild(l);
+          }
+          if (!url) return;
+          // 人物库数据带版本号，否则边缘会把旧的那份发一整天（D-532）；经文不变，不用带
+          var req = fetch(url.indexOf("/api-static/") === 0 ? url + "?v=__AB_REV__" : url, opt); req.catch(function () {});
+          (window.__abEarlyFetch = window.__abEarlyFetch || {})[url] = req;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

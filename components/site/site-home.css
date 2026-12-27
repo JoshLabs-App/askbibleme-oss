@@ -1,0 +1,888 @@
+/**
+ * 官网 `/`：纯色纸感 + 大字留白（D-10）。浅色羊皮纸、深色夜读，色值取自
+ * `docs/design-color-system.md` 的主色系（暖色、低饱和），唯一的亮点是琥珀色细线。
+ * 深色跟 `html.dark`（由 `SYNC_HTML_DARK_CLASS_BOOT_SCRIPT` 按系统设置同步）。
+ */
+.site-home {
+  --sh-bg: var(--ab-c-paper-50);
+  --sh-bg-glow: var(--ab-c-paper-50);
+  --sh-bg-deep: var(--ab-c-cream-200);
+  --sh-ink: var(--ab-c-ink-900);
+  --sh-muted: var(--ab-c-umber-700);
+  --sh-faint: rgb(var(--ab-c-umber-700-rgb) / 0.62);
+  --sh-line: rgb(var(--ab-c-umber-700-rgb) / 0.16);
+  --sh-accent: var(--ab-c-amber-800);
+  --sh-card: rgb(var(--ab-c-paper-50-rgb) / 0.72);
+  --sh-btn-bg: var(--ab-c-bark-700);
+  --sh-btn-ink: var(--ab-c-paper-50);
+
+  min-height: 100cqh;
+  color: var(--sh-ink);
+  background-color: var(--sh-bg);
+  background-image: radial-gradient(
+    120% 70% at 50% 0%,
+    var(--sh-bg-glow) 0%,
+    var(--sh-bg) 46%,
+    var(--sh-bg-deep) 100%
+  );
+  /* 全站 body 关了选字；官网是给人读的，放开 */
+  user-select: text;
+  -webkit-user-select: text;
+  padding-left: var(--askbible-safe-left);
+  padding-right: var(--askbible-safe-right);
+}
+
+html.dark .site-home {
+  --sh-bg: var(--ab-c-ink-900);
+  --sh-bg-glow: var(--ab-c-bark-800);
+  --sh-bg-deep: var(--ab-c-ink-900);
+  --sh-ink: var(--ab-c-cream-100);
+  --sh-muted: var(--ab-c-tan-200);
+  --sh-faint: rgb(var(--ab-c-tan-200-rgb) / 0.78);
+  --sh-line: rgb(var(--ab-c-tan-200-rgb) / 0.16);
+  --sh-accent: var(--ab-c-amber-300);
+  --sh-card: rgb(var(--ab-c-bark-850-rgb) / 0.6);
+  --sh-btn-bg: var(--ab-c-cream-100);
+  --sh-btn-ink: var(--ab-c-ink-900);
+}
+
+.site-home a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-home__wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── 顶栏 ───────────────────────────────────────── */
+.site-home__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: calc(var(--askbible-safe-top) + 18px);
+  padding-bottom: 18px;
+}
+
+.site-home__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 顶栏标志：带黄底的 App 图标，和切换条里的一致 */
+.site-home__brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 23%;
+}
+
+.site-home__langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.site-home__lang {
+  min-height: 44px;
+  padding: 0 9px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--sh-faint);
+  cursor: pointer;
+}
+
+.site-home__lang[aria-pressed="true"] {
+  color: var(--sh-ink);
+  font-weight: 600;
+}
+
+/* ── 首屏：一句话、一个入口 ─────────────────────── */
+.site-home__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 84px;
+  text-align: center;
+}
+
+/* 手机上：文字和四个入口占第一屏，下面留一截让手机模型的顶露出来，提示往下还有 */
+/* 内容从上往下排、不垂直居中：各软件的标题和入口高矮不一，居中的话一切换，上面那排图标会跟着上下跳 */
+.site-home__hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: calc(100cqh - 82px - 96px - var(--askbible-safe-top));
+  padding: clamp(24px, 6cqh, 52px) 0 40px;
+}
+
+/* ── 手机模型 ───────────────────────────────────── */
+.site-home__phone {
+  --sh-phone-bezel: var(--ab-c-ink-900);
+  flex-shrink: 0;
+  width: min(280px, 72cqw);
+  padding: 9px;
+  border-radius: 46px;
+  background: var(--sh-phone-bezel);
+  box-shadow:
+    0 0 0 1px rgb(var(--ab-c-white-rgb) / 0.06) inset,
+    0 44px 80px -36px rgb(60 40 20 / 0.55),
+    0 18px 36px -24px rgb(60 40 20 / 0.4);
+}
+
+html.dark .site-home__phone {
+  --sh-phone-bezel: var(--ab-c-black);
+  box-shadow:
+    0 0 0 1px rgb(var(--ab-c-tan-200-rgb) / 0.2),
+    0 44px 80px -36px rgb(var(--ab-c-black-rgb) / 0.8);
+}
+
+.site-home__phone-screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 37px;
+  aspect-ratio: 600 / 1299;
+  background: var(--sh-bg-deep);
+}
+
+/* 几个软件的画面叠着放，轮到的那层淡入；没轮到的隐藏起来，键盘也点不到 */
+.site-home__phone-stack {
+  position: relative;
+}
+
+.site-home__phone-layer {
+  transition: opacity 0.6s ease;
+}
+
+.site-home__phone-layer + .site-home__phone-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.site-home__phone-layer[data-on="0"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-home__phone-layer,
+  .site-home__phone-layer[data-on="0"] {
+    transition: none;
+  }
+}
+
+/* 真的网页版首页：按 390 × 844 排版再缩进来（缩放比例由组件算），只看不能点 */
+.site-home__phone-live {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.site-home__phone-live[data-ready="1"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-home__phone-live {
+    transition: none;
+  }
+}
+
+.site-home__phone-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+/* 小小圣经：深蓝底（和频道头像同色系），封面横放，下面头像、名字、那句话 */
+.site-home__phone-screen--lb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8%;
+  background: var(--ab-c-ink-900);
+  color: var(--ab-c-cream-100);
+  text-align: center;
+}
+
+.site-home__phone-screen--lb .site-home__lb-cover {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.site-home__phone-screen--lb .site-home__lb-avatar {
+  width: 56px;
+  height: 56px;
+  margin-top: 26px;
+  border-radius: 50%;
+}
+
+.site-home__lb-name {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.site-home__lb-slogan {
+  max-width: 78%;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: 0.78;
+}
+
+/* 别的软件的截图：叠在一起，轮到的那张淡入 */
+.site-home__phone-screen .site-home__phone-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.site-home__phone-screen .site-home__phone-slide[data-on="1"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-home__phone-screen .site-home__phone-slide {
+    transition: none;
+  }
+}
+
+/* ── 首屏软件切换（D-22） ───────────────────────── */
+.site-home__apps {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-bottom: 34px;
+}
+
+.site-home__app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  /* 最宽 76px，手机窄屏按比例收，不伸出屏幕（发布前门禁溢出项） */
+  width: 76px;
+  flex-shrink: 1;
+  min-width: 0;
+  padding: 10px 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--sh-faint);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-home__app img {
+  width: 44px;
+  height: 44px;
+  border-radius: 23%;
+}
+
+.site-home__app:hover {
+  color: var(--sh-ink);
+}
+
+.site-home__app[aria-selected="true"] {
+  border-color: var(--sh-line);
+  background: var(--sh-card);
+  color: var(--sh-ink);
+  font-weight: 600;
+}
+
+/* 自动轮播时，选中的那个底下有一条细线慢慢走满，走满就换下一个；停着的时候不显示 */
+.site-home__apps[data-rotating="1"] .site-home__app[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 3px;
+  left: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--sh-accent);
+  transform-origin: left center;
+  animation: site-home-app-progress var(--sh-rotate-ms, 6500ms) linear both;
+}
+
+@keyframes site-home-app-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.site-home__platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  margin-bottom: 20px;
+  padding: 4px 12px;
+  border: 1px solid var(--sh-line);
+  border-radius: 999px;
+  background: var(--sh-card);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--sh-muted);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-home__platform-pill:hover {
+  border-color: var(--sh-accent);
+  color: var(--sh-ink);
+}
+
+.site-home__rule {
+  width: 36px;
+  height: 1px;
+  margin: 0 auto 30px;
+  background: var(--sh-accent);
+}
+
+.site-home__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 9.4cqw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+.site-home--en .site-home__title {
+  letter-spacing: 0;
+  line-height: 1.14;
+}
+
+.site-home__sub {
+  max-width: 30em;
+  margin: 26px auto 0;
+  font-size: clamp(1rem, 3.9cqw, 1.16rem);
+  line-height: 1.9;
+  color: var(--sh-muted);
+  text-wrap: balance;
+}
+
+/* 首屏的四个版本入口：同样大小排成一组，网页版用深色底标成主入口 */
+/* min-height 按 AskBible 那组（两排入口 + 一行小字）留：各软件入口多少不一样，自动轮播时下面的内容不跟着上下跳 */
+.site-home__stores-block {
+  width: 100%;
+  max-width: 440px;
+  min-height: 196px;
+  margin-top: 44px;
+}
+
+.site-home__stores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 只有一个入口的软件：不拉满两列，居中放一个 */
+.site-home__stores--one {
+  grid-template-columns: minmax(0, 215px);
+  justify-content: center;
+}
+
+.site-home__stores-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--sh-muted);
+}
+
+.site-home__store {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 68px;
+  padding: 10px 8px;
+  border: 1px solid var(--sh-line);
+  border-radius: 14px;
+  background: var(--sh-card);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.site-home__store:hover {
+  border-color: var(--sh-accent);
+}
+
+.site-home__store--primary {
+  border-color: var(--sh-btn-bg);
+  background: var(--sh-btn-bg);
+}
+
+.site-home a.site-home__store--primary,
+.site-home__store--primary .site-home__store-sub {
+  color: var(--sh-btn-ink);
+}
+
+.site-home__store--primary .site-home__store-sub {
+  opacity: 0.78;
+}
+
+.site-home__store--primary:hover {
+  border-color: var(--sh-btn-bg);
+  opacity: 0.92;
+}
+
+.site-home__store:active {
+  transform: scale(0.98);
+}
+
+/* 入口前的图标：都是单色、跟文字色（网页版是 AskBible 的标志，其余是商店 / 系统标）；别的软件用它自己的 App 图标（圆角方块） */
+.site-home__entry-icon {
+  flex-shrink: 0;
+}
+
+.site-home__entry-icon--app {
+  display: block;
+  border-radius: 23%;
+}
+
+.site-home__store-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.site-home__store-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.site-home__store-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--sh-muted);
+  white-space: nowrap;
+}
+
+/* 英文名字长（Open the web app），加了图标后窄屏放不下，字收一点 */
+.site-home--en .site-home__store {
+  gap: 7px;
+  padding-inline: 5px;
+}
+
+.site-home--en .site-home__store-name {
+  font-size: 13px;
+}
+
+.site-home--en .site-home__store-sub {
+  font-size: 10.5px;
+}
+
+@container app (max-width: 380px) {
+  .site-home--en .site-home__store {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+
+  .site-home--en .site-home__store-name {
+    font-size: 12.5px;
+  }
+}
+
+/* ── 通用分节 ───────────────────────────────────── */
+.site-home__section {
+  padding: 84px 0;
+  border-top: 1px solid var(--sh-line);
+}
+
+.site-home__heading {
+  margin: 0;
+  font-size: clamp(1.5rem, 5.4cqw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.site-home--en .site-home__heading {
+  letter-spacing: 0;
+}
+
+.site-home__intro {
+  max-width: 34em;
+  margin: 18px 0 0;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--sh-muted);
+}
+
+/* ── 引言 ───────────────────────────────────────── */
+.site-home__quote {
+  padding: 96px 0;
+  border-top: 1px solid var(--sh-line);
+  text-align: center;
+}
+
+.site-home__quote p {
+  margin: 0;
+}
+
+.site-home__quote-main {
+  font-size: clamp(1.6rem, 6.6cqw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.site-home--en .site-home__quote-main {
+  letter-spacing: 0;
+  font-style: italic;
+}
+
+.site-home__quote-note {
+  margin-top: 14px !important;
+  font-size: 15px;
+  color: var(--sh-faint);
+}
+
+/* ── 四条原则 ───────────────────────────────────── */
+.site-home__principles {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-home__principle {
+  padding: 26px 0;
+  border-top: 1px solid var(--sh-line);
+}
+
+.site-home__num {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--sh-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.site-home__item-title {
+  margin: 10px 0 0;
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.site-home__item-body {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--sh-muted);
+}
+
+/* ── 怎样陪你 ───────────────────────────────────── */
+.site-home__highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-top: 44px;
+}
+
+.site-home__eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--sh-accent);
+}
+
+.site-home--en .site-home__eyebrow {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── 我们不是什么 ───────────────────────────────── */
+.site-home__nots {
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-home__nots li {
+  padding: 16px 0;
+  border-top: 1px solid var(--sh-line);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--sh-muted);
+}
+
+.site-home__nots li:last-child {
+  border-bottom: 1px solid var(--sh-line);
+}
+
+/* ── 各版本入口 ─────────────────────────────────── */
+.site-home__versions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.site-home__version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 92px;
+  padding: 20px 22px;
+  border: 1px solid var(--sh-line);
+  border-radius: 18px;
+  background: var(--sh-card);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.site-home__version:hover {
+  border-color: var(--sh-accent);
+}
+
+.site-home__version:active {
+  transform: scale(0.99);
+}
+
+.site-home__version-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.site-home__version-title {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.site-home__version-body {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sh-muted);
+}
+
+.site-home__version-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--sh-accent);
+  white-space: nowrap;
+}
+
+.site-home__closing {
+  max-width: 32em;
+  margin: 72px auto 0;
+  font-size: 15px;
+  line-height: 2;
+  text-align: center;
+  color: var(--sh-muted);
+  text-wrap: balance;
+}
+
+/* ── 页脚 ───────────────────────────────────────── */
+.site-home__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 0 calc(var(--askbible-safe-bottom) + 34px);
+  border-top: 1px solid var(--sh-line);
+  font-size: 13px;
+  color: var(--sh-faint);
+}
+
+.site-home__footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.site-home__footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--sh-muted);
+}
+
+.site-home__footer nav a:hover {
+  color: var(--sh-ink);
+}
+
+.site-home a:focus-visible,
+.site-home button:focus-visible {
+  outline: 2px solid var(--sh-accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.site-home a.site-home__version:focus-visible {
+  border-radius: 18px;
+}
+
+.site-home a.site-home__store:focus-visible {
+  border-radius: 14px;
+}
+
+/* 首屏缓慢展开（体验哲学：缓慢展开、呼吸感）；系统要求减少动效时不动 */
+@keyframes site-home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.site-home__hero-text > *,
+.site-home__phone {
+  animation: site-home-rise 0.9s ease both;
+}
+
+.site-home__hero-text > :nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.site-home__hero-text > :nth-child(5) {
+  animation-delay: 0.24s;
+}
+
+.site-home__phone {
+  animation-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-home__hero-text > *,
+  .site-home__phone {
+    animation: none;
+  }
+
+  .site-home__store,
+  .site-home__version,
+  .site-home__app {
+    transition: none;
+  }
+}
+
+@container app (min-width: 768px) {
+  .site-home__wrap {
+    padding: 0 40px;
+  }
+
+  .site-home__section {
+    padding: 128px 0;
+  }
+
+  .site-home__quote {
+    padding: 148px 0;
+  }
+
+
+  .site-home__principles {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+  }
+
+  .site-home__highlights {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+
+  .site-home__versions {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* 同系列工具只有三张卡，两列会落单，宽屏也一行一张 */
+  .site-home__versions--single {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 宽屏：左边一句话和四个入口，右边手机模型 */
+@container app (min-width: 900px) {
+  .site-home__hero {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 72px;
+    min-height: calc(100cqh - 82px);
+    padding-bottom: 64px;
+    text-align: left;
+  }
+
+  .site-home__hero-text {
+    align-items: flex-start;
+    align-self: flex-start;
+    width: auto;
+    min-height: 0;
+    padding: clamp(40px, 9cqh, 120px) 0 0;
+  }
+
+  .site-home__rule {
+    margin-left: 0;
+  }
+
+  .site-home__apps {
+    justify-content: flex-start;
+    margin-left: -8px;
+  }
+
+  .site-home__stores--one {
+    justify-content: start;
+  }
+
+  .site-home__title {
+    font-size: clamp(2.6rem, 4.6cqw, 3.9rem);
+  }
+
+  .site-home__sub {
+    margin-left: 0;
+  }
+
+  .site-home__phone {
+    width: 300px;
+  }
+}

@@ -1,0 +1,26 @@
+--- tools/check-read-illustrations.mjs	2026-12-21 05:13:33
++++ /tmp/askb-check5f/v2/check-read-illustrations.mjs	2026-12-21 05:27:30
+@@ -114,10 +114,11 @@
+ }
+ /* 地名：复用 tools/read-illustration-places.mjs 的正则和适用范围 */
+ function ruleApplies(rule, book, chapter) {
++  const opt = rule[2] ?? {};
+   const key = `${book}.${chapter}`;
+-  if (rule.books && !rule.books.includes(book)) return false;
+-  if (rule.only && !rule.only.includes(key)) return false;
+-  if (rule.except && rule.except.includes(key)) return false;
++  if (opt.books && !opt.books.includes(book)) return false;
++  if (opt.only && !opt.only.includes(key)) return false;
++  if (opt.except && opt.except.includes(key)) return false;
+   return true;
+ }
+ 
+@@ -176,7 +177,7 @@
+   for (const rule of PLACE_RULES) {
+     if (!ruleApplies(rule, e.book, e.chapter)) continue;
+     const re = new RegExp(rule[1]);
+-    const hit = entryText.match(re);
++    const hit = entryTextNoBook.match(re);
+     if (hit && !chapter.match(re)) warn(id, `提到地名「${hit[0]}」不在本章经文里`);
+   }
+ 

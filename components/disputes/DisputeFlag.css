@@ -1,0 +1,42 @@
+/* 事项 242：管理员才看得到的「分歧」红标。颜色只用令牌。 */
+.ab-dispute {
+  margin: 0.4rem 0;
+  font-size: 0.8125rem;
+  color: var(--ab-ink);
+}
+.ab-dispute > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--ab-status-danger);
+  border-radius: 999px;
+  color: var(--ab-status-danger);
+  background: color-mix(in srgb, var(--ab-status-danger) 8%, transparent);
+  cursor: pointer;
+  list-style: none;
+}
+.ab-dispute > summary::-webkit-details-marker {
+  display: none;
+}
+.ab-dispute-body {
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border-left: 3px solid var(--ab-status-danger);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--ab-status-danger) 8%, transparent);
+}
+.ab-dispute-topic {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+.ab-dispute-note,
+.ab-dispute-refs {
+  margin: 0.25rem 0 0;
+  color: var(--ab-ink-secondary);
+}
+.ab-dispute-views {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  line-height: 1.5;
+}

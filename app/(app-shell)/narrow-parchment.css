@@ -1,0 +1,26 @@
+/* 静态信息页：羊皮卷全页默认底，版心始终手机窄栏居中 */
+/* 读经 chrome 的宽屏断点写在 body 上（@container 不能选根节点，D-374），这里同时盖住 html 与 body */
+html[data-app-shell-safe-fill="parchment"]:has(.narrow-parchment-root),
+html[data-app-shell-safe-fill="parchment"]:has(.narrow-parchment-root) body {
+  --read-parchment-column-max: min(28rem, 100%);
+}
+
+.read-bible-parchment-column--narrow {
+  --read-parchment-pad-top: calc(
+    3.25rem + var(--askbible-safe-top)
+  );
+  --read-parchment-pad-x: max(1.25rem, calc(var(--askbible-safe-left) + 0.25rem));
+  --read-parchment-pad-x-end: max(1.25rem, calc(var(--askbible-safe-right) + 0.25rem));
+  padding-bottom: calc(5.75rem + var(--askbible-safe-bottom));
+}
+
+.narrow-parchment-root {
+  width: 100%;
+  max-width: min(var(--read-parchment-column-max, 28rem), 100%);
+  margin-inline: auto;
+  color: color-mix(in srgb, var(--ab-c-ink-900) 94%, transparent);
+}
+
+.dark .narrow-parchment-root {
+  color: color-mix(in srgb, var(--ab-c-cream-100) 94%, transparent);
+}

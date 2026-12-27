@@ -1,0 +1,142 @@
+/* 目录大纲双栏（BibleCatalogReadOutline）与宽屏侧栏章号格；目录选择弹层在 components/shared/bible-catalog */
+
+.read-jump-chapter-picker-grid {
+  padding-top: 0.35rem;
+}
+
+.read-jump-chapter-picker-grid .bible-catalog-chapter-cell--current {
+  border-color: color-mix(in srgb, var(--ab-c-amber-800) 48%, transparent);
+  background: var(--parchment-control-fill-strong, var(--ab-read-control-fill-strong));
+  font-weight: 700;
+}
+
+.bc-jump-testament-headers {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-bottom: 0.15rem;
+}
+
+.bc-jump-testament-header {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0.15rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.bc-jump-testament-header--old {
+  color: var(--ab-read-ot-speech);
+}
+
+.bc-jump-testament-header--new {
+  color: var(--ab-c-amber-600);
+}
+
+.bible-catalog-read-outline--jump-columns {
+  /* 正典目录的通用规则在后面会写回 block；跳转层必须始终保持 iOS 的旧约/新约双栏。 */
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.bible-catalog-read-outline--jump-columns .bc-jump-testament {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.bible-catalog-read-outline--jump-columns .bible-catalog-read-testament-body::before {
+  display: none;
+}
+
+.bc-jump-section-block {
+  margin-bottom: 0.35rem;
+  border-left: 2px solid var(--bc-jump-accent, color-mix(in srgb, var(--ab-c-amber-800) 45%, transparent));
+  padding-left: 0.35rem;
+}
+
+.bc-jump-section-title {
+  margin: 0 0 0.15rem;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.bc-jump-books {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.bc-jump-book-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  padding: 0.12rem 0.1rem;
+  text-align: left;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.bc-jump-book-row--compact:hover {
+  background: color-mix(in srgb, var(--ab-c-umber-500) 10%, transparent);
+}
+
+.bc-jump-book-row--compact.bc-jump-book-row--active {
+  background: color-mix(in srgb, var(--ab-c-umber-500) 8%, transparent);
+}
+
+.bc-jump-book-num {
+  flex-shrink: 0;
+  width: 1.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.bc-jump-book-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ab-c-ink-900);
+}
+
+.dark .bc-jump-book-name {
+  color: var(--ab-c-cream-100);
+}
+
+.dark .bc-jump-testament-header--old {
+  color: color-mix(in srgb, var(--ab-c-amber-300) 62%, var(--ab-c-cream-100) 38%);
+}
+
+.dark .bc-jump-testament-header--new {
+  color: color-mix(in srgb, var(--ab-c-amber-300) 68%, var(--ab-c-cream-100) 32%);
+}
+
+.bc-sheet-root--jump-catalog {
+  z-index: 10160;
+}
+
+.bc-sheet-root--jump-catalog .bc-sheet-panel {
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--ab-c-ink-900) 22%, transparent);
+}

@@ -1,0 +1,315 @@
+# 临时文件与重型缓存统一外置到 /Users/joshua/Desktop/APP/TEMP/AskBible-TEMP/（通过相对符号链接挂回项目）
+# 注意：外置软链条目严禁带尾部 "/"，确保 Git 同时忽略真实目录与符号链接
+node_modules
+.next
+.wrangler
+.cache
+.worktrees
+.cloudflare
+.vinext
+coverage
+dist
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# next.js / static out
+/out
+
+# 构建时由 scripts/write-app-build-meta.mjs 生成（与 data-app-build 对齐）
+/public/app-build.json
+/lib/generated/app-build-meta.json
+
+# production
+/build
+/dist/mobile/
+
+# Expo 离线 APK 媒体（npm run mobile:sync-offline-media 生成；视频体积大，缩略图可入库）
+/apps/askbible-mobile/assets/nature/videos/
+/apps/askbible-mobile/assets/music/tracks/
+/apps/askbible-mobile/assets/music/analysis/
+/apps/askbible-mobile/assets/audio/golden-verse-packs/
+# Android PAD fast-follow 音乐包（sync 生成，勿提交二进制）
+/apps/askbible-mobile/android/music_companion_pack/src/main/assets/
+
+# misc
+.DS_Store
+.env.local
+.env*.local
+*.aab
+*.pem
+# App Store / Play 上传密钥（本地 AA/ 目录，勿提交）
+/AA/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.tmp
+tmp-*
+
+# 译本 JSON 仅本机导入（体积大）；线上/CI 使用已入库的 data/bible/sqlite/*.sqlite
+# 本机改 JSON 后：npm run build:bible-sqlite
+
+# 由 npm run import:reader-verse-themes 从 BIBLE JSON 生成的本地主题库（体积大，不入库）
+/data/scripture/reader-verse-themes.sqlite
+
+# 后台 API 密钥（含明文 Key，仅保留 data/admin/ai-api-config.json.example 入仓）
+/data/admin/ai-api-config.json
+
+# 潮州语新约 MP3（npm run audio:teochew-pull 生成；manifest 入库）
+/public/audio/teochew-nt/*.mp3
+/public/audio/web-en/*.mp3
+
+# 本地备用目录（大体量备份，不入库；正式资源在 public/ 与 mobile assets）
+/00/
+
+# 本地导入/下载的大体积资源（不入库，避免 Review 卡死）
+/data/bible/uploads/
+/data/bible/blm-es-chapter-audio-manifest.json
+/data/bible/cantonese-v3-audio-manifest.json
+/data/bible/cantonese-v3-nt-audio-manifest.json
+/data/bible/hakka-audio-manifest.json
+/data/bible/open-usfm-chapter-segments.story.zh.json
+/public/audio/
+# 静态经文：prebuild 由 data/bible/sqlite/*.sqlite 生成（npm run build:static-scripture）。
+# sqlite 已入库且是 App 打包来源，JSON 再入库就是同一份数据存两遍。
+/public/scripture/
+/public/xrefs/
+/public/data/historical-creeds/
+# 音乐音频：统一由 Cloudflare R2 承载（next.config.mjs 有 /music/uploads/* → R2 重定向）。
+# 本机保留原文件作素材，不入库、不上 Render。
+/public/music/uploads/
+!/public/music/uploads/.gitkeep
+/public/verse-timings/*
+!/public/verse-timings/kjv/
+!/public/verse-timings/cuv-v20/
+# 网页读经静态资源：构建时由 sync-web-static-read-content 从 data/ 复制（体积大，不入库）
+/public/read/info-edition-v1-published.json
+/public/read/open-usfm-chapter-segments.zh.json
+/public/read/open-usfm-chapter-segments.story.t1.zh.json
+/public/read/generation-roles.json
+/public/read/companion/
+/public/read/info-edition/
+/kernel/dist-pack/
+/kernel/node_modules/
+/dist-edge-assets/
+/scripts/whisper-env/
+
+# 本机全本导读/引导版批量进度（见 npm run info-edition:batch）
+/data/bible/info-edition-v1-batch-state.json
+/data/bible/info-edition-v1-batch.lock
+/data/bible/telemetry-v1-store.json
+/data/feedback/feedback-submissions.jsonl
+
+# typescript
+next-env.d.ts
+*.tsbuildinfo
+
+# TV / webOS（本机实验，不部署、不入库）
+apps/askbible-tv-webos/
+app/(tv)/
+components/tv/
+lib/media/tv-client.ts
+lib/media/tv-shell-boot.ts
+scripts/sync-tv-content.mjs
+.snapshots/
+
+# 本机调试截图/录屏与工具配置（不入库）
+/.artifacts/
+/.claude/
+/tmp/
+/audio/
+/supabase/.temp/
+
+# info-edition sqlite 由 data/bible/info-edition-v1-published.json 生成
+# （npm run build:info-edition-sqlite），真源已入库，产物 25MB 不必再存一份。
+/data/bible/sqlite/info-edition.sqlite
+tools/.music-catalog.json
+tools/.reading-plans.json
+
+# 原生 App 的读后两版内容库：与 RN assets/content/info-edition.sqlite 同一份（26MB 产物，不入库），
+# 由 npm run gen:info-edition 从 RN 资源复制过来
+apps/askbible-ios/build
+apps/askbible-android/.gradle
+/apps/askbible-ios/AskBible/Resources/info-edition.sqlite
+/apps/askbible-android/app/src/main/assets/info-edition.sqlite
+
+# 原生 App 的首页场景素材（海报 / 柔焦海报 / 循环视频，~33MB）：由 tools/gen-nature-scenes.mjs 从 RN assets/nature 复制，不入库
+/apps/askbible-ios/AskBible/Resources/nature/
+/apps/askbible-android/app/src/main/assets/nature/
+
+# 原生 App 内置的 5 首音乐（~137MB）：与 RN 的 assets/music/tracks 同一份，不入库；从那里复制过来即可
+/apps/askbible-ios/AskBible/Resources/track-*.mp3
+/apps/askbible-android/app/src/main/assets/music/
+
+# 跟读时间轴库（6.5MB 产物，首次播放按需从 R2 拉取，不随安装包内置）：npm run build:verse-timings 生成
+/data/bible/sqlite/verse-timings.sqlite
+/apps/askbible-ios/AskBible/Resources/verse-timings.sqlite
+/apps/askbible-android/app/src/main/assets/verse-timings.sqlite
+
+# 会话里做 UI 验证留下的截图（一次性产物，重跑即得）
+/*.png
+# 本地备份与临时凭据副本，绝不入库
+*.bak
+*.bak-*
+
+# Cloudflare / 静态内核构建期按书卷/按包生成的静态数据（prebuild 自动生成）
+/public/data/chapter-segments/
+/public/data/bible-reading-plans/
+/public/data/static-bundles/
+/public/data/resource-packs/
+/public/api-static/
+/kernel/src/generated/
+/kernel/public/api-static/
+/kernel/public/branding/
+/kernel/public/images/
+/kernel/public/auth/
+/kernel/public/jd/
+/kernel/public/read/
+/kernel/public/site/
+/kernel/public/endpoints.json
+
+# 每晚测速产物只留本机（~/bin/speed-nightly.mjs 读盘，不进版本库，保持工作区干净）
+/docs/perf/nightly
+/docs/perf/runs
+
+# 外链巡检结果只留本机 TEMP（D-328），不进库
+/docs/links/
+
+# 独立发布的 MCP 分发包（各自为独立仓库，勿作 submodule 提交）
+tools/askbible-mcp/
+
+# WorkBuddy 本地工作记忆与工具状态（不进库）
+.workbuddy/
+
+# 大文件存 R2 不进 Git（见 docs/assets-r2.md，清单 assets-manifest.json，本地还原 npm run assets:fetch）
+# 试点批 docs-images-pilot：整目录已搬走的
+/docs/shots-chapter-context/*.png
+/docs/shots-illust-caption/*.png
+# 同目录还有保留小图的，逐文件忽略已搬走的大图
+/docs/design-concepts/illustrated-chapter-2026-12-19/shots/C-电脑.webp
+/docs/design-concepts/illustrated-chapter-2026-12-19/shots/上线版-手机.webp
+/docs/design-concepts/illustrated-chapter-2026-12-19/shots/上线版-电脑.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/1-米吉多六室城门-布局不合格.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/2-该撒利亚海岬宫殿.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/3-第一世纪岩凿墓.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/4-非利士神庙.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/5-米吉多城门-实拍-正面.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/6-米吉多城门-实拍-俯瞰.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/7-米吉多城门-Claude重出.webp
+/docs/design-concepts/route-map-2026-12-19/recon-samples/8-非利士神庙-Claude重出.webp
+/docs/design-concepts/route-map-2026-12-19/shots/出12-备选线图-手机.webp
+/docs/design-concepts/route-map-2026-12-19/shots/出12-手机-浅色.webp
+/docs/design-concepts/route-map-2026-12-19/shots/出12-手机-深色.webp
+/docs/design-concepts/route-map-2026-12-19/shots/创12-备选线图-手机.webp
+/docs/design-concepts/route-map-2026-12-19/shots/创12-手机-浅色.webp
+/docs/design-concepts/route-map-2026-12-19/shots/徒16-备选线图-手机.webp
+/docs/design-concepts/route-map-2026-12-19/shots/徒16-手机-浅色.webp
+
+# 第二批 public-media：整目录已搬走的
+/public/data/scenes/
+/public/nature/audio-uploads/
+/public/nature/uploads/
+# 同目录还有保留小文件的，逐文件忽略已搬走的大文件
+/public/golden-verses/bg-uploads/2b8b08709a5244a9890aaa4f1d3d09d6.png
+/public/golden-verses/bg-uploads/72ff670db2a14908a5bc36110c7991ad.png
+/public/golden-verses/bg-uploads/a7b21ace81304564bc4b8a4689586412.png
+/public/golden-verses/bg-uploads/c135f3ec4da843dea1cb2ad56bd87e33.png
+/public/golden-verses/bg-uploads/e09a7e8fc4284ba5947a5b8686f67d81.png
+/public/golden-verses/bg-uploads/fc7831e3d13d4c20911a7bcd93e55d21.png
+/public/nature/preview-posters/005ff1000c2046e2af6055b0d0d78792.jpg
+/public/nature/preview-posters/0b288d8250b2460788fd0f0e2efa828d.jpg
+/public/nature/preview-posters/1b9d41003c44438ea71d2070dc767ad2.jpg
+/public/nature/preview-posters/22f51c6fe07e4d58b8dd7aafa3edc040.jpg
+/public/nature/preview-posters/29918e4dffaa41b0b5d16a4c4ae459a1.jpg
+/public/nature/preview-posters/3736d8d552da45de84099a78ad8cc3eb.jpg
+/public/nature/preview-posters/95b8a1bfe7604806a66cb733eedd3975.jpg
+/public/nature/preview-posters/9a090c2be6a34caa9536861005726781.jpg
+/public/nature/preview-posters/a59d8302282b42a28d858a8d92c5ba58.jpg
+/public/nature/preview-posters/aaf87b9fcc864378a8b0cd099cb9a5c5.jpg
+/public/nature/preview-posters/d82f4a27a47d43b796abe0c837702963.jpg
+/public/nature/stills/morning-read.webp
+/public/read/illust/gen-ch02.webp
+/public/read/illust/gen-ch18.webp
+/public/read/illust/gen-ch23.webp
+/public/read/illust/gen-ch26.webp
+/public/read/illust/gen-ch30.webp
+/public/read/illust/gen-ch35.webp
+
+# 第三批 apps-copies：双端复制件不进 Git，构建前 npm run native:sync 从真源复制
+# （sqlite 真源 data/bible/sqlite/，companion 真源 data/companion/，
+#  reading-plans 真源 data/bible-reading-plans/built/，
+#  home-verse-manifest 存 R2 由 fetch-assets --batch apps-copies 拉回；
+#  app-pack 是 build:kernel 生成物，见 docs/assets-r2.md）
+/apps/askbible-ios/AskBible/Resources/web-en.sqlite
+/apps/askbible-ios/AskBible/Resources/cuv-simp.sqlite
+/apps/askbible-ios/AskBible/Resources/cuv-trad.sqlite
+/apps/askbible-ios/AskBible/Resources/scripture-xrefs.sqlite
+/apps/askbible-ios/AskBible/Resources/companion-index.json
+/apps/askbible-ios/AskBible/Resources/home-verse-manifest.json
+/apps/askbible-ios/AskBible/Resources/reading-plans/
+/apps/askbible-ios/AskBible/Resources/app-pack.bundle/
+/apps/askbible-android/app/src/main/assets/web-en.sqlite
+/apps/askbible-android/app/src/main/assets/cuv-simp.sqlite
+/apps/askbible-android/app/src/main/assets/cuv-trad.sqlite
+/apps/askbible-android/app/src/main/assets/scripture-xrefs.sqlite
+/apps/askbible-android/app/src/main/assets/companion-index.json
+/apps/askbible-android/app/src/main/assets/home-verse-manifest.json
+/apps/askbible-android/app/src/main/assets/reading-plans/
+/apps/askbible-android/app/src/main/assets/app-pack/
+
+# 第四批 data-json：data/public 大 JSON 存 R2，构建前 fetch-assets --batch data-json 拉回
+# （prebuild/check/dev/native:sync 已接；见 docs/assets-r2.md）
+/data/bible-reading-plans/built/esveverydayinword.json
+/data/bible-reading-plans/built/esvliterarystudybible.json
+/data/bible-reading-plans/built/mcheyne.json
+/data/bible-reading-plans/built/oneyearchronological.json
+/data/bible/annotations/speech-spans-v1.json
+/data/bible/annotations/speech-spans-v2.json
+/data/bible/open-usfm-chapter-segments.json
+/data/bible/open-usfm-chapter-segments.story.t1.zh.json
+/data/bible/open-usfm-chapter-segments.story.t2.zh.json
+/data/bible/open-usfm-chapter-segments.zh.json
+/data/bible/uploads/bbe-en.json
+/data/bible/uploads/cuv-simp.json
+/data/bible/uploads/cuv-trad.json
+/data/bible/uploads/rv1909-es.json
+/data/bible/uploads/web-en.json
+/data/bible/web-en-chapter-audio-manifest.json
+/data/companion/companion-index.json
+/data/scripture/theme-repeat-ge5-meta.json
+/public/data/home-prayer-pools/home-golden-v2/pack-en.json
+/public/data/home-prayer-pools/home-golden-v2/pack-zh-CN.json
+/public/data/home-prayer-pools/home-golden-v2/pack-zh-TW.json
+/public/data/home-prayer-pools/theme-repeat-ge5/manifest.json
+/public/jd/data/books-final.json
+/public/jd/data/books.json
+/public/music/analysis/0bcf383c617744a0b5fe3afc49584191.json
+/public/music/analysis/de2d329fa5c14ea2912aa93ce1867181.json
+
+# 第五批 bible-sqlite：data/bible/sqlite 20 个译本库存 R2，构建前 fetch-assets --batch bible-sqlite 拉回
+# （prebuild/check/dev/native:sync 已接；info-edition/verse-timings 生成库的忽略规则在上方，见 docs/assets-r2.md）
+/data/bible/sqlite/asv.sqlite
+/data/bible/sqlite/bbe-en.sqlite
+/data/bible/sqlite/blm-es.sqlite
+/data/bible/sqlite/cbs-zh.sqlite
+/data/bible/sqlite/cuv-simp.sqlite
+/data/bible/sqlite/cuv-trad.sqlite
+/data/bible/sqlite/dby-en.sqlite
+/data/bible/sqlite/gnv-en.sqlite
+/data/bible/sqlite/heb-leningrad.sqlite
+/data/bible/sqlite/kjv.sqlite
+/data/bible/sqlite/otb-en-gb.sqlite
+/data/bible/sqlite/otb-zh-hans.sqlite
+/data/bible/sqlite/otb-zh-hant.sqlite
+/data/bible/sqlite/rv1909-es.sqlite
+/data/bible/sqlite/rvg-es.sqlite
+/data/bible/sqlite/scripture-xrefs.sqlite
+/data/bible/sqlite/swcb-zh.sqlite
+/data/bible/sqlite/ust-en.sqlite
+/data/bible/sqlite/web-en.sqlite
+/data/bible/sqlite/ylt-en.sqlite

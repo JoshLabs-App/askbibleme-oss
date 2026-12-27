@@ -1,0 +1,139 @@
+/* 探索页最下面的「更新说明」（JOSHUA 2026-12-13；12-18 改原位折叠，不再框内滚动），只用语义令牌 */
+
+.explore-release-notes {
+  scroll-margin-top: calc(var(--askbible-safe-top) + 56px);
+}
+
+.explore-release-notes__card {
+  border-radius: var(--ab-radius-card);
+  border: 1px solid var(--ab-border);
+  background-color: var(--ab-surface-translucent);
+  padding: 0 14px;
+}
+
+.explore-release-notes__latest {
+  padding: 12px 0 10px;
+}
+
+.explore-release-notes__date-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.explore-release-notes__date {
+  font-size: calc(12px * var(--app-text-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ab-ink-muted);
+}
+
+.explore-release-notes__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border-strong);
+  background-color: var(--ab-accent-soft);
+  font-size: calc(10.5px * var(--app-text-scale, 1));
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ab-accent-ink);
+}
+
+.explore-release-notes__title {
+  margin: 4px 0 6px;
+  font-size: calc(14px * var(--app-text-scale, 1));
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ab-ink);
+}
+
+.explore-release-notes__items {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.explore-release-notes__items li {
+  margin: 3px 0;
+  font-size: calc(12.5px * var(--app-text-scale, 1));
+  line-height: 1.55;
+  color: var(--ab-ink-muted);
+}
+
+.explore-release-notes__items li::marker {
+  color: var(--ab-border-strong);
+}
+
+.explore-release-notes__items--past {
+  padding-bottom: 10px;
+}
+
+.explore-release-notes__more,
+.explore-release-notes__older {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 6px 0 0;
+  font: inherit;
+  font-size: calc(12.5px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  cursor: pointer;
+}
+
+.explore-release-notes__past {
+  border-top: 1px solid var(--ab-hairline);
+}
+
+.explore-release-notes__past-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.explore-release-notes__past-row::-webkit-details-marker {
+  display: none;
+}
+
+.explore-release-notes__past-date {
+  flex: none;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink-muted);
+}
+
+.explore-release-notes__past-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: calc(13.5px * var(--app-text-scale, 1));
+  color: var(--ab-ink);
+}
+
+.explore-release-notes__chevron {
+  flex: none;
+  color: var(--ab-ink-faint);
+  transition: transform 0.2s ease;
+}
+
+.explore-release-notes__past[open] .explore-release-notes__chevron {
+  transform: rotate(180deg);
+}
+
+.explore-release-notes__older {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border-top: 1px solid var(--ab-hairline);
+  text-align: center;
+  font-weight: 500;
+  color: var(--ab-ink-muted);
+}

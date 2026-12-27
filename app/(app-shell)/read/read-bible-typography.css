@@ -1,0 +1,268 @@
+/* /read、/prayer：默认系统字体；字族与字号由 `ReadBibleTypographyProvider` 写 `documentElement` CSS 变量 */
+.read-bible-typography {
+  font-family: var(
+    --read-bible-font-family,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    "Noto Sans CJK SC",
+    "Noto Sans SC",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Source Han Sans SC",
+    "WenQuanYi Micro Hei",
+    sans-serif
+  );
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  text-spacing-trim: space-first;
+}
+
+/* 精装书级现代 CSS 排版增强：禁用 text-wrap:pretty 与标点悬挂（WebKit 下整段缩窄导致右侧大留白、Chromium 下末四行偷字参差不齐） */
+.read-bible-typography p {
+  text-spacing-trim: space-first;
+}
+
+.read-bible-typography h1,
+.read-bible-typography h2,
+.read-bible-typography h3 {
+  text-wrap: balance;
+}
+
+.read-bible-parchment-shell :is(.font-serif, .font-sans), .read-bible-typography :is(.font-serif, .font-sans) {
+  font-family: inherit;
+}
+
+/** 读经设置弹层：对齐 App `ReadBibleSettingsPanel`（约 90% 屏宽、上限 ~360px） */
+.read-bible-settings-sheet {
+  position: absolute !important;
+  width: min(90cqw, 22.5rem) !important;
+  max-width: 22.5rem !important;
+  border-radius: 10px;
+  padding: 0.75rem 0.75rem 1.125rem;
+  gap: 0.75rem;
+  box-shadow: 0 0 0 100cqmax rgb(var(--ab-c-ink-900-rgb) / 0.35), 0 2px 8px rgb(var(--ab-c-bark-800-rgb) / 0.06);
+}
+
+.read-bible-settings-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.read-bible-settings-row > .material-icons {
+  display: inline-flex;
+  width: 26px;
+  min-width: 26px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+}
+
+.read-bible-settings-sheet .read-bible-settings-field-label {
+  display: block;
+  margin: 0.5rem 0 0.25rem;
+  font-size: calc(11px * var(--app-text-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 78%, transparent);
+}
+
+.read-bible-settings-audio-row p:not(.read-bible-settings-field-label) {
+  display: none;
+}
+
+.read-bible-settings-sheet .read-bible-settings-field-label:first-child {
+  margin-top: 0;
+}
+
+.read-bible-settings-select {
+  position: relative;
+  margin-top: 0;
+}
+
+.read-bible-settings-select--open {
+  z-index: 25;
+}
+
+.read-bible-settings-select__trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+  min-height: 2.125rem;
+  border-radius: 6px;
+  border: 1px solid var(--parchment-control-border, rgb(var(--ab-c-amber-800-rgb) / 0.28));
+  background: var(--parchment-control-fill, rgb(var(--ab-c-paper-50-rgb) / 0.52));
+  padding: 0.4375rem 0.625rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.read-bible-settings-select__trigger:hover:not(:disabled) {
+  background: var(--parchment-control-fill-strong, rgb(var(--ab-c-paper-50-rgb) / 0.62));
+}
+
+.dark .read-bible-settings-select__trigger {
+  border-color: rgb(var(--ab-c-cream-100-rgb) / 0.22);
+  background: rgb(var(--ab-c-bark-850-rgb) / 0.92);
+}
+
+.dark .read-bible-settings-select__trigger:hover:not(:disabled) {
+  background: rgb(var(--ab-c-bark-700-rgb) / 0.96);
+}
+
+.read-bible-settings-select__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.read-bible-settings-select__value {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(13px * var(--app-text-scale, 1));
+  line-height: 1.35;
+  color: var(--ab-c-ink-900);
+}
+
+.dark .read-bible-settings-select__value {
+  color: var(--ab-c-cream-100);
+}
+
+.read-bible-settings-select__menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 16rem;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 6px;
+  border: 1px solid var(--parchment-control-border, rgb(var(--ab-c-amber-800-rgb) / 0.28));
+  background-color: var(--parchment-control-fill-strong, rgb(var(--ab-c-paper-50-rgb) / 0.96));
+  background-image: none;
+  box-shadow: 0 8px 24px rgb(var(--ab-c-ink-900-rgb) / 0.12);
+  color-scheme: light;
+}
+
+.dark .read-bible-settings-select__menu {
+  background-color: var(--ab-c-bark-850);
+  border-color: color-mix(in srgb, var(--ab-c-cream-100) 18%, transparent);
+  box-shadow: 0 8px 24px rgb(var(--ab-c-black-rgb) / 0.35);
+  color-scheme: dark;
+}
+
+.read-bible-settings-select__option {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0.5625rem 0.625rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ab-c-ink-900);
+}
+
+.dark .read-bible-settings-select__option {
+  color: var(--ab-c-cream-100);
+}
+
+.read-bible-settings-select__option:hover {
+  background: rgb(var(--ab-c-umber-500-rgb) / 0.1);
+}
+
+.dark .read-bible-settings-select__option:hover {
+  background: color-mix(in srgb, var(--ab-c-cream-100) 10%, transparent);
+}
+
+.read-bible-settings-select__option--active {
+  background: rgb(var(--ab-c-umber-500-rgb) / 0.08);
+}
+
+.dark .read-bible-settings-select__option--active {
+  background: color-mix(in srgb, var(--ab-c-cream-100) 8%, transparent);
+}
+
+.read-bible-settings-select__check {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--ab-c-umber-700) 42%, transparent);
+  background: rgb(var(--ab-c-paper-50-rgb) / 0.72);
+  font-size: 0;
+  line-height: 0;
+}
+
+.read-bible-settings-select__option--active .read-bible-settings-select__check {
+  border-color: color-mix(in srgb, var(--ab-c-umber-700) 62%, transparent);
+  background: rgb(var(--ab-c-umber-500-rgb) / 0.14);
+}
+
+.read-bible-settings-select__check::after {
+  content: "";
+  display: block;
+  width: 0.45rem;
+  height: 0.25rem;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ab-c-bark-700) 88%, transparent);
+  border-left: 1.5px solid color-mix(in srgb, var(--ab-c-bark-700) 88%, transparent);
+  transform: rotate(-45deg) translateY(-1px);
+  opacity: 0;
+}
+
+.read-bible-settings-select__option--active .read-bible-settings-select__check::after {
+  opacity: 1;
+}
+
+.dark .read-bible-settings-select__check {
+  border-color: rgb(var(--ab-c-cream-100-rgb) / 0.36);
+  background: rgb(var(--ab-c-bark-800-rgb) / 0.92);
+}
+
+.dark .read-bible-settings-select__option--active .read-bible-settings-select__check {
+  border-color: var(--ab-c-gold);
+  background: rgb(var(--ab-c-gold-rgb) / 0.22);
+}
+
+.dark .read-bible-settings-select__check::after {
+  border-bottom-color: var(--ab-c-gold);
+  border-left-color: var(--ab-c-gold);
+}
+
+.read-bible-settings-select__option-label {
+  min-width: 0;
+  font-size: calc(13px * var(--app-text-scale, 1));
+  line-height: 1.35;
+  color: inherit;
+}
+
+.read-bible-settings-select__option--active .read-bible-settings-select__option-label {
+  font-weight: 600;
+}
+
+.dark .read-bible-settings-sheet .read-bible-settings-field-label {
+  color: var(--ab-ink-secondary);
+}

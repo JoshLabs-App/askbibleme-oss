@@ -1,0 +1,118 @@
+.read-plan-play-screen {
+  min-height: calc(100cqh - var(--home-bottom-nav-slot, 4.5rem));
+}
+
+.read-plan-play-screen__scroll {
+  padding-bottom: calc(2rem + var(--askbible-safe-bottom));
+}
+
+.read-plan-play-screen__dock {
+  margin: 0;
+}
+
+.read-plan-play-calendar {
+  margin-bottom: 0.5rem;
+}
+
+.read-plan-play-calendar__month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+.read-plan-play-calendar__nav {
+  display: inline-flex;
+  height: 30px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  color: var(--bc-read-book, var(--ab-ink-body));
+}
+
+.read-plan-play-calendar__month-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--bc-read-book, var(--ab-ink-body));
+}
+
+.read-plan-play-calendar__week-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.read-plan-play-calendar__weekday {
+  flex: 1;
+  padding: 1px 0;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.125;
+  font-weight: 500;
+  color: var(--bc-read-muted, color-mix(in srgb, var(--ab-ink-body) 55%, transparent));
+}
+
+.read-plan-play-calendar__cell {
+  flex: 1;
+  margin: 2px 0;
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--bc-read-book, var(--ab-ink-body));
+  cursor: pointer;
+}
+
+.read-plan-play-calendar__cell--pad {
+  pointer-events: none;
+}
+
+.read-plan-play-calendar__cell--today {
+  background: var(--ab-c-amber-600);
+  color: var(--ab-c-paper-50);
+  font-weight: 700;
+}
+
+.read-plan-play-calendar__cell--accent {
+  background: var(--brand-logo-background, var(--ab-c-gold));
+  color: var(--ab-ink);
+  font-weight: 700;
+}
+
+.read-plan-play-calendar__cell--disabled:not(.read-plan-play-calendar__cell--accent) {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.read-plan-play-ndr-stages__row--current {
+  background: rgb(var(--ab-c-paper-50-rgb) / 0.9);
+}
+
+.dark .read-plan-play-ndr-stages__row--current {
+  background: rgb(var(--ab-c-gold-rgb) / 0.16);
+}
+
+.read-plan-play-ndr-stages__row:active:not(:disabled) {
+  opacity: 0.72;
+}
+
+.dark .read-plan-play-calendar__month-title,
+.dark .read-plan-play-calendar__cell {
+  color: var(--bc-read-book, var(--ab-c-cream-200));
+}
+
+.dark .read-plan-play-calendar__cell--today {
+  background: var(--ab-c-amber-600);
+  color: var(--ab-c-ink-900);
+}
+
+.dark .read-plan-play-calendar__cell--accent {
+  color: var(--ab-c-ink-900);
+}

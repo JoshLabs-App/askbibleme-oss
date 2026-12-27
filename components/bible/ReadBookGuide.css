@@ -1,0 +1,640 @@
+/*
+ * 书卷导读：章首卡（.book-guide-card）+ /read/guide/* 页（.book-guide-page）。
+ * 跟懒加载组件一起分包，不进其它章页首屏样式。
+ * 文体色只经 --guide-color（= var(--ab-c-*)，见 lib/bible/book-guide/genres.ts），全端锁浅色（D-289）。
+ */
+
+/* ── 共用小件 ─────────────────────────────────────── */
+
+.book-guide-card,
+.book-guide-page {
+  --guide-color: var(--ab-ink-tertiary);
+  font-family: var(--ab-font-sans);
+}
+
+.book-guide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.book-guide-chips--left {
+  justify-content: flex-start;
+  margin-top: 0.5rem;
+}
+
+/* .book-guide-chip 的底样式在 ReadGuideChip.css（与诗篇导读共用） */
+
+.book-guide-chip--genre,
+.book-guide-chip[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--guide-color) 45%, transparent);
+  background: color-mix(in srgb, var(--guide-color) 12%, var(--ab-surface-elevated));
+  color: color-mix(in srgb, var(--guide-color) var(--guide-ink-mix, 75%), var(--ab-ink));
+  font-weight: 600;
+}
+
+.book-guide-chip[aria-current="page"] {
+  border-color: var(--ab-c-amber-800);
+  background: color-mix(in srgb, var(--ab-c-amber-600) 14%, var(--ab-surface-elevated));
+  color: var(--ab-accent-ink);
+}
+
+.book-guide-chip--ref {
+  font-variant-numeric: tabular-nums;
+}
+
+.book-guide-chip--more {
+  border-style: dashed;
+  color: var(--ab-accent-ink);
+}
+
+.book-guide-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--guide-color);
+}
+
+.book-guide-muted {
+  color: color-mix(in srgb, var(--ab-ink-secondary) 78%, transparent);
+}
+
+.book-guide-more {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+}
+
+/* 经文引句：来历页用 */
+.book-guide-quote {
+  margin: 0.45rem 0 0;
+  padding: 0.1rem 0 0.1rem 0.7rem;
+  border-left: 2px solid color-mix(in srgb, var(--ab-c-amber-600) 55%, transparent);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ab-ink);
+  text-wrap: pretty;
+}
+
+.book-guide-quote-ref {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+}
+
+.book-guide-page > .book-guide-panel {
+  margin-top: 0.75rem;
+}
+
+.book-guide-chip[id] {
+  scroll-margin-top: 8rem;
+}
+
+/* 作者依据：书中写明 / 传统看法 / 没有定论 */
+.book-guide-basis {
+  align-self: center;
+  margin-left: 0.15rem;
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 82%, transparent);
+}
+
+/* ── 章首卡 ───────────────────────────────────────── */
+
+.book-guide-card {
+  margin: 0.85rem auto 0;
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.book-guide-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.book-guide-line {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ab-ink-body);
+  text-wrap: balance;
+}
+
+.book-guide-line--left {
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.book-guide-label {
+  margin-right: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ab-accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-guide-tips {
+  width: 100%;
+  text-align: left;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ab-ink-body);
+}
+
+.book-guide-tips > summary {
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  list-style-position: inside;
+}
+
+.book-guide-tips ul {
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.8rem 0.55rem 1.8rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--ab-surface-sunken) 45%, transparent);
+}
+
+.book-guide-tips li + li {
+  margin-top: 0.25rem;
+}
+
+.book-guide-panel {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--ab-surface-sunken) 45%, transparent);
+  text-align: left;
+}
+
+.book-guide-panel-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.book-guide-panel-sub,
+.book-guide-row-sub {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 82%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-guide-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.6rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.book-guide-facts dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding-top: 0.12rem;
+  color: var(--ab-accent-ink);
+  white-space: nowrap;
+}
+
+.book-guide-facts dd {
+  margin: 0;
+  color: var(--ab-ink-body);
+}
+
+.book-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.book-guide-links a {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+}
+
+.book-guide-parallels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.book-guide-parallels li + li {
+  margin-top: 0.3rem;
+}
+
+.book-guide-parallel-name {
+  margin-right: 0.5rem;
+  color: var(--ab-ink);
+}
+
+.book-guide-parallel-ref {
+  display: inline-block;
+  margin-right: 0.6rem;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导读页 ───────────────────────────────────────── */
+
+.book-guide-page {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 7rem;
+}
+
+.book-guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem 0 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  cursor: pointer;
+}
+
+.book-guide-back-arrow {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.book-guide-head {
+  margin-top: 0.25rem;
+}
+
+.book-guide-lead {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ab-ink-secondary);
+  text-wrap: pretty;
+}
+
+.book-guide-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.book-guide-section {
+  margin-top: 1.5rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.book-guide-section[data-active="1"],
+.book-guide-topic[data-active="1"],
+.book-guide-row[data-active="1"] {
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--ab-c-amber-600) 8%, transparent);
+  box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--ab-c-amber-600) 8%, transparent);
+}
+
+.book-guide-section-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ab-ink);
+}
+
+.book-guide-section-title .book-guide-dot {
+  align-self: center;
+}
+
+.book-guide-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 70%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-guide-section-about {
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ab-ink-body);
+  text-wrap: pretty;
+}
+
+.book-guide-tip-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ab-ink-body);
+}
+
+.book-guide-tip-list li + li {
+  margin-top: 0.25rem;
+}
+
+.book-guide-rows {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-guide-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ab-c-umber-500) 18%, transparent);
+  scroll-margin-top: 4.5rem;
+}
+
+.book-guide-row-ref {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-guide-row-body {
+  min-width: 0;
+}
+
+.book-guide-row-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ab-ink);
+}
+
+.book-guide-row-text {
+  margin: 0.2rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ab-ink-body);
+}
+
+.book-guide-timeline .book-guide-row--stop {
+  position: relative;
+}
+
+.book-guide-timeline .book-guide-row--stop::before {
+  content: "";
+  position: absolute;
+  left: -0.7rem;
+  top: 0.95rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--ab-c-amber-600);
+}
+
+.book-guide-topic {
+  margin-top: 1rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.book-guide-topic-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ab-ink);
+}
+
+.book-guide-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-guide-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ab-c-umber-500) 18%, transparent);
+  font-size: 0.875rem;
+  color: var(--ab-ink);
+  text-decoration: none;
+}
+
+.book-guide-list-ref {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-guide-harmony {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+}
+
+.book-guide-harmony-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(4, 3.6rem);
+  gap: 0.35rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ab-c-umber-500) 18%, transparent);
+  align-items: baseline;
+}
+
+.book-guide-harmony-head {
+  position: sticky;
+  /* 吸顶表头让出安全区 + 小标题栏高度（44px，shell-compact-title-bar.css），不被灵动岛/标题栏盖住 */
+  top: calc(var(--askbible-safe-top) + 44px);
+  z-index: 1;
+  background: var(--ab-surface-elevated);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+}
+
+.book-guide-harmony-name {
+  color: var(--ab-ink);
+}
+
+.book-guide-harmony-cell a {
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+@container app (min-width: 640px) {
+  .book-guide-page {
+    padding-top: 1.5rem;
+  }
+
+  .book-guide-harmony-row {
+    grid-template-columns: 1fr repeat(4, 5rem);
+  }
+
+  .book-guide-row {
+    grid-template-columns: 7rem 1fr;
+  }
+}
+
+/* 深色：体裁色偏深，多掺字色 */
+.dark .book-guide-chip--genre {
+  --guide-ink-mix: 38%;
+}
+
+/* 神学辨正：每个问题一张卡，左列名称、右列说法；纯正信仰一行加底色 */
+.book-guide-doctrine {
+  margin: 0.5rem 0 0;
+}
+
+.book-guide-doctrine-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ab-c-umber-500) 18%, transparent);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.book-guide-doctrine-row dt {
+  font-weight: 600;
+  color: var(--ab-ink-secondary);
+}
+
+.book-guide-doctrine-row dd {
+  margin: 0;
+  color: var(--ab-ink);
+}
+
+.book-guide-doctrine-row[data-stance="orthodox"] {
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--ab-c-amber-600) 10%, transparent);
+}
+
+.book-guide-doctrine-row[data-stance="orthodox"] dt {
+  color: var(--ab-accent-ink);
+}
+
+.book-guide-doctrine-mark {
+  display: inline-flex;
+  vertical-align: -0.15em;
+  margin-right: 0.3rem;
+}
+
+.book-guide-doctrine-mark[data-kind="wrong"] {
+  color: var(--ab-status-danger);
+}
+
+.book-guide-doctrine-mark[data-kind="orthodox"] {
+  color: var(--ab-accent-ink);
+}
+
+.book-guide-doctrine-legend {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ab-ink-secondary);
+}
+
+.book-guide-doctrine-legend .book-guide-doctrine-mark:not(:first-child) {
+  margin-left: 0.2rem;
+}
+
+.book-guide-doctrine-label {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ab-ink-secondary);
+}
+
+.book-guide-doctrine-wrong {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--ab-status-danger) 8%, transparent);
+}
+
+.book-guide-doctrine-wrong-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ab-ink);
+}
+
+/* 异端辨识对比卡（读经页弹层与 /read/guide/heresy 共用）：说法与经文并排；窄屏叠成一列 */
+.heresy-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+}
+.heresy-card {
+  scroll-margin-top: 4rem;
+}
+.heresy-card-question {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--ab-ink-body);
+  font-weight: 600;
+}
+.heresy-card-verse + .heresy-card-verse {
+  margin-top: 0.75rem;
+}
+.heresy-compare {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.heresy-compare-row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ab-border);
+}
+.heresy-compare-claim {
+  margin: 0;
+  color: var(--ab-ink-secondary);
+}
+.heresy-compare-response {
+  margin: 0 0 0.25rem;
+  color: var(--ab-ink-body);
+}
+.heresy-card-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@container app (min-width: 640px) {
+  .heresy-compare-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

@@ -1,0 +1,41 @@
+/* 共用目录组件在寻到里的主题（变量说明见 components/shared/bible-catalog/README.md） */
+.bcat-root {
+  --bcat-z: 10150;
+  --bcat-backdrop: color-mix(in srgb, var(--ab-c-ink-900) 28%, transparent);
+  --bcat-panel-bg: var(--read-parchment-bg-canvas, var(--ab-bg));
+  --bcat-panel-image: var(--read-parchment-bg-image);
+  --bcat-panel-border: var(--parchment-control-border, var(--ab-read-control-border));
+  --bcat-shadow: var(--ab-c-ink-900);
+  --bcat-ink: var(--ab-ink);
+  --bcat-ink-2: var(--ab-ink-secondary);
+  --bcat-ink-3: var(--ab-ink-muted);
+  --bcat-title-ink: color-mix(in srgb, var(--ab-ink-body) 92%, transparent);
+  --bcat-footer-ink: color-mix(in srgb, var(--ab-ink-secondary) 78%, transparent);
+  --bcat-on-accent: var(--ab-c-white);
+  --bcat-line: var(--ab-border);
+  --bcat-surface: var(--ab-surface-elevated);
+  --bcat-button-bg: color-mix(in srgb, var(--ab-surface-elevated) 72%, transparent);
+  --bcat-focus: color-mix(in srgb, var(--ab-c-amber-800) 48%, transparent);
+  --bcat-body-height: min(600px, 66cqh);
+}
+
+/* 深色：分类色是提亮过的，色块上的字用墨色；面板比页面底高一层 */
+html.dark .bcat-root {
+  --bcat-on-accent: var(--ab-c-ink-900);
+  --bcat-panel-bg: var(--ab-surface);
+  --bcat-backdrop: var(--ab-surface-scrim);
+  --bcat-shadow: var(--ab-c-black);
+}
+
+.bcat-panel {
+  --bcat-pad-bottom: calc(0.85rem + var(--askbible-safe-bottom));
+}
+
+/* App 原生壳：底部压着原生播放栏 + Tab 栏，按悬浮栏实际高度（--ab-native-chrome-clear）让出来 */
+html[data-native-shell="1"] .bcat-root {
+  --bcat-body-height: min(560px, calc(88cqh - var(--ab-native-chrome-clear, 0px) - 7.5rem));
+}
+
+html[data-native-shell="1"] .bcat-panel {
+  --bcat-pad-bottom: calc(var(--ab-native-chrome-clear, 0px) + 0.5rem);
+}

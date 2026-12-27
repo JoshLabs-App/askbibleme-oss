@@ -1,0 +1,18 @@
+/* 读经与祷告共用羊皮卷样式汇总入口（基础背景与壳层由应用入口统一导入，避免多路由重复打包） */
+@import "./read-bible-typography.css";
+@import "./surfaces/01-shell-and-scroll.css";
+@import "./surfaces/02-search-and-read-home.css";
+@import "./surfaces/02b-read-home.css";
+@import "./surfaces/03-chapter-columns-and-inline.css";
+@import "./surfaces/04-spread-book-and-postread.css";
+@import "./surfaces/04b-spread-open-book.css";
+@import "./surfaces/04c-wide-apple-books-reader.css";
+@import "./surfaces/05-info-edition.css";
+@import "./surfaces/05b-info-edition-markdown.css";
+@import "./surfaces/06-verse-highlights-and-speech.css";
+@import "./surfaces/07-xref-and-prayer-shared.css";
+@import "./surfaces/08-catalog-outline-jump.css";
+@import "./surfaces/09-wide-jump-and-completion.css";
+@import "./surfaces/10-companion-modules.css";
+@import "./surfaces/11-illustrations.css";
+@import "./surfaces/12-idol-compare.css";

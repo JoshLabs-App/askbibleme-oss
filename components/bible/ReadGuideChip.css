@@ -1,0 +1,22 @@
+/*
+ * 诗篇导读与书卷导读共用的圆角标签底样式；各自的配色变体留在 ReadPsalmsGuide.css / ReadBookGuide.css。
+ */
+
+.psalm-guide-chip,
+.psalms-overview-chip,
+.book-guide-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.75rem;
+  padding: 0.125rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ab-c-umber-500) 28%, transparent);
+  background: color-mix(in srgb, var(--ab-surface-elevated) 70%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ab-ink-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}

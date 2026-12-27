@@ -1,0 +1,153 @@
+/* 探索页「圣经博物馆」三行货架（D-526）：只用 app/tokens.css 语义令牌 */
+.explore-museum-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.explore-museum-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--ab-accent-ink);
+  font-size: calc(13px * var(--app-text-scale, 1));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.explore-museum-shelf + .explore-museum-shelf {
+  margin-top: 14px;
+}
+
+.explore-museum-row-head {
+  min-height: 32px;
+  color: var(--ab-ink);
+  font-size: calc(14px * var(--app-text-scale, 1));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.explore-museum-count {
+  color: var(--ab-ink-muted);
+  font-size: calc(12px * var(--app-text-scale, 1));
+  font-weight: 400;
+}
+
+/* 货架滑到屏幕边：左右各伸出页面边距 16px */
+.explore-museum-row {
+  display: flex;
+  gap: 12px;
+  margin: 2px -16px 0;
+  padding: 0 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.explore-museum-row::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-museum-tile {
+  --tile-w: 104px;
+  flex: 0 0 var(--tile-w);
+  width: var(--tile-w);
+  color: inherit;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.explore-museum-row[data-kind="scenes"] .explore-museum-tile {
+  --tile-w: 168px;
+}
+
+.explore-museum-tile img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius-card);
+  background: var(--ab-surface);
+  object-fit: cover;
+}
+
+.explore-museum-row[data-kind="scenes"] .explore-museum-tile img {
+  aspect-ratio: 16 / 9;
+}
+
+.explore-museum-tile strong,
+.explore-museum-tile span {
+  display: block;
+  overflow: hidden;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explore-museum-tile strong {
+  margin-top: 6px;
+  color: var(--ab-ink);
+  font-size: calc(13.5px * var(--app-text-scale, 1));
+  font-weight: 600;
+}
+
+.explore-museum-tile span {
+  color: var(--ab-ink-muted);
+  font-size: calc(12px * var(--app-text-scale, 1));
+}
+
+/* 整页博物馆 */
+.explore-museum-page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--ab-surface);
+}
+
+.explore-museum-page iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.explore-museum-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: calc(24px + var(--askbible-safe-top)) 24px calc(24px + var(--askbible-safe-bottom));
+  background: var(--ab-surface);
+  color: var(--ab-ink-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.explore-museum-status p {
+  margin: 0;
+}
+
+.explore-museum-status-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.explore-museum-status-actions > * {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border: 1px solid var(--ab-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ab-accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}

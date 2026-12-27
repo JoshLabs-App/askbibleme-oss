@@ -1,0 +1,70 @@
+/* 宽屏目录大纲双栏间距 */
+@container app (min-width: 768px) {
+  .bible-catalog-read-outline--jump-columns {
+    gap: 0.55rem;
+  }
+
+  .bc-jump-testament-headers {
+    gap: 0.55rem;
+  }
+}
+
+/* 读经弹出层：共用羊皮卷底图（对齐 App ReadParchmentBackgroundImage） */
+.read-chapter-verse-action-sheet,
+.read-chapter-xref-sheet,
+.read-chapter-selection-bar,
+.read-chapter-highlight-bar {
+  background-color: var(--read-parchment-bg-canvas, var(--ab-bg));
+  background-image: var(--read-parchment-bg-image);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.dark .read-chapter-verse-action-sheet,
+.dark .read-chapter-xref-sheet,
+.dark .read-chapter-selection-bar,
+.dark .read-chapter-highlight-bar {
+  background-color: var(--ab-surface-elevated); /* 比页面底高一层，纯色下仍看得出是浮层 */
+}
+
+/* 主译本缺本章（如 UST 未发布书卷）回退到常用译本时的提示 */
+.read-chapter-fallback-notice {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+  color: color-mix(in srgb, var(--ab-ink-secondary) 82%, transparent);
+}
+
+.dark .read-chapter-fallback-notice {
+  color: color-mix(in srgb, var(--ab-c-tan-200) 82%, transparent);
+}
+
+
+/* 「读完一章」的专属动效：标题短暂亮成金色再落回静止。
+   刻意不弹 Toast —— 这是读经页最核心的完成时刻，语气要克制（Josh 2026-09-20 定）。
+   和 iOS ChapterView / 安卓 ChapterScreen 的 chapterDoneGlow 是同一套动作。 */
+/* 柔和档（Josh 2026-09-23「观感需要柔和一些」）：不用满金 var(--ab-c-gold)，
+   落到 55% 那一档的 #b98b2e，进退场都拉长 —— 是「被光照到」而不是「闪一下」 */
+@keyframes ab-chapter-done-glow {
+  0% { color: inherit; }
+  22% { color: var(--ab-accent-ink); }
+  40% { color: var(--ab-accent-ink); }
+  100% { color: inherit; }
+}
+
+html.ab-chapter-done .read-chapter-title,
+html.ab-chapter-done .read-chapter-title-chapter,
+/* 章末的书名也一起亮：完成是「滚到章末」触发的，那一刻页首标题早滚出视口了，
+   只亮标题用户根本看不见（2026-09-23 安卓模拟器实测发现，三端同改） */
+html.ab-chapter-done .read-chapter-end-nav-center {
+  animation: ab-chapter-done-glow 2.25s ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ab-chapter-done .read-chapter-title,
+  html.ab-chapter-done .read-chapter-title-chapter,
+  html.ab-chapter-done .read-chapter-end-nav-center {
+    animation: none;
+  }
+}

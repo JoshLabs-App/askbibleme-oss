@@ -1,0 +1,243 @@
+/* 读经章：大屏双栏（左经文 / 右讲解+发现），仅 `.read-bible-parchment-column--read-chapter` 页 */
+.read-chapter-spread {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.read-chapter-open-book {
+  display: contents;
+}
+
+.read-chapter-open-book-spine {
+  display: none;
+}
+
+.read-chapter-spread-scripture {
+  min-width: 0;
+}
+
+.read-chapter-spread-editions {
+  min-width: 0;
+}
+
+.read-chapter-spread-after {
+  min-width: 0;
+}
+
+@container app (max-width: 767px) {
+  .read-bible-parchment-column--read-chapter {
+    --read-parchment-column-max: none;
+    max-width: none;
+  }
+
+  .read-chapter-header {
+    padding: 0.25rem 0 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .read-chapter-title {
+    font-size: clamp(1.3rem, 6cqw, 1.5rem);
+  }
+
+  .read-chapter-post-reading-editions {
+    --post-reading-board-width: 100%;
+    position: static;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 1.5rem;
+    margin-inline: 0;
+    transform: none;
+    text-align: start;
+  }
+
+  .read-chapter-post-reading-editions-board-wrap,
+  .read-chapter-post-reading-editions-book {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .read-chapter-post-reading-editions-spread-parts {
+    gap: 0.85rem;
+  }
+
+  .read-chapter-end-nav {
+    margin-top: 3.25rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .read-bible-parchment-column--read-chapter {
+    --read-parchment-column-max: min(40rem, 90cqw);
+    max-width: min(40rem, 90cqw);
+  }
+}
+
+.read-chapter-verse {
+  margin: 0 0 0.9rem;
+  font-size: var(--read-bible-verse-font-size, 1.1875rem);
+  font-weight: 500;
+  /* 经节内换行行距（非节与节间距）；中文 1.5 偏挤，2026-12-02 定 1.8 */
+  line-height: 1.8;
+  letter-spacing: 0.012em;
+  /* 朗读跟读 scrollIntoView：避开 fixed 顶栏与卷首渐隐 */
+  scroll-margin-top: var(--read-chapter-verse-scroll-margin-top, 5.5rem);
+  scroll-margin-bottom: 2.5rem;
+}
+
+.read-chapter-paragraph-break {
+  height: 0.8rem;
+}
+
+.read-chapter-paragraph-break--rule {
+  display: flex;
+  align-items: center;
+  height: 1.1rem;
+}
+
+.read-chapter-paragraph-break--rule::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin-left: 0.15rem;
+  background: color-mix(in srgb, var(--ab-c-umber-700) 28%, transparent);
+}
+
+.dark .read-chapter-paragraph-break--rule::before {
+  background: color-mix(in srgb, var(--ab-c-cream-200) 28%, transparent);
+}
+
+.read-chapter-verse-paragraph-flow {
+  margin: 0 0 0.9rem;
+  font-size: var(--read-bible-verse-font-size, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.012em;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
+/* 2026-12-05 美化：经文正文用书卷宋体（系统自带，零下载）；节号见 .read-chapter-verse-inline-num */
+.read-chapter-verses-root :is(.read-chapter-verse-paragraph-flow, .read-chapter-verse) {
+  font-family: var(--read-scripture-font-family, var(--ab-font-serif));
+  line-height: 1.85;
+}
+
+/* 中文经文两端齐行（消除避头尾与节号宽度带来的右侧锯齿留白；英文保持左对齐避免窄栏单词大空隙） */
+.read-chapter-verses-root[data-cjk-scripture="1"] :is(.read-chapter-verse-paragraph-flow, .read-chapter-verse) {
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.read-chapter-verse-inline-chunk {
+  white-space: normal;
+  scroll-margin-top: var(--read-chapter-verse-scroll-margin-top, 5.5rem);
+  scroll-margin-bottom: 2.5rem;
+  /* 经文正文允许原生划选/复制，覆盖 body 的默认 user-select: none */
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.read-chapter-verse-inline-chunk--search-focus {
+  border-radius: 0.4rem;
+  background-color: color-mix(in srgb, var(--ab-c-amber-800) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ab-c-amber-800) 14%, transparent);
+}
+
+.dark .read-chapter-verse-inline-chunk--search-focus {
+  background-color: color-mix(in srgb, var(--ab-c-cream-200) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ab-c-cream-200) 10%, transparent);
+}
+
+/* 连排模式下跟读中的那一节：整节不再铺 LOGO 黄，底色只铺当前这一句
+   （.read-chapter-verse-audio-follow）。这里只留节号变色，标出「读到这一节了」。 */
+.read-chapter-verse-inline-chunk--audio-active {
+  border-radius: 0.4rem;
+}
+
+.read-chapter-verse-inline-num {
+  margin: 0 0.18em 0 0.06em;
+  font-family: var(--ab-font-sans);
+  font-size: 0.6em;
+  font-weight: 500;
+  vertical-align: 0.5em;
+  line-height: 0;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 55%, transparent);
+  transition: opacity var(--ab-dur-fade) var(--ab-ease);
+}
+
+.read-chapter-verse-inline-chunk--search-focus .read-chapter-verse-inline-num,
+.read-chapter-verse-inline-chunk--audio-active .read-chapter-verse-inline-num {
+  color: color-mix(in srgb, var(--ab-c-umber-700) 92%, transparent);
+}
+
+.dark .read-chapter-verse-inline-chunk--audio-active .read-chapter-verse-inline-num {
+  color: var(--ab-c-umber-700);
+}
+
+.dark .read-chapter-verse-inline-num {
+  color: color-mix(in srgb, var(--ab-c-cream-200) 72%, transparent);
+}
+
+.read-chapter-segment-heading {
+  margin: 1.35rem 0 0.75rem;
+  font-size: clamp(0.95rem, 2cqw, 1.05rem);
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 86%, transparent);
+}
+
+.dark .read-chapter-segment-heading {
+  color: color-mix(in srgb, var(--ab-c-cream-200) 86%, transparent);
+}
+
+.read-chapter-verse:last-child {
+  margin-bottom: 0;
+}
+
+.read-chapter-verse-primary {
+  display: inline;
+  /* 经文正文允许原生划选/复制，覆盖 body 的默认 user-select: none */
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.read-chapter-verse:has(.read-chapter-verse-contrast) {
+  margin-bottom: 1.25rem;
+}
+
+.read-chapter-verse:has(.read-chapter-verse-contrast):last-child {
+  margin-bottom: 0;
+}
+
+.read-chapter-verse-contrast {
+  display: block;
+  margin-top: 0.38rem;
+  font-size: calc(var(--read-bible-contrast-verse-font-size, 0.98rem) * 0.9);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-align: start;
+  color: color-mix(in srgb, var(--ab-c-umber-700) 68%, transparent);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.read-chapter-verse-contrast[data-cjk-contrast="1"] {
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.dark .read-chapter-verse-contrast {
+  color: color-mix(in srgb, var(--ab-c-tan-200) 82%, transparent);
+}
+
+/* 经文正文区（与章标题、下方信息版分区） */
+.read-chapter-scripture {
+  padding-bottom: 0.25rem;
+}

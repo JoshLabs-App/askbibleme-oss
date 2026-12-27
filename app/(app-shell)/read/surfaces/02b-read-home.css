@@ -1,0 +1,116 @@
+/* /read 首页：对齐 iOS ReadCatalogScreen */
+.read-bible-home-root {
+  position: relative;
+  color: var(--ab-ink);
+  /* 与「今日同行」「探索」同一套页边：左右 16（与底部两条栏同宽）、标题上 83（JOSHUA 2026-12-09） */
+  padding: 12px 0 0;
+}
+
+/* 搜索与继续阅读：页头下方、标签条上方，随页面滚动（JOSHUA 2026-12-09 从底部浮动挪回上面） */
+.read-home-search-float {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.read-home-search-half {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.read-home-search-half--full {
+  flex: 1 1 0%;
+}
+
+.read-home-continue-half {
+  min-width: 0;
+}
+
+.read-bible-read-home-catalog {
+  border-top: none;
+  padding-top: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.read-bible-read-home-catalog-scroll {
+  padding-bottom: 0.25rem;
+}
+
+/* App 首屏金句（JOSHUA 2026-12-08）：手机保持原 14px / 380px；宽屏按屏幕短边放大字号，
+   并撑出 460px 目录列、居中，最宽不超过屏幕 80%。 */
+.read-bible-read-home-verse {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(min(100%, 380px), min(80cqw, 64rem));
+  max-width: 80cqw;
+  font-size: clamp(14px, 1.6cqmin + 0.4rem, 30px);
+}
+
+@container app (max-width: 520px) {
+  .read-bible-read-home-verse {
+    width: min(100%, 380px);
+    max-width: none;
+  }
+}
+
+.dark .read-bible-home-root {
+  color: var(--ab-c-cream-100);
+}
+
+.read-chapter-article {
+  margin-top: 0;
+  color: inherit;
+  text-align: start;
+}
+
+/* 搜索这一行整体弱化（JOSHUA 2026-12-09「这一行，一起弱化」）：译本胶囊、书签与搜索/继续同一种浅底无边框 */
+.read-home-search-float > div:last-child > div > button,
+.read-home-search-float > div:last-child > button,
+.read-home-search-float > div:last-child > a {
+  border-color: transparent;
+  background: rgb(var(--ab-c-umber-500-rgb) / 0.07);
+  box-shadow: none;
+  color: var(--ab-ink-tertiary);
+  font-weight: 500;
+}
+
+/* 圣经目录 / 救赎全景：做成两个大标题，选中的是页标题字号深色，另一个小一号浅色（JOSHUA 2026-12-09「要更像大标题」） */
+.read-home-title-tabs {
+  display: flex;
+  align-items: baseline;
+  gap: 1.125rem;
+  min-width: 0;
+}
+
+.read-home-title-tab {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--ab-font-serif);
+  font-size: 1.25rem;
+  font-weight: var(--ab-title-page-weight);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--ab-ink-tertiary) 60%, transparent);
+  cursor: pointer;
+  transition: color 0.15s, font-size 0.15s;
+}
+
+.read-home-title-tab[aria-selected="true"] {
+  font-size: var(--ab-title-page-size);
+  color: var(--ab-ink);
+}
+
+/* 右上角「搜索 · 书签 · Aa」（与读经页同组件 ReadTopRightActions） */
+.read-home-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex: none;
+}

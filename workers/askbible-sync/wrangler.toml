@@ -1,0 +1,24 @@
+name = "askbible-sync"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+routes = [
+  { pattern = "sync.askbible.me", custom_domain = true },
+  # 旧域：已装 App 在拉到新候选表前仍先连它，留到旧版本淘汰（docs/OPEN-ITEMS.md）
+  { pattern = "askbible-sync.joshlabs.app", custom_domain = true }
+]
+
+[vars]
+FROM_ADDRESS = "login@askbible.me"
+DEV_MODE = "0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "askbible-sync"
+database_id = "<YOUR_D1_DATABASE_ID>"
+
+# 信仰类 App 登录邮件：Cloudflare Email Sending（askbible.me 已开通）
+[[send_email]]
+name = "EMAIL"

@@ -1,0 +1,93 @@
+/* 神学课融进读经：读法提示、本章要点。比经文轻，不抢正文；只用语义令牌，字号跟读经字号走。 */
+.read-theo-hint {
+  margin: 0.35rem 0 1.1rem;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  border-left: 2px solid var(--ab-accent-ink);
+  font-family: var(--ab-font-sans);
+}
+
+.read-theo-label {
+  margin: 0;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  line-height: 1.5;
+  color: var(--ab-accent-ink);
+}
+
+.read-theo-label b {
+  margin-left: 0.6em;
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.read-theo-text {
+  margin: 0.15rem 0 0;
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.65;
+  color: var(--ab-ink-secondary);
+}
+
+.read-theo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+}
+
+.read-theo-link {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-family: var(--ab-font-sans);
+  font-size: calc(13px * var(--app-text-scale, 1));
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ab-accent-ink);
+  cursor: pointer;
+}
+
+.read-theo-link--quiet {
+  font-size: calc(12px * var(--app-text-scale, 1));
+  color: var(--ab-ink-secondary);
+}
+
+.read-theo-points {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1rem 0.6rem;
+  border-radius: var(--ab-radius-md);
+  background: var(--ab-surface-elevated);
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+  font-family: var(--ab-font-sans);
+}
+
+.read-theo-points-title {
+  margin: 0 0 0.4rem;
+  font-size: calc(15px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.read-theo-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: calc(14px * var(--app-text-scale, 1));
+  line-height: 1.65;
+  color: var(--ab-ink-body);
+}
+
+.read-theo-contested {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  color: var(--ab-ink-secondary);
+}
+
+.read-theo-contested b {
+  margin-right: 0.5em;
+  color: var(--ab-status-danger);
+}

@@ -1,0 +1,346 @@
+.nature-home-bottom-band {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  padding-inline: 0.875rem;
+  padding-bottom: calc(
+    var(--nature-home-tab-bar-clearance, 4.5rem) + max(0.5rem, var(--askbible-safe-bottom))
+  );
+  pointer-events: none;
+}
+
+
+.nature-home-scale-timer-btn {
+  position: relative;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.nature-home-scale-timer-btn:active:not(:disabled) {
+  opacity: 0.82;
+  transform: scale(0.97);
+}
+
+.nature-home-scale-timer-btn--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+
+.nature-home-verse-spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid rgb(var(--ab-c-white-rgb) / 0.35);
+  border-top-color: var(--ab-c-white);
+  border-radius: 9999px;
+  animation: nature-home-verse-spin 0.75s linear infinite;
+}
+
+@keyframes nature-home-verse-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nature-home-audio-controls {
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  pointer-events: auto;
+}
+
+.nature-home-audio-control {
+  display: inline-flex;
+  width: 4.5rem;
+  height: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-white-rgb) / 0.08);
+  color: var(--ab-c-white);
+  transition: opacity 0.15s ease, transform 0.15s ease, background-color 0.2s ease;
+}
+
+.nature-home-audio-control:active:not(:disabled) {
+  opacity: 0.82;
+  transform: scale(0.97);
+}
+
+.nature-home-audio-control:disabled {
+  opacity: 0.24;
+}
+
+.nature-home-audio-control--active {
+  background: rgb(var(--ab-c-gold-rgb) / 0.16);
+}
+
+.nature-home-audio-control--verse-active {
+  background: rgb(var(--ab-c-amber-300-rgb) / 0.18);
+}
+
+.nature-home-ambient-scroll-wrap {
+  align-self: stretch;
+  margin-bottom: 0.25rem;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.nature-home-ambient-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding-inline: 1.375rem;
+  padding-block: 0.125rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.nature-home-ambient-row::-webkit-scrollbar {
+  display: none;
+}
+
+.nature-home-ambient-chip {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.nature-home-ambient-chip:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.nature-home-ambient-chip:active:not(:disabled) {
+  opacity: 0.62;
+}
+
+.nature-home-ambient-chip--selected {
+  transform: scale(1.12);
+}
+
+.nature-home-ambient-chip--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.nature-home-ambient-chip__icon {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1.75rem;
+  line-height: 1.75rem;
+}
+
+.nature-home-scene-strip-wrap {
+  align-self: stretch;
+  pointer-events: auto;
+}
+
+.nature-home-edge-fade-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--ab-c-black) 1.375rem,
+    var(--ab-c-black) calc(100% - 1.375rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--ab-c-black) 1.375rem,
+    var(--ab-c-black) calc(100% - 1.375rem),
+    transparent
+  );
+}
+
+.nature-home-edge-fade-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nature-home-scene-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding-block: 0.375rem;
+  padding-inline: 1.375rem;
+}
+
+.nature-home-scene-thumb-slot {
+  display: flex;
+  width: 4.625rem;
+  height: 5.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.nature-home-scene-thumb {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-black-rgb) / 0.28);
+  padding: 0;
+  opacity: 0.55;
+  transform: scale(0.9);
+  transition:
+    opacity 0.28s ease,
+    transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+  box-shadow: none;
+}
+
+.nature-home-scene-thumb:hover {
+  opacity: 0.72;
+}
+
+.nature-home-scene-thumb:active {
+  opacity: 0.88;
+}
+
+.nature-home-scene-thumb--selected {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow:
+    0 3px 7px rgb(var(--ab-c-black-rgb) / 0.2),
+    0 1px 2px rgb(var(--ab-c-black-rgb) / 0.12);
+}
+
+.nature-home-scene-thumb__fallback {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--ab-c-ink-900-rgb) / 0.75);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: rgb(var(--ab-c-white-rgb) / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nature-home-scene-thumb,
+  .nature-home-ambient-chip {
+    transition: none;
+  }
+}
+
+/* 专辑条：安卓 HomeNatureAlbumStrip 逐值（52 触控、间距 28） */
+.nature-home-album-strip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  height: 52px;
+  pointer-events: auto;
+}
+
+.nature-home-album-strip__btn {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  touch-action: manipulation;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.nature-home-album-strip__btn:active:not(:disabled) {
+  opacity: 0.82;
+  transform: scale(0.97);
+}
+
+.nature-home-album-strip__btn:disabled {
+  cursor: not-allowed;
+}
+
+/* 与原生首页相同的两个固定声音按钮与上拉调整面板。 */
+.nature-home-bottom-band { padding-bottom: calc(var(--nature-home-tab-bar-clearance, 4.5rem) + max(0.5rem, var(--askbible-safe-bottom)) + 1.5rem); }
+.nature-home-sound-controls { position: relative; pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+/* 三触点与 iOS HomeView 同值：间距 34、每列最小 72 */
+.nature-home-album-strip { gap: 34px; height: auto; }
+.nature-home-control-hit { display: inline-flex; border: 0; background: transparent; padding: 0; touch-action: manipulation; user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.nature-home-control-label--picker { display: inline-flex; align-items: center; gap: 3px; border: 0; background: transparent; padding: 0 4px; color: inherit; cursor: pointer; }
+.nature-home-control-label--picker svg { opacity: 0.8; }
+.nature-home-album-strip__btn { width: auto; min-width: 72px; height: auto; flex-direction: column; gap: 7px; color: rgb(var(--ab-c-white-rgb) / 0.96); font-size: 12px; user-select: none; -webkit-touch-callout: none; }
+/* 与 iOS HomeView circleControl 同值：52 圆、未开黑 28% 底、开着 LOGO 金底白色图标；不加边框（JOSHUA 2026-12-09） */
+.nature-home-control-glyph { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: rgb(var(--ab-c-black-rgb) / 0.28); color: var(--ab-c-white); transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease; }
+.nature-home-control-glyph--active { background: var(--ab-c-gold); color: var(--ab-c-white); }
+.nature-home-album-strip__btn:active:not(:disabled) .nature-home-control-glyph { transform: scale(0.92); }
+.nature-home-control-label { font-size: 12px; font-weight: 500; line-height: 1.25; letter-spacing: 0.02em; text-shadow: 0 1px 6px rgb(var(--ab-c-black-rgb) / 0.45); }
+/* 面板底色 / 纹理 / 边框统一用共用的 .parchment-control-sheet（羊皮卷），这里只管排版 */
+.nature-home-album-popup.parchment-control-sheet, .nature-home-adjustment.parchment-control-sheet { color: var(--ab-ink); border-radius: 22px; pointer-events: auto; }
+.nature-home-album-popup.parchment-control-sheet { position: absolute; }
+.nature-home-album-popup { position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); width: min(340px, 90cqw); padding: 14px; text-align: center; }
+.nature-home-album-popup > button { min-height: 40px; background: none; border: 0; color: inherit; }
+.nature-home-album-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.nature-home-album-options button { min-height: 72px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 500; transition: background 0.15s ease, border-color 0.15s ease; }
+.nature-home-album-options button[aria-pressed=true] { background: rgb(var(--ab-c-amber-600-rgb) / 0.14); border-color: rgb(var(--ab-c-amber-600-rgb) / 0.34); color: var(--ab-accent-ink); }
+.nature-home-adjustment { width: min(100%, 520px); max-height: 64cqh; display: flex; flex-direction: column; overflow: hidden; }
+.nature-home-adjustment header { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px 0 16px; touch-action: none; flex-shrink: 0; }
+.nature-home-adjustment header button { width: 40px; height: 40px; color: inherit; background: none; border: 0; font-size: 26px; }
+.nature-home-adjustment-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.nature-home-adjustment h3 { font-size: 13px; margin: 4px 0 0; opacity: 0.72; font-weight: 600; }
+.nature-home-adjustment-row, .nature-home-volume { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
+.nature-home-volume input { flex: 1; accent-color: var(--ab-c-amber-300); min-width: 0; }
+.nature-home-adjustment .nature-home-ambient-scroll-wrap { overflow-x: auto; }
+.nature-home-adjustment .nature-home-ambient-row { justify-content: flex-start; padding-inline: 0; gap: 8px; }
+.nature-home-adjustment .nature-home-ambient-row--grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 0; }
+.nature-home-adjustment .nature-home-ambient-chip { width: auto; height: auto; min-height: 46px; flex-direction: column; gap: 2px; border-radius: 12px; transform: none; }
+.nature-home-adjustment .nature-home-ambient-chip[aria-pressed=true] { background: rgb(var(--ab-c-amber-600-rgb) / 0.14); }
+.nature-home-ambient-chip__label { font-size: 12px; line-height: 1.2; color: inherit; }
+/* 画面缩略图：面板里用方圆角（JOSHUA 2026-12-09「改为方椭圆」） */
+.nature-home-adjustment .nature-home-scene-thumb { border-radius: 14px; }
+.nature-home-adjustment .nature-home-scene-thumb-slot { height: 4.25rem; }
+.nature-home-adjustment .nature-home-scene-row { padding-block: 0; }
+.nature-home-scale-timer-rows { display: flex; flex-direction: column; gap: 4px; }
+.nature-home-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.nature-home-stepper .nature-home-scale-timer-btn { width: 32px; height: 32px; border-radius: 999px; background: var(--parchment-control-fill, transparent); box-shadow: inset 0 0 0 1px var(--parchment-control-border, transparent); color: var(--ab-ink); }
+.nature-home-stepper__value { min-width: 3.2em; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.nature-home-timer-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--parchment-control-fill, transparent); box-shadow: inset 0 0 0 1px var(--parchment-control-border, transparent); color: var(--ab-ink); font-size: 14px; cursor: pointer; }
+.nature-home-timer-pill--on { box-shadow: inset 0 0 0 1px rgb(var(--ab-c-amber-600-rgb) / 0.5); color: var(--ab-accent-ink); }
+.nature-home-adjustment { color-scheme: light; }
+.nature-home-adjustment-scroll > * { flex-shrink: 0; }
+.nature-home-adjustment .nature-home-ambient-scroll-wrap { min-height: 44px; }
+.nature-home-adjustment .nature-home-ambient-chip span { color: inherit !important; }

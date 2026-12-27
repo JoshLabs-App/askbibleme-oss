@@ -1,0 +1,600 @@
+/* Material Icons / MDI 图标字体改为自托管，在 app/layout.tsx 里从 npm 包引入（防封换线，docs/anti-block-endpoints.md）。 */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 首页设置面板：与 iOS 的羊皮纸 ParchmentModalCard 同色同层级。 */
+.nature-home-settings-sheet {
+  gap: 9px;
+  color: var(--ab-ink);
+  border-color: rgb(var(--ab-c-amber-800-rgb) / 0.42);
+}
+
+.nature-home-settings-segment,
+.nature-home-settings-select-trigger {
+  border-color: rgb(var(--ab-c-amber-800-rgb) / 0.3);
+  background: var(--ab-surface-sunken);
+}
+
+.nature-home-settings-choice--active {
+  border-color: var(--ab-c-amber-600) !important;
+  background: var(--ab-surface-elevated) !important;
+  color: var(--ab-c-amber-600) !important;
+}
+
+.nature-home-verse-effect-choice--active {
+  border-color: var(--ab-c-amber-600) !important;
+  background: var(--ab-surface-elevated) !important;
+}
+
+.nature-home-rotation-choice--active {
+  border-color: var(--ab-c-amber-600) !important;
+  background: var(--ab-surface-elevated) !important;
+  color: var(--ab-ink) !important;
+}
+
+.nature-home-text-scale-choice--active {
+  border-color: var(--ab-c-amber-600) !important;
+  background: var(--ab-surface-elevated) !important;
+  color: var(--ab-c-amber-600) !important;
+}
+
+/* 默认品牌变量（无 data/branding.json 或未写入 inline 时生效；与读经羊皮 `--read-parchment-bg-canvas` 对齐） */
+:root {
+  --brand-canvas: var(--ab-c-tan-150);
+  --brand-canvas-rgb: 236 217 185;
+  --brand-surface: var(--ab-c-cream-100);
+  --brand-surface-rgb: 244 235 225;
+  --brand-border: var(--ab-c-sand-500);
+  --brand-border-rgb: 158 142 120;
+  --brand-muted: var(--ab-c-umber-700);
+  --brand-muted-rgb: 92 64 48;
+  --brand-ink: var(--ab-c-ink-900);
+  --brand-ink-rgb: 28 20 16;
+  --brand-sand: var(--ab-c-umber-500);
+  --brand-sand-rgb: 117 97 75;
+  --brand-app-light: var(--ab-c-paper-50);
+  --brand-app-light-rgb: 250 245 236;
+  --brand-app-dark: var(--ab-c-umber-700);
+  --brand-app-dark-rgb: 92 64 48;
+  --brand-logo-background: var(--ab-c-tan-150);
+  --brand-logo-background-rgb: 236 217 185;
+  --brand-admin-bg: var(--ab-c-bark-700);
+  --brand-admin-bg-rgb: 61 46 36;
+  --brand-admin-panel: #4a382c;
+  --brand-admin-panel-rgb: 74 56 44;
+  --brand-admin-line: var(--ab-c-umber-500);
+  --brand-admin-line-rgb: 110 82 64;
+  --brand-admin-fg: var(--ab-c-cream-100);
+  --brand-admin-fg-rgb: 244 235 225;
+  --brand-admin-muted: var(--ab-c-sand-500);
+  --brand-admin-muted-rgb: 185 168 150;
+  /**
+   * 不设底栏槽占位；自然页路由叠在视频上，其它页为 fixed 浮层。回退 `calc(100dvh - slot)` 中 slot 多为 0。
+   */
+  --home-bottom-nav-slot: 0px;
+  --shell-bottom-dock-clearance: 0px;
+  --askbible-safe-top: max(
+    env(safe-area-inset-top, 0px),
+    var(--askbible-top-inset, 0px),
+    var(--app-shell-safe-top-effective, 0px)
+  );
+  /* U-9（D-374）：业务 CSS 只用这四个安全区令牌，不写裸 env()；壳 / 手机框可注入 --askbible-*-inset 覆盖 */
+  --askbible-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--askbible-bottom-inset, 0px));
+  --askbible-safe-left: env(safe-area-inset-left, 0px);
+  --askbible-safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* 深色模式：`text-ink` / `text-muted` / `bg-surface` / `border-border` 这批 Tailwind 类的根变量（D-289 锁浅色时一直没配深色，墨字落在深底上看不见） */
+/* !important：站点配色（lib/site-branding-colors.ts）把浅色值写在 <html> 行内 */
+html.dark {
+  --brand-canvas: var(--ab-c-ink-900) !important;
+  --brand-canvas-rgb: 28 20 16 !important;
+  --brand-surface: var(--ab-c-bark-850) !important;
+  --brand-surface-rgb: 44 36 29 !important;
+  --brand-border: var(--ab-c-umber-500) !important;
+  --brand-border-rgb: 117 97 75 !important;
+  --brand-muted: var(--ab-c-tan-200) !important;
+  --brand-muted-rgb: 216 200 180 !important;
+  --brand-ink: var(--ab-c-cream-100) !important;
+  --brand-ink-rgb: 244 235 225 !important;
+}
+
+/**
+ * 壳层外框严格锁在容器高度（`100cqh` = 根容器 = 屏幕 / 手机框；旧内核由构建兜底回退 `100vh`）。
+ * 禁止使用 `bottom: 0` + `min-height`：安卓浏览器地址栏/底栏展开时 `inset: 0` 会按 `100lvh` 撑高外框，
+ * 导致内层羊皮卷滚动区底边伸入浏览器工具栏后方、章末内容被固定播放坞遮挡。
+ */
+.app-shell-fixed-chrome-outer {
+  height: 100cqh;
+  max-height: 100cqh;
+}
+
+/** Google Material Icons（与 App `ShellMaterialIcon` 同 ligature 名） */
+.shell-material-icon {
+  font-family: "Material Icons";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/**
+ * 首页金句字体：D-11 的思源宋体已撤（D-27，Josh 2026-10-02「宋体不好看，改回去」），
+ * 和安卓 / iOS 一样用系统字体粗体。类名留着，`HomeVerseRotator` 里四处在用。
+ */
+.font-verse-song {
+  font-family: inherit;
+}
+
+html,
+body {
+  height: 100%;
+  min-height: 100cqh;
+}
+
+/**
+ * U-9「框就是视口」（D-374，照圣经世界 D-373）：根节点是唯一尺寸容器 `app`。
+ * 业务 CSS 断点写 `@container app (...)`、视口单位写 `cqh / cqw`：真机上容器 = 屏幕，
+ * 电脑手机框里容器 = 框。旧 WebView 不认容器查询的，由 `scripts/postcss-viewport-fallback.mjs` 构建时补 @media / vh 副本。
+ * 注意：容器查询管不到容器自身，@container 里的规则不能选 html / :root，要设变量写到 `html[...] body`。
+ */
+html {
+  container: app / size;
+}
+
+/** 与 body 同色：缝若仍落在根节点上，对比弱于纯白 UA 底。
+ */
+html {
+  background-color: rgb(var(--brand-canvas-rgb));
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-canvas text-ink antialiased;
+  /* 触控端减少误划选正文；需复制的区域用 `.select-text` / `.allow-select` 或原生表单控件 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"],
+[contenteditable="plaintext-only"],
+.select-text,
+[data-admin-shell] pre,
+.info-edition-compare-md,
+.info-edition-compare-copy,
+.read-chapter-info-edition,
+.read-chapter-info-edition-md {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/**
+ * 管理后台独立浅色壳（Notion 式极简）：与前台 `html` 品牌变量解耦，仅作用于 `[data-admin-shell="light"]` 子树。
+ * 同步覆盖 `--brand-canvas` 等，便于主区内仍用 `border-border` / `bg-surface` 等 Tailwind 语义类。
+ */
+[data-admin-shell="light"] {
+  color-scheme: light;
+  --brand-admin-bg: #f7f6f3;
+  --brand-admin-bg-rgb: 247 246 243;
+  --brand-admin-panel: var(--ab-c-white);
+  --brand-admin-panel-rgb: 255 255 255;
+  --brand-admin-line: #e8e7e4;
+  --brand-admin-line-rgb: 232 231 228;
+  --brand-admin-fg: var(--ab-c-bark-700);
+  --brand-admin-fg-rgb: 55 53 47;
+  --brand-admin-muted: #6f6f6b;
+  --brand-admin-muted-rgb: 111 111 107;
+
+  --brand-canvas: #f7f6f3;
+  --brand-canvas-rgb: 247 246 243;
+  --brand-surface: var(--ab-c-white);
+  --brand-surface-rgb: 255 255 255;
+  --brand-border: #e8e7e4;
+  --brand-border-rgb: 232 231 228;
+  --brand-muted: #6f6f6b;
+  --brand-muted-rgb: 111 111 107;
+  --brand-ink: var(--ab-c-bark-700);
+  --brand-ink-rgb: 55 53 47;
+  --brand-sand: #2383e2;
+  --brand-sand-rgb: 35 131 226;
+  --brand-app-light: var(--ab-c-white);
+  --brand-app-light-rgb: 251 251 250;
+  --brand-app-dark: var(--ab-c-bark-700);
+  --brand-app-dark-rgb: 55 53 47;
+}
+
+/**
+ * App shell 全屏轻弹层（配合 `AppShellModal` → `document.body`）：
+ * 根层勿加 padding，否则 absolute 遮罩无法铺满，会露出 body 的 canvas 色「外框」。
+ * 安全区与左右留白交给 `.app-shell-modal-slot`。
+ */
+.app-shell-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.app-shell-modal-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(var(--ab-c-ink-900-rgb) / 0.35);
+}
+
+.app-shell-modal-slot {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: max(1rem, var(--askbible-safe-top));
+  padding-bottom: max(1rem, var(--askbible-safe-bottom));
+}
+
+/* 放松页 Calm 式呼吸光球（静音影像 + 独立音乐）：明显「由小到大」再回落，避免几乎看不出在动 */
+@keyframes relax-breathe {
+  0%,
+  100% {
+    transform: scale(0.78);
+    opacity: 0.58;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.98;
+  }
+}
+
+.animate-relax-breathe {
+  animation: relax-breathe 8.5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-relax-breathe {
+    animation: none;
+    opacity: 0.82;
+  }
+}
+
+/* 放松页 · 同心涟漪（画面效果之一） */
+
+/* 放松页 · 余晖线（横向光带缓慢伸缩） */
+
+/* 放松页 · 浮光（微粒缓慢上浮） */
+
+/* 放松页 · 静轴（纵向光柱缓慢伸缩） */
+
+/* 自然首页闲置收起（D-28，照 iOS）：常用键和齿轮压淡到 0.55、位置不动、仍可点；底栏淡出且不接点击（点那一带落到主画面，等于点空白处叫回界面） */
+.nature-home-bottom-band,
+.nature-home-tools-toggle,
+.home-bottom-nav__bar {
+  transition: opacity 0.4s ease;
+}
+
+/* 读经播放坞显示时：对齐 iOS AskTabShell + ParchmentPinnedBottom，整宽贴底铺同一张羊皮底纹 + 顶部细分割线，不用悬浮卡片框 */
+.home-bottom-nav--docked {
+  background-color: var(--read-parchment-bg-canvas, var(--ab-bg));
+  background-image: var(--read-parchment-bg-image);
+  background-repeat: no-repeat;
+  background-size: 100cqw 100cqh;
+  background-position: bottom center;
+  border-top: 1px solid var(--ab-read-control-border);
+}
+
+.home-bottom-nav--read-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--read-parchment-bg-canvas, var(--ab-bg)) 20%,
+    var(--read-parchment-bg-canvas, var(--ab-bg)) 100%
+  );
+}
+
+html.dark .home-bottom-nav--read-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--ab-c-ink-900) 20%,
+    var(--ab-c-ink-900) 100%
+  );
+}
+
+.read-scripture-dock__track {
+  background-color: color-mix(in srgb, var(--ab-ink-secondary) 22%, transparent);
+}
+
+html.dark .read-scripture-dock__track {
+  background-color: color-mix(in srgb, var(--ab-ink) 24%, transparent);
+}
+
+.read-scripture-dock__play--playing {
+  background-color: var(--ab-logo-gold);
+  color: var(--ab-c-ink-900);
+}
+
+.read-scripture-dock__play--paused {
+  background-color: var(--ab-ink);
+  color: var(--ab-surface-elevated);
+}
+
+html.dark .read-scripture-dock__play--paused {
+  background-color: var(--ab-ink);
+  color: var(--ab-c-ink-900);
+}
+
+.read-scripture-dock__loop--active {
+  background-color: color-mix(in srgb, var(--ab-ink-secondary) 12%, transparent);
+  color: var(--ab-ink);
+}
+
+html.dark .read-scripture-dock__loop--active {
+  background-color: color-mix(in srgb, var(--ab-ink) 16%, transparent);
+  color: var(--ab-ink);
+}
+
+.read-scripture-dock__loop--idle {
+  background-color: transparent;
+  color: var(--ab-ink-secondary);
+}
+
+
+
+html[data-nature-home-chrome-hidden] .nature-home-bottom-band,
+html[data-nature-home-chrome-hidden] .nature-home-tools-toggle {
+  opacity: 0.55;
+}
+/* 面板打开时不压淡 */
+html[data-nature-home-chrome-hidden] .nature-home-bottom-band:has(.nature-home-adjustment, .nature-home-album-popup) {
+  opacity: 1;
+}
+
+html[data-nature-home-chrome-hidden] .home-bottom-nav__bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nature-home-bottom-band,
+  .nature-home-tools-toggle,
+  .home-bottom-nav__bar {
+    transition: none;
+  }
+}
+
+/* 自然首页：仅手机式横屏沉浸时隐藏底栏（平板/桌面横屏保留，见 `useLandscapeNarrow`） */
+html[data-nature-landscape-immersive] .home-bottom-nav {
+  display: none;
+}
+
+/* 音乐 / 放松：同上，仅手机式横屏 */
+html[data-landscape-immersive] .home-bottom-nav {
+  display: none;
+}
+
+/* 金句页沉浸：隐藏底栏；槽位归零便于主区用满 100dvh */
+html[data-golden-verses-chromeless] {
+  --home-bottom-nav-slot: 0px;
+}
+
+html[data-golden-verses-chromeless] .home-bottom-nav {
+  display: none;
+}
+
+/* 全站轻量沉浸：尽量去掉站内 chrome，只保留内容与最小退出入口 */
+html[data-app-immersive] {
+  --home-bottom-nav-slot: 0px;
+}
+
+html[data-app-immersive] .home-bottom-nav {
+  display: none;
+}
+
+/** 壳层五栏对称胶囊底栏：首页 · 全景 · 今日 · 圣经 · 书房（对齐 iOS / Android ShellTabBar，实底羊皮纸） */
+.home-bottom-nav__bar {
+  display: flex;
+  width: min(100%, 25rem);
+  height: 3.625rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 26px rgb(var(--ab-c-ink-900-rgb) / 0.16);
+}
+
+.home-bottom-nav__bar--parchment {
+  background: var(--ab-c-cream-200);
+  border: 1px solid rgb(var(--ab-c-umber-500-rgb) / 0.24);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.dark .home-bottom-nav__bar--parchment,
+html[data-shell-bottom-tone="cosmic"] .home-bottom-nav__bar--parchment {
+  background: var(--ab-c-bark-800);
+  border: 1px solid rgb(var(--ab-c-tan-150-rgb) / 0.18);
+}
+
+html[data-shell-bottom-tone="cosmic"] .home-bottom-nav__bar--parchment {
+  background: rgb(var(--ab-c-ink-900-rgb) / 0.94);
+  border: 1px solid rgb(var(--ab-c-gold-rgb) / 0.22);
+}
+
+/* 地图页底栏变深色时，播放坞跟着变成同一种深底（JOSHUA 2026-12-10「播放栏是不是要跟着变」）：
+   在坞上把语义色令牌换成暗色版，坞里按钮、进度条、文字自动跟着变 */
+html[data-shell-bottom-tone="cosmic"] .read-scripture-dock {
+  --ab-ink: var(--ab-c-cream-100);
+  --ab-ink-secondary: var(--ab-c-tan-200);
+  --ab-ink-muted: rgb(var(--ab-c-tan-200-rgb) / 0.78);
+  --ab-surface-elevated: var(--ab-c-bark-850);
+  background: rgb(var(--ab-c-ink-900-rgb) / 0.94);
+  border-color: rgb(var(--ab-c-gold-rgb) / 0.22);
+  color: var(--ab-c-cream-100);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+html[data-shell-bottom-tone="cosmic"] .read-scripture-dock__play--paused {
+  color: var(--ab-c-ink-900);
+}
+
+.home-bottom-nav__tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  height: 3.125rem;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--ab-c-bark-800);
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.dark .home-bottom-nav__tab,
+html[data-shell-bottom-tone="cosmic"] .home-bottom-nav__tab {
+  color: rgb(var(--ab-c-cream-200-rgb) / 0.84);
+}
+
+.home-bottom-nav__tab:hover {
+  opacity: 0.92;
+}
+
+.home-bottom-nav__tab:active {
+  transform: scale(0.97);
+}
+
+.home-bottom-nav__tab--active {
+  background: rgb(var(--ab-c-amber-800-rgb) / 0.16);
+  color: var(--ab-c-amber-800);
+}
+
+.dark .home-bottom-nav__tab--active,
+html[data-shell-bottom-tone="cosmic"] .home-bottom-nav__tab--active {
+  background: rgb(var(--ab-c-gold-rgb) / 0.16);
+  color: var(--ab-c-gold);
+}
+
+.home-bottom-nav__tab-icon {
+  display: block;
+  width: 27px;
+  height: 27px;
+  font-size: 27px;
+  text-shadow: none;
+}
+
+/** 宽视口兜底：横屏沉浸标记误触时仍保留主导航（与 `useLandscapeNarrow` 上沿一致） */
+@container app (min-width: 957px) {
+  html[data-nature-landscape-immersive] .home-bottom-nav,
+  html[data-landscape-immersive] .home-bottom-nav {
+    display: flex;
+  }
+}
+
+/* 底栏「整章经朗读」进度条：跨路由可用，故放在 globals */
+.read-scripture-dock-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-white-rgb) / 0.22);
+}
+.read-scripture-dock-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-tan-150-rgb) / 0.96);
+  box-shadow: 0 0 0 1px rgb(var(--ab-c-black-rgb) / 0.28);
+}
+.read-scripture-dock-seek::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-white-rgb) / 0.22);
+}
+.read-scripture-dock-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(var(--ab-c-tan-150-rgb) / 0.96);
+  box-shadow: 0 0 0 1px rgb(var(--ab-c-black-rgb) / 0.28);
+}
+.read-scripture-dock-seek:disabled::-webkit-slider-thumb {
+  background: rgb(var(--ab-c-white-rgb) / 0.35);
+}
+.read-scripture-dock-seek:disabled::-moz-range-thumb {
+  background: rgb(var(--ab-c-white-rgb) / 0.35);
+}
+
+/* Text-size preferences must not enlarge the fixed navigation geometry (maxWidth 400 / tabH 52 / fab 60).
+   同心圆角：选中块四周离外框都是 5px（1px 边 + 4px 内距，竖向 (58-50)/2=4），外框半径 30 与选中块半径 25 同圆心；选中块高 50 与安卓 ShellTabBar 一致（JOSHUA 2026-12-09 两段弧度不一样）。 */
+.home-bottom-nav__bar { width: min(100%, 400px); height: 60px; gap: 0; padding-inline: 4px; }
+.home-bottom-nav__tab { flex: 1 1 0; width: auto; height: 50px; }
+
+/*
+ * 暗色兜底（2026-12-02）：组件里手写的深琥珀强调字（text-amber-700 / 800）没配 dark: 变体时，
+ * 压在暗底上只有 2:1 左右对比度看不清。这里统一提亮到暗色强调墨；已写 dark:text-* 的元素不受影响。
+ */
+html.dark [class*="text-amber-700"]:not([class*="dark:text-"]),
+html.dark [class*="text-amber-800"]:not([class*="dark:text-"]) {
+  color: var(--ab-accent-ink);
+}
+
+/* 圣经目录十段分类色（D-363）：放全局，因为选章弹层在任何页都能打开（原在 bible-catalog.css，历程页等处没加载到，色块是空的） */
+:root {
+  --ab-canon-torah: var(--ab-c-canon-torah);
+  --ab-canon-history: var(--ab-c-canon-history);
+  --ab-canon-wisdom: var(--ab-c-canon-wisdom);
+  --ab-canon-major-prophets: var(--ab-c-canon-major-prophets);
+  --ab-canon-minor-prophets: var(--ab-c-canon-minor-prophets);
+  --ab-canon-gospels: var(--ab-c-canon-gospels);
+  --ab-canon-church-history: var(--ab-c-canon-church-history);
+  --ab-canon-pauline: var(--ab-c-canon-pauline);
+  --ab-canon-general-epistles: var(--ab-c-canon-general-epistles);
+  --ab-canon-apocalyptic: var(--ab-c-canon-apocalyptic);
+}
+/* 暗色：分类色提亮一半，深底上也看得清；标题色块里的字改深色 */
+html.dark {
+  --ab-canon-torah: color-mix(in srgb, var(--ab-c-canon-torah) 55%, var(--ab-c-white));
+  --ab-canon-history: color-mix(in srgb, var(--ab-c-canon-history) 55%, var(--ab-c-white));
+  --ab-canon-wisdom: color-mix(in srgb, var(--ab-c-canon-wisdom) 55%, var(--ab-c-white));
+  --ab-canon-major-prophets: color-mix(in srgb, var(--ab-c-canon-major-prophets) 55%, var(--ab-c-white));
+  --ab-canon-minor-prophets: color-mix(in srgb, var(--ab-c-canon-minor-prophets) 55%, var(--ab-c-white));
+  --ab-canon-gospels: color-mix(in srgb, var(--ab-c-canon-gospels) 55%, var(--ab-c-white));
+  --ab-canon-church-history: color-mix(in srgb, var(--ab-c-canon-church-history) 55%, var(--ab-c-white));
+  --ab-canon-pauline: color-mix(in srgb, var(--ab-c-canon-pauline) 55%, var(--ab-c-white));
+  --ab-canon-general-epistles: color-mix(in srgb, var(--ab-c-canon-general-epistles) 55%, var(--ab-c-white));
+  --ab-canon-apocalyptic: color-mix(in srgb, var(--ab-c-canon-apocalyptic) 55%, var(--ab-c-white));
+}

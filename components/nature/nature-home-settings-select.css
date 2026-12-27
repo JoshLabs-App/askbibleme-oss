@@ -1,0 +1,23 @@
+/** 自然首页设置下拉：与 iOS `NatureHomeSettingsSelect` 的羊皮菜单一致。 */
+.nature-home-settings-select-menu {
+  background-color: var(--ab-surface);
+  border-color: rgb(var(--ab-c-amber-800-rgb) / 0.42);
+  box-shadow: 0 8px 24px rgb(var(--ab-c-ink-900-rgb) / 0.14);
+}
+
+.nature-home-settings-select-option {
+  color: var(--ab-ink);
+}
+
+.nature-home-settings-select-option:hover {
+  background-color: color-mix(in srgb, var(--ab-ink) 7%, transparent);
+}
+
+.nature-home-settings-select-option--selected {
+  color: var(--ab-ink);
+  background-color: rgb(var(--ab-c-amber-600-rgb) / 0.14);
+}
+
+.nature-home-settings-select-option-label {
+  color: inherit;
+}

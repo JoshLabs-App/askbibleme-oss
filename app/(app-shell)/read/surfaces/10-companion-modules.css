@@ -1,0 +1,813 @@
+/* 章末伴读轻模块（查到 · 本章思考 / 听到 · 本章讲道）— 100% 复用 tokens.css 令牌 */
+
+/* 伴读轻模块整体收紧：JOSHUA 2026-12-14「字可以大、点击区要够大，但版面别松垮」
+   —— 留白统一压掉一档，腾出来的空间全部换成更大的字号与更矮胖的按钮 */
+.read-companion-wrap {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.read-companion-quiet-optin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.7rem;
+  border: 1px dashed var(--ab-border);
+  background: var(--ab-read-control-fill-muted);
+  color: var(--ab-ink-secondary);
+}
+
+.read-companion-quiet-optin-label {
+  font-size: calc(0.8125rem * var(--read-bible-scale, 1));
+  color: var(--ab-ink-muted);
+}
+
+/* 伴读文字字号统一乘 --read-bible-scale，跟读经字号一起放大缩小（JOSHUA 2026-12-08） */
+.read-companion-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.read-companion-pill-divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 0.25rem 0.2rem;
+  background: var(--ab-border);
+}
+
+/* 模块开关药丸：字放大到 15px，按钮本身撑到 40px 高（原来 24px，手指按不准） */
+.read-companion-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border);
+  background: var(--ab-surface-elevated);
+  color: var(--ab-ink-secondary);
+  font-size: calc(0.9375rem * var(--read-bible-scale, 1));
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.read-companion-toggle-pill[aria-pressed="true"],
+.read-companion-tab-pill[aria-selected="true"] {
+  border-color: var(--ab-border-strong);
+  background: var(--ab-accent-soft);
+  color: var(--ab-ink);
+  font-weight: 600;
+}
+
+.read-companion-dismiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink-faint);
+  cursor: pointer;
+}
+
+.read-companion-dismiss-btn:hover {
+  color: var(--ab-ink-secondary);
+  background: var(--ab-accent-soft);
+}
+
+/* 标题与药丸同排左对齐：不再把标题甩到最左、药丸甩到最右，中间留一大段空 */
+.read-companion-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem 0.55rem;
+}
+
+.read-companion-toolbar-title {
+  flex: none;
+  font-size: calc(0.8125rem * var(--read-bible-scale, 1));
+  letter-spacing: 0.03em;
+  color: var(--ab-ink-muted);
+}
+
+.read-companion-card {
+  padding: 0.875rem 0.95rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--ab-border);
+  background: var(--ab-surface-elevated);
+  color: var(--ab-ink);
+}
+
+.read-companion-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.read-companion-app-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.read-companion-app-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 22%;
+  border: 1px solid var(--ab-border);
+  object-fit: cover;
+}
+
+.read-companion-app-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.read-companion-app-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: calc(1.0625rem * var(--read-bible-scale, 1));
+  font-weight: 700;
+  color: var(--ab-ink);
+}
+
+.read-companion-app-name em {
+  font-style: normal;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border-strong);
+  background: var(--ab-accent-soft);
+  color: var(--ab-accent-ink);
+  font-size: calc(0.6875rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.read-companion-app-sub {
+  font-size: calc(0.8125rem * var(--read-bible-scale, 1));
+  color: var(--ab-ink-muted);
+}
+
+.read-companion-card-kicker {
+  font-size: calc(0.8125rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+}
+
+.read-companion-card-theme {
+  margin: 0 0 0.55rem;
+  font-size: calc(1rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ab-ink);
+}
+
+/* 查经提问列表是模块里最小的正文，与讲道标题 / 查到主题对齐到 16px */
+.read-companion-questions {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: calc(1rem * var(--read-bible-scale, 1));
+  line-height: 1.55;
+  color: var(--ab-ink-secondary);
+}
+
+.read-companion-sermon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.read-companion-sermon-row {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.68rem;
+  border: 1px solid var(--ab-hairline);
+  background: var(--ab-surface);
+}
+
+/* D-286（O-54 方案 A）：播放键 | 标题通栏 | 右上文稿小图标；正在播的那篇下方展开控制条 */
+.read-companion-sermon-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.read-companion-play-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border-strong);
+  background: var(--ab-accent-soft);
+  color: var(--ab-accent-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.read-companion-play-btn[data-playing="true"] {
+  background: var(--ab-agarwood);
+  border-color: var(--ab-agarwood);
+  color: var(--ab-agarwood-ink);
+}
+
+.read-companion-sermon-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.read-companion-sermon-main-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.read-companion-sermon-title {
+  display: block;
+  margin: 0;
+  font-size: calc(1rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ab-ink);
+  overflow-wrap: anywhere;
+}
+
+.read-companion-sermon-meta {
+  display: block;
+  margin: 0.15rem 0 0;
+  font-size: calc(0.8125rem * var(--read-bible-scale, 1));
+  line-height: 1.35;
+  color: var(--ab-ink-muted);
+}
+
+.read-companion-sermon-summary {
+  display: block;
+  margin: 0.3rem 0 0;
+  font-size: calc(0.875rem * var(--read-bible-scale, 1));
+  line-height: 1.5;
+  color: var(--ab-ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.read-companion-sermon-group {
+  margin: 0 0 0.5rem;
+  font-size: calc(0.8125rem * var(--read-bible-scale, 1));
+  line-height: 1.35;
+  color: var(--ab-ink-muted);
+}
+
+.read-companion-text-sermons[data-after-audio="true"] {
+  margin-top: 0.9rem;
+}
+
+.read-companion-doc-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border);
+  background: var(--ab-surface-elevated);
+  color: var(--ab-ink-secondary);
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.read-companion-doc-btn:hover {
+  border-color: var(--ab-border-strong);
+  color: var(--ab-ink);
+}
+
+.read-companion-sermon-bar {
+  container-type: inline-size;
+  align-self: stretch;
+  margin-top: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 0.5px solid var(--ab-border);
+}
+
+.read-companion-sermon-bar__scrub {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: calc(12px * var(--read-bible-scale, 1));
+  font-variant-numeric: tabular-nums;
+  color: var(--ab-ink-muted);
+}
+
+.read-companion-sermon-bar__scrub span {
+  min-width: 2.4rem;
+}
+
+.read-companion-sermon-bar__scrub span:last-child {
+  text-align: right;
+}
+
+.read-companion-sermon-bar__track {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.read-companion-sermon-bar__track::before {
+  content: "";
+  position: absolute;
+  inset: 12px 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ab-ink-secondary) 18%, transparent);
+}
+
+.read-companion-sermon-bar__track i {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ab-logo-gold);
+}
+
+.read-companion-sermon-bar__track b {
+  position: absolute;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ab-surface-elevated);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ab-ink) 30%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.read-companion-sermon-bar__btns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  max-width: 19rem;
+  margin: 0 auto;
+}
+
+.read-companion-sermon-bar__btns > * {
+  flex: none;
+}
+
+.read-companion-sermon-bar__btns button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink);
+  cursor: pointer;
+}
+
+.read-companion-sermon-bar__rate,
+.read-companion-sermon-bar__spacer {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: calc(15px * var(--read-bible-scale, 1));
+  font-weight: 700;
+}
+
+.read-companion-sermon-bar__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.read-companion-sermon-bar__btns .read-companion-sermon-bar__play {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: var(--ab-ink);
+  color: var(--ab-surface);
+}
+
+.read-companion-sermon-bar__play svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 宽屏侧栏里卡片只有两百来像素：去掉占位、按钮收小，免得挤出卡片 */
+@container (max-width: 15rem) {
+  .read-companion-sermon-bar__spacer {
+    display: none;
+  }
+
+  .read-companion-sermon-bar__rate,
+  .read-companion-sermon-bar__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .read-companion-sermon-bar__btns .read-companion-sermon-bar__play {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.read-companion-card-foot {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ab-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.read-companion-foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border-strong);
+  background: var(--ab-accent-soft);
+  font-size: calc(0.875rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.read-companion-foot-link:hover {
+  text-decoration: underline;
+}
+
+.read-companion-foot-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.read-kandao-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(0.75rem, var(--askbible-safe-top)) 0.75rem max(0.75rem, var(--askbible-safe-bottom));
+  background: var(--ab-surface-scrim);
+}
+
+.read-kandao-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(96cqw, 78rem);
+  height: min(91cqh, 56rem);
+  border-radius: 1rem;
+  border: 1px solid var(--ab-border);
+  background: var(--ab-surface-elevated);
+  color: var(--ab-ink);
+  overflow: hidden;
+}
+
+.read-kandao-sheet-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--ab-surface);
+  border-bottom: 1px solid var(--ab-hairline);
+}
+
+.read-kandao-sheet-back {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.36rem 0.78rem 0.36rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--ab-border-strong);
+  background: var(--ab-accent-soft);
+  color: var(--ab-accent-ink);
+  font-family: inherit;
+  font-size: calc(0.82rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.read-kandao-sheet-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  text-align: right;
+}
+
+.read-kandao-sheet-brand {
+  font-size: calc(0.82rem * var(--read-bible-scale, 1));
+  font-weight: 700;
+  color: var(--ab-ink);
+}
+
+.read-kandao-sheet-sub {
+  max-width: min(56cqw, 28rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(0.74rem * var(--read-bible-scale, 1));
+  color: var(--ab-ink-muted);
+}
+
+.read-kandao-sheet-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--ab-stage-bg);
+}
+
+.read-kandao-sheet-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.read-kandao-sheet-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--ab-surface-elevated);
+  color: var(--ab-ink);
+}
+
+.read-kandao-sheet-state-title {
+  margin: 0;
+  font-size: calc(0.94rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.read-kandao-sheet-state-desc {
+  margin: 0;
+  max-width: 24rem;
+  font-size: calc(0.82rem * var(--read-bible-scale, 1));
+  line-height: 1.55;
+  color: var(--ab-ink-muted);
+}
+
+.read-kandao-sheet-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--ab-surface);
+  border-top: 1px solid var(--ab-hairline);
+}
+
+.read-kandao-sheet-foot-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.read-kandao-sheet-foot-icon {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.45rem;
+  object-fit: cover;
+  border: 1px solid var(--ab-border);
+}
+
+.read-kandao-sheet-foot-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.read-kandao-sheet-foot-title {
+  font-size: calc(0.8rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.read-kandao-sheet-foot-hint {
+  font-size: calc(0.72rem * var(--read-bible-scale, 1));
+  color: var(--ab-ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.read-kandao-sheet-foot-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@container app (max-width: 640px) {
+  .read-kandao-sheet-scrim {
+    align-items: flex-end;
+    padding: max(0.5rem, var(--askbible-safe-top)) 0 0;
+  }
+
+  .read-kandao-sheet {
+    width: 100%;
+    height: 92cqh;
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: 0;
+  }
+}
+
+:root[data-native-shell="1"] .read-kandao-sheet-scrim {
+  align-items: stretch;
+  padding: calc(var(--askbible-safe-top) + 0.5rem)
+    0.5rem
+    calc(var(--ab-native-chrome-clear, 0px) + 0.5rem);
+}
+
+:root[data-native-shell="1"] .read-kandao-sheet {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 1rem;
+  border-bottom: 1px solid var(--ab-border);
+}
+
+.read-companion-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  font-size: calc(0.875rem * var(--read-bible-scale, 1));
+  font-weight: 500;
+  color: var(--ab-accent-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.read-companion-expand-btn:hover {
+  text-decoration: underline;
+}
+
+/* 发现 / 讲解并入伴读轻模块：去掉旧外边距，在侧栏与内联卡片内都保持紧凑呼吸感 */
+.read-companion-wrap .read-chapter-edition-card {
+  margin-top: 0;
+}
+
+.read-companion-wrap .read-chapter-edition-card .read-chapter-info-edition-invite {
+  margin-top: 0;
+}
+
+.read-companion-wrap .read-chapter-edition-card .read-chapter-info-edition-header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.read-companion-wrap .read-chapter-edition-card .read-chapter-info-edition-disclaimer {
+  margin: 0;
+  max-width: none;
+  text-align: left;
+}
+
+.read-companion-wrap .read-chapter-edition-card .read-chapter-content-correction-link {
+  width: auto;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.read-companion-wrap[data-companion-mode="sidebar"] .read-companion-toolbar {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.read-companion-wrap[data-companion-mode="sidebar"] .read-companion-quiet-optin {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+
+/* 宽屏右侧伴读栏：查到讲义 / 听到讲道在栏内就地展开，占满本栏，其他模块暂时收起 */
+.read-companion-wrap[data-sheet-inline="1"] > :not(.read-kandao-sheet--inline) {
+  display: none;
+}
+
+.read-kandao-sheet.read-kandao-sheet--inline {
+  width: 100%;
+  height: calc(100cqh - 9rem);
+  min-height: 26rem;
+  border-radius: 0.85rem;
+}
+
+.read-kandao-sheet--inline .read-kandao-sheet-head {
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
+}
+
+/* 手机 / 窄栏：5 个模块按钮永远一行、等分、不换行（JOSHUA 2026-12-22）
+   字号与内边距随容器宽度自适应（cqw，不用 @media）；对勾缩小且按钮等分，选中不撑宽；
+   多语言长文字截断为省略号而不是折行。侧栏（竖排 tab）与章末宽屏条不受影响。 */
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-pill-group {
+  flex-wrap: wrap;
+  gap: 0.35rem clamp(0.15rem, 1.2cqw, 0.4rem);
+  width: 100%;
+}
+
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-toggle-pill {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  gap: clamp(0.1rem, 0.8cqw, 0.3rem);
+  padding: 0.3rem clamp(0.2rem, 1.4cqw, 0.7rem);
+  font-size: calc(clamp(0.75rem, 3.5cqw, 0.9375rem) * var(--read-bible-scale, 1));
+  white-space: nowrap;
+}
+
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-toggle-pill > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-toggle-pill > svg {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-pill-divider {
+  flex: none;
+  margin: 0.4rem 0;
+}
+
+/* 「3D 实景」是第 6 个入口，不挤进那一行，单独占下一行 */
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-toggle-pill--scene {
+  flex: 1 0 100%;
+}
+
+/* 标题独占一行，按钮行占满宽 */
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-toolbar,
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-quiet-optin {
+  gap: 0.4rem;
+}
+
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-toolbar-title,
+.read-companion-wrap:not([data-companion-mode="sidebar"]) .read-companion-quiet-optin-label {
+  flex: 1 0 100%;
+}

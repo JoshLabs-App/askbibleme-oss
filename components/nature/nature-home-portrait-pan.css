@@ -1,0 +1,16 @@
+/**
+ * 首页 / 自然页背景：静止显示（不自动平移）；竖屏贴左裁切。
+ */
+.nature-bg-cover-media {
+  left: 0;
+  transform: translate(0, -50%);
+  object-position: left center;
+}
+
+@container app (orientation: portrait) {
+  .nature-bg-cover-media {
+    left: 0;
+    transform: translate(0, -50%);
+    object-position: left center;
+  }
+}

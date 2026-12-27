@@ -1,0 +1,40 @@
+/* 伴读「神学课」：行、播放键、按钮沿用讲道那一套（10-companion-modules.css），这里只有多出来的几样。颜色只用令牌。 */
+.read-companion-theology-head {
+  margin: 0 0 0.6rem;
+  font-size: calc(1rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ab-ink);
+}
+
+.read-companion-theology-contested {
+  margin: 0.5rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border-left: 3px solid var(--ab-status-danger);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--ab-status-danger) 8%, transparent);
+  font-size: calc(0.8125rem * var(--read-bible-scale, 1));
+  line-height: 1.5;
+  color: var(--ab-ink);
+}
+
+.read-companion-theology-contested b {
+  display: block;
+  color: var(--ab-status-danger);
+}
+
+.read-companion-theology-points {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: calc(0.9375rem * var(--read-bible-scale, 1));
+  line-height: 1.6;
+  color: var(--ab-ink-secondary);
+}
+
+.read-companion-theology-points b {
+  display: block;
+  color: var(--ab-ink);
+}

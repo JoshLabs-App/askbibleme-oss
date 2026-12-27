@@ -1,0 +1,112 @@
+
+/* 伴读内文字号乘 --read-bible-scale，跟读经字号一起缩放；读经页外无此变量即为 1（JOSHUA 2026-12-08） */
+.read-chapter-info-edition-md {
+  font-size: calc(0.9375rem * var(--read-bible-scale, 1));
+  line-height: 1.75;
+}
+
+.read-chapter-info-edition-md :first-child {
+  margin-top: 0;
+}
+
+.read-chapter-info-edition-md .read-info-edition-h1 {
+  margin: 0 0 1.15rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 0;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", ui-serif, Georgia, serif;
+  font-size: calc(clamp(1.05rem, 4.2cqw, 1.125rem) * var(--read-bible-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.read-chapter-info-edition-md .read-info-edition-h2 {
+  margin: 1.85rem 0 0.65rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 0;
+  font-size: calc(0.9375rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.read-chapter-info-edition-md .read-info-edition-h1 + .read-info-edition-h2 {
+  margin-top: 0.85rem;
+}
+
+.read-chapter-info-edition-md .read-info-edition-h3 {
+  margin: 1.35rem 0 0.45rem;
+  font-size: calc(0.875rem * var(--read-bible-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.read-chapter-info-edition-md .read-info-edition-p {
+  margin: 0 0 0.9rem;
+  font-size: calc(0.9375rem * var(--read-bible-scale, 1));
+  line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  color: color-mix(in srgb, var(--ab-c-ink-900) 82%, transparent);
+}
+
+:lang(en) .read-chapter-info-edition-md .read-info-edition-p {
+  text-align: start;
+}
+
+.read-chapter-info-edition-md .read-info-edition-p:last-child {
+  margin-bottom: 0;
+}
+
+.dark .read-chapter-info-edition-md .read-info-edition-p {
+  color: color-mix(in srgb, var(--ab-c-cream-200) 82%, transparent);
+}
+
+.read-chapter-info-edition-md :is(.read-info-edition-h1, .read-info-edition-h2, .read-info-edition-h3) {
+  color: color-mix(in srgb, var(--ab-c-amber-600) 68%, var(--ab-c-bark-700));
+}
+
+.read-chapter-info-edition-md strong {
+  color: color-mix(in srgb, var(--ab-c-amber-600) 72%, var(--ab-c-bark-700));
+}
+
+.read-chapter-info-edition--consult .read-chapter-info-edition-md :is(.read-info-edition-h1, .read-info-edition-h2, .read-info-edition-h3),
+.read-chapter-info-edition--consult .read-chapter-info-edition-md strong {
+  color: color-mix(in srgb, var(--ab-c-amber-800) 82%, var(--ab-c-bark-700));
+}
+
+.dark .read-chapter-info-edition-md :is(.read-info-edition-h1, .read-info-edition-h2, .read-info-edition-h3) {
+  color: color-mix(in srgb, var(--ab-c-amber-600) 78%, var(--ab-c-cream-100));
+}
+
+.dark .read-chapter-info-edition-md strong {
+  color: color-mix(in srgb, var(--ab-c-amber-600) 82%, var(--ab-c-cream-100));
+}
+
+.dark .read-chapter-info-edition--consult .read-chapter-info-edition-md :is(.read-info-edition-h1, .read-info-edition-h2, .read-info-edition-h3),
+.dark .read-chapter-info-edition--consult .read-chapter-info-edition-md strong {
+  color: color-mix(in srgb, var(--ab-c-amber-300) 80%, var(--ab-c-cream-100));
+}
+
+.read-chapter-info-edition-md ul,
+.read-chapter-info-edition-md ol {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.read-chapter-info-edition-md li {
+  margin-bottom: 0.35rem;
+}
+
+.read-chapter-info-edition-md hr {
+  display: none;
+}
+
+/* 正文里 `---` 分隔线统一隐藏，改由纸面横线承载节奏 */
+.read-chapter-info-edition--consult .read-chapter-info-edition-md hr {
+  display: none;
+}

@@ -1,0 +1,126 @@
+{
+  "_说明": "寻到（AskBible）隐私政策与使用条款的唯一文案。改完跑 node tools/gen-legal-pages.mjs 生成总站 askbible.me/privacy 与 /terms；App 内 /privacy、/terms 直接读这里。内容必须与 workers/askbible-sync 的实际存取一致：新增要存的数据、改保留时间、换服务商，先改这里。",
+  "email": "hello@askbible.me",
+  "updated": "2026-12-23",
+  "docs": {
+    "privacy": {
+      "title": { "zh": "隐私政策", "en": "Privacy Policy" },
+      "description": { "zh": "寻到（AskBible）收集哪些数据、做什么用、交给谁处理、保留多久，以及你如何查看和删除。", "en": "What AskBible collects, why, who processes it, how long it is kept, and how to access or delete it." },
+      "intro": {
+        "zh": "本政策适用于 askbible.me 网站、寻到（AskBible）网页版与 iOS / Android App、AskBible 邮箱通行证，以及 AskBible 的 AI 连接（MCP，包括在 ChatGPT 中使用的 AskBible 插件）。听到与唱到（TovCore）另有各自的隐私政策，说明它们自己保存的数据。我们不放广告，不做跨应用追踪，不出售个人数据。",
+        "en": "This policy covers the askbible.me website, the AskBible web app and iOS / Android apps, the AskBible email passport, and the AskBible AI connection (MCP, including the AskBible plugin in ChatGPT). TingDao and TovCore have their own privacy policies for the data they store. We show no ads, do no cross-app tracking, and never sell personal data."
+      },
+      "sections": [
+        {
+          "title": { "zh": "1. 我们收集什么", "en": "1. What we collect" },
+          "items": [
+            { "zh": "不登录：阅读位置、书签、划线、设置和下载只保存在你的设备上，不上传。", "en": "Not signed in: reading position, bookmarks, highlights, settings and downloads stay on your device and are not uploaded." },
+            { "zh": "账号（可选）：邮箱地址、显示名称（默认取邮箱 @ 前面的部分）、语言、账号编号。登录不用密码。", "en": "Account (optional): email address, display name (by default the part of your email before the @), language and an account ID. Sign-in uses no password." },
+            { "zh": "登录会话：设备编号、设备名称、平台、登录与最近使用时间。发送登录邮件时，还会临时记录发起登录的设备类型和大致城市，让你在确认页上核对。", "en": "Sign-in sessions: device ID, device name, platform, and sign-in and last-used times. While a sign-in email is pending we also temporarily record the requesting device type and approximate city so you can check them on the confirmation page." },
+            { "zh": "同步的读经记录（登录后）：上次读到的位置、最近读过的章节、已读章节、读经计划与进度、书签及你写的附注、划线、最近搜索词、听经与使用时长、连续天数与成就、所选译本。", "en": "Synced reading records (when signed in): last position, recent and completed chapters, reading plans and progress, bookmarks and the notes you add to them, highlights, recent searches, listening and usage time, streaks and achievements, and chosen translation." },
+            { "zh": "查到的同步数据：在查到里用同一个通行证登录并同步时，保存你的查经数据。", "en": "ChaDao sync data: if you sign in to ChaDao with the same passport and sync, your study data." },
+            { "zh": "祷告收藏与名字（登录后）：你在祷告页收藏的祷告，以及为某个主题填的名字与他/她的选择，会同步到你的账号。不登录就只存在这台设备上。", "en": "Prayer favourites and names (when signed in): the prayers you save and the name and he/she choice you enter for a prayer theme sync to your account. If you do not sign in they stay on this device only." },
+            { "zh": "AI 提案：你授权的 AI 助手替你提交、等你确认的操作（书签及附注、切换计划、标记已读）和助手名称。", "en": "AI proposals: actions an AI assistant you authorized submits for your confirmation (bookmarks and notes, plan changes, chapters marked read) and the assistant's name." },
+            { "zh": "反馈（可选）：你写的内容、你选填的邮箱、所在页面与语言。", "en": "Feedback (optional): your message, the email address if you give one, and the page and language." },
+            { "zh": "电视播放诊断：设备型号信息、屏幕与播放错误，不含账号。", "en": "TV playback diagnostics: device information, screen and playback errors, with no account information." },
+            { "zh": "技术日志：和所有网站一样，服务器会处理 IP 地址、浏览器信息和请求时间，用于传送内容和防滥用。", "en": "Technical logs: like any website, our servers process IP address, browser information and request times to deliver content and prevent abuse." }
+          ],
+          "after": { "zh": "我们不收集精确位置、通讯录、照片、麦克风录音或广告标识符，也没有接入第三方统计或广告 SDK。", "en": "We do not collect precise location, contacts, photos, microphone audio or advertising identifiers, and we use no third-party analytics or advertising SDKs." }
+        },
+        {
+          "title": { "zh": "2. 用来做什么", "en": "2. How we use it" },
+          "items": [
+            { "zh": "邮箱和会话：发送登录邮件、让你登录、保护账号。", "en": "Email and sessions: to send sign-in emails, sign you in and protect your account." },
+            { "zh": "读经记录：在你的设备之间同步，并在你要求时显示或提供给你授权的 AI 助手。", "en": "Reading records: to sync across your devices and, when you ask, to show them to you or provide them to an AI assistant you authorized." },
+            { "zh": "AI 提案：显示给你确认；你确认后才写入你的记录。", "en": "AI proposals: to show them to you for confirmation; they change your records only after you confirm." },
+            { "zh": "反馈、诊断和日志：修正问题、回复你、保持服务安全稳定。", "en": "Feedback, diagnostics and logs: to fix problems, reply to you, and keep the service secure and reliable." }
+          ],
+          "after": { "zh": "我们不把这些数据用于广告、用户画像或训练 AI 模型。", "en": "We do not use this data for advertising, profiling or training AI models." }
+        },
+        {
+          "title": { "zh": "3. 会交给谁", "en": "3. Who receives it" },
+          "paragraphs": [
+            { "zh": "我们不出售、不出租你的邮箱和读经记录，也不为他人的目的分享它们。只有下面几类接收方会处理数据：", "en": "We do not sell or rent your email address or reading records, and we do not share them for anyone else's purposes. Only these categories of recipients process data:" }
+          ],
+          "items": [
+            { "zh": "基础设施服务商 Cloudflare：托管网站、数据库（邮箱、会话、同步的读经记录、祷告收藏、提案、反馈）和音视频文件，并代发登录邮件。只按我们的指示处理。", "en": "Infrastructure provider Cloudflare: hosts the website, the database (email, sessions, synced reading records, saved prayers, proposals, feedback) and media files, and delivers our sign-in emails. It processes data only on our instructions." },
+            { "zh": "你选择连接的 AI 助手（如 ChatGPT、Claude）：查询公开经文不需要账号。只有当你提供了个人授权并让它查询时，它才会收到你的显示名称、账号编号、阅读位置、计划、已读章数、近期书签及附注和待确认提案数；我们不通过这个接口提供你的邮箱。之后这些内容由该助手的服务商按其隐私政策处理。", "en": "AI assistants you choose to connect (such as ChatGPT or Claude): looking up public Bible text needs no account. Only if you provide personal authorization and ask for it does the assistant receive your display name, account ID, reading position, plans, number of completed chapters, recent bookmarks with notes, and number of pending proposals. We do not provide your email address through this interface. The assistant's provider then handles that content under its own privacy policy." },
+            { "zh": "用同一通行证登录的兄弟应用（听到、查到、看到、唱到）：你在那里登录时，它们会收到你的邮箱和账号信息以确认身份；部分应用会读取你的读经计划摘要来显示今日读经。它们同样由 JoshLabs 运营。", "en": "Sister apps you sign in to with the same passport (TingDao, ChaDao, SeeBible, TovCore): when you sign in there, they receive your email and account information to identify you, and some read your reading-plan summary to show today's reading. They are also operated by JoshLabs." },
+            { "zh": "法律要求时的主管机关：仅限法律强制的范围。", "en": "Authorities, where the law requires it, and only to the extent required." }
+          ]
+        },
+        {
+          "title": { "zh": "4. 保留多久", "en": "4. How long we keep it" },
+          "items": [
+            { "zh": "邮箱、账号资料、同步的读经记录和祷告收藏：保留到你删除账号为止；删除账号时立即从在用数据库删除。", "en": "Email, account details, synced reading records and saved prayers: until you delete your account, at which point they are deleted from the live database immediately." },
+            { "zh": "登录会话：退出登录时删除；365 天没有使用就失效。删除账号时全部删除。", "en": "Sign-in sessions: deleted when you sign out, and invalid after 365 days without use. All are deleted with your account." },
+            { "zh": "登录邮件的确认记录：10 分钟后失效，之后在系统处理新的登录时清除；删除账号时一并删除。", "en": "Sign-in email confirmation records: expire after 10 minutes and are cleared as new sign-ins are processed; also deleted with your account." },
+            { "zh": "AI 提案（包括已确认或已拒绝的）：保留到你删除账号为止。", "en": "AI proposals, including approved and rejected ones: until you delete your account." },
+            { "zh": "反馈：处理问题所需期间保留；用账号邮箱提交的，删除账号时一并删除，其他的可来信要求删除。", "en": "Feedback: for as long as needed to handle the issue. Feedback sent with your account email is deleted with your account; for anything else, email us to have it deleted." },
+            { "zh": "电视播放诊断：只留最近 2,000 条，旧的自动删除。", "en": "TV playback diagnostics: only the latest 2,000 reports are kept; older ones are deleted automatically." },
+            { "zh": "数据库备份：已删除的数据最多在备份里再留 30 天，之后自动过期。", "en": "Database backups: deleted data may remain in backups for up to 30 days, after which they expire automatically." },
+            { "zh": "设备上的数据：保留到你清除或卸载 App 为止。", "en": "Data on your device: until you clear it or uninstall the app." }
+          ]
+        },
+        {
+          "title": { "zh": "5. 你可以怎么控制", "en": "5. Your choices and controls" },
+          "items": [
+            { "zh": "不登录也能读经、听经和使用公开的 AI 查询。", "en": "You can read, listen and use the public AI lookup tools without an account." },
+            { "zh": "随时在 App 里修改或删除书签、附注和划线，或退出登录停止同步。", "en": "Edit or delete bookmarks, notes and highlights in the app at any time, or sign out to stop syncing." },
+            { "zh": "拒绝 AI 提案，或在 AI 助手里断开 AskBible；退出登录会让该会话的授权失效。", "en": "Reject AI proposals or disconnect AskBible in your AI assistant; signing out invalidates that session's authorization." },
+            { "zh": "在 App 的账号设置里永久删除账号，或用登录邮箱来信要求删除。", "en": "Permanently delete your account in the app's account settings, or email us from your sign-in address to request deletion." },
+            { "zh": "来信索取你的数据副本、要求更正或提出异议。我们会在 30 天内回复。", "en": "Email us to request a copy of your data, a correction, or to object. We reply within 30 days." }
+          ]
+        },
+        {
+          "title": { "zh": "6. 安全与儿童", "en": "6. Security and children" },
+          "paragraphs": [
+            { "zh": "数据经加密连接传输；会话令牌只以哈希形式保存。数据可能在你所在国家以外的服务器上处理。寻到不是专为 13 岁以下儿童设计的，我们不会有意收集他们的个人信息；如有发现请来信，我们会删除。", "en": "Data travels over encrypted connections and session tokens are stored only as hashes. Data may be processed on servers outside your country. AskBible is not directed at children under 13 and we do not knowingly collect their personal information; if you learn of any, email us and we will delete it." }
+          ]
+        },
+        {
+          "title": { "zh": "7. 更新与联系", "en": "7. Changes and contact" },
+          "paragraphs": [
+            { "zh": "政策有改动时，我们会更新页首日期；重大改动会在网站或 App 内提示。寻到由 JoshLabs 运营，隐私问题请来信：", "en": "When this policy changes we update the date above and announce significant changes on the site or in the app. AskBible is operated by JoshLabs. For privacy questions, email:" }
+          ],
+          "contact": true
+        }
+      ]
+    },
+    "terms": {
+      "title": { "zh": "使用条款", "en": "Terms of Service" },
+      "description": { "zh": "使用寻到（AskBible）网站、App 与 AI 连接的条款。", "en": "Terms for using the AskBible website, apps and AI connection." },
+      "intro": {
+        "zh": "使用 askbible.me、寻到（AskBible）网页版与 App，或 AskBible 的 AI 连接（MCP），即表示你同意以下条款。服务由 JoshLabs 运营。",
+        "en": "By using askbible.me, the AskBible web app and mobile apps, or the AskBible AI connection (MCP), you agree to these terms. The service is operated by JoshLabs."
+      },
+      "sections": [
+        {
+          "title": { "zh": "1. 服务内容", "en": "1. The service" },
+          "paragraphs": [{ "zh": "寻到提供读经、听经、读经计划、圣经人物与相关内容。读经、听经和公开查询不需要账号；登录只用于多端同步和个人功能。", "en": "AskBible provides Bible reading and listening, reading plans, Bible figures and related content. Reading, listening and public lookups need no account; signing in is only for syncing and personal features." }]
+        },
+        {
+          "title": { "zh": "2. 你的账号与内容", "en": "2. Your account and content" },
+          "paragraphs": [{ "zh": "请保管好你的登录邮箱和授权令牌，不要把令牌交给不信任的人或软件。你写的附注归你所有，我们只为提供服务而保存和同步它们。你可以随时删除账号。", "en": "Keep your sign-in email and authorization tokens safe and do not give tokens to people or software you do not trust. Notes you write belong to you; we store and sync them only to provide the service. You can delete your account at any time." }]
+        },
+        {
+          "title": { "zh": "3. AI 连接", "en": "3. AI connection" },
+          "paragraphs": [{ "zh": "AI 助手由各自的服务商提供，它们的回答可能有误，请对照经文核实。AI 助手提交的写入操作，要经你确认才会改动你的记录。", "en": "AI assistants are provided by their own companies and their answers may be wrong, so check them against Scripture. Write actions submitted by an assistant change your records only after you confirm them." }]
+        },
+        {
+          "title": { "zh": "4. 合理使用", "en": "4. Acceptable use" },
+          "paragraphs": [{ "zh": "请不要攻击、破坏或绕过服务的安全措施，不要用它从事违法活动，也不要以影响他人使用的频率请求接口。引用公开内容请注明出处；各圣经译本与音频的权利归其权利人所有，并受各自的授权条件约束。", "en": "Do not attack, disrupt or bypass the security of the service, use it for anything unlawful, or call its interfaces at a rate that affects others. Credit the source when quoting public content. Bible translations and audio belong to their rights holders and are subject to their own licences." }]
+        },
+        {
+          "title": { "zh": "5. 免责说明", "en": "5. Disclaimer" },
+          "paragraphs": [{ "zh": "服务按现状提供。我们尽力保持内容准确和服务稳定，但不保证没有错误或中断。内容用于读经和学习，不能代替教会牧养、医疗、心理或法律方面的专业帮助。本条款不限制法律规定不得限制的权利。", "en": "The service is provided as is. We work to keep content accurate and the service reliable but do not guarantee it will be free of errors or interruptions. Content is for Bible reading and study and does not replace pastoral care or professional medical, psychological or legal help. Nothing here limits rights that cannot be limited by law." }]
+        },
+        {
+          "title": { "zh": "6. 变更与联系", "en": "6. Changes and contact" },
+          "paragraphs": [{ "zh": "我们可能更新服务或本条款，并更新页首日期。数据如何处理见隐私政策。有问题请来信：", "en": "We may update the service or these terms and will update the date above. See the Privacy Policy for how data is handled. Questions:" }],
+          "contact": true
+        }
+      ]
+    }
+  }
+}

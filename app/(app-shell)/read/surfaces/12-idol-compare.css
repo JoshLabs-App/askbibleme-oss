@@ -1,0 +1,114 @@
+/* 「拜偶像 vs 信基督」两栏对照卡。只用语义令牌；字号跟 --app-text-scale */
+.read-idol {
+  margin: 0.4rem 0 1.5rem;
+  border-radius: var(--ab-radius-md);
+  background: var(--ab-surface-elevated);
+  box-shadow: 0 0 0 1px var(--ab-hairline);
+  font-family: var(--ab-font-sans);
+  color: var(--ab-ink-body);
+}
+
+.read-idol-toggle {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.read-idol-toggle-title {
+  font-size: calc(15px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.read-idol-toggle-act {
+  flex-shrink: 0;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  color: var(--ab-accent-ink);
+}
+
+.read-idol-body {
+  padding: 0 0.75rem 1rem;
+}
+
+.read-idol-head,
+.read-idol-cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.read-idol-head {
+  position: sticky;
+  /* 吸顶表头让出安全区 + 小标题栏高度（44px，shell-compact-title-bar.css），不被灵动岛/标题栏盖住 */
+  top: calc(var(--askbible-safe-top) + 44px);
+  z-index: 2;
+  padding: 0.5rem 0;
+  background: var(--ab-surface-elevated);
+  border-bottom: 1px solid var(--ab-hairline);
+  font-size: calc(13px * var(--app-text-scale, 1));
+  font-weight: 600;
+  text-align: center;
+  color: var(--ab-ink-secondary);
+}
+
+.read-idol-head span:last-child {
+  color: var(--ab-accent-ink);
+}
+
+.read-idol-row {
+  padding-top: 0.75rem;
+}
+
+.read-idol-point {
+  margin: 0 0 0.35rem;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  font-weight: 600;
+  text-align: center;
+  color: var(--ab-ink-muted);
+}
+
+.read-idol-cell {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--ab-radius-sm);
+  background: var(--ab-surface-sunken);
+  font-size: calc(13px * var(--app-text-scale, 1));
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.read-idol-cell--right {
+  background: var(--ab-accent-soft);
+  color: var(--ab-ink);
+}
+
+.read-idol-ref {
+  color: var(--ab-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.read-idol-sum {
+  margin: 1rem 0 0;
+  font-size: calc(14px * var(--app-text-scale, 1));
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--ab-ink);
+}
+
+.read-idol-note {
+  margin: 0.5rem 0 0;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  line-height: 1.5;
+  color: var(--ab-ink-muted);
+}

@@ -1,0 +1,118 @@
+/* 新版轻提示（JOSHUA 2026-12-13）：顶部居中小胶囊，几秒后自己收起；只用语义令牌 */
+
+.release-notes-nudge {
+  position: fixed;
+  top: calc(var(--askbible-safe-top) + 8px);
+  left: 50%;
+  z-index: 150; /* 高于页面顶栏，低于抽屉 / 弹层 */
+  display: flex;
+  align-items: center;
+  max-width: min(360px, calc(100cqw - 112px));
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid var(--ab-border);
+  background-color: var(--ab-surface-translucent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ab-ink) 14%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: release-notes-nudge-in 0.32s ease-out both;
+}
+
+.release-notes-nudge.is-leaving {
+  animation: release-notes-nudge-out 0.3s ease-in both;
+  pointer-events: none;
+}
+
+@keyframes release-notes-nudge-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes release-notes-nudge-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-notes-nudge,
+  .release-notes-nudge.is-leaving {
+    animation-duration: 0.01s;
+  }
+}
+
+.release-notes-nudge__main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px 7px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.release-notes-nudge__dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--ab-accent-ink);
+}
+
+.release-notes-nudge__text {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 6px;
+  font-size: calc(12.5px * var(--app-text-scale, 1));
+  line-height: 1.35;
+}
+
+.release-notes-nudge__label {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--ab-accent-ink);
+}
+
+.release-notes-nudge__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ab-ink);
+}
+
+.release-notes-nudge__open {
+  flex-shrink: 0;
+  font-size: calc(12px * var(--app-text-scale, 1));
+  font-weight: 600;
+  color: var(--ab-accent-ink);
+}
+
+.release-notes-nudge__close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin-right: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ab-ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}

@@ -1,0 +1,61 @@
+/* 读后经文辅助：左自己探索 / 右查阅资料（始终左右双栏） */
+.read-chapter-post-reading-editions {
+  --post-reading-discover: var(--ab-c-amber-800);
+  --post-reading-discover-border: color-mix(in srgb, var(--post-reading-discover) 26%, transparent);
+  --post-reading-consult: var(--ab-c-amber-800);
+  --post-reading-consult-border: color-mix(in srgb, var(--post-reading-consult) 26%, transparent);
+  /* 卡片底：羊皮卷图按卡片宽高拉伸铺满（不用白底） */
+  --post-reading-panel-bg: var(--read-parchment-bg-image);
+  --post-reading-panel-bg-canvas: var(--read-parchment-bg-canvas, var(--ab-bg));
+  --post-reading-board-width: min(44rem, calc(100cqw - var(--read-parchment-pad-x, 1.4rem) - var(--read-parchment-pad-x-end, 1.4rem)));
+  position: relative;
+  left: 50%;
+  width: var(--post-reading-board-width);
+  max-width: var(--post-reading-board-width);
+  margin-top: clamp(2rem, 6cqw, 2.75rem);
+  margin-inline: 0;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.read-chapter-post-reading-editions-heading {
+  margin: 0 0 1.25rem;
+}
+
+.read-chapter-post-reading-editions-heading-text {
+  margin: 0 0 0.55rem;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", ui-serif, Georgia, serif;
+  font-size: clamp(1.2rem, 4.5cqw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--ab-c-ink-900) 94%, transparent);
+}
+
+.read-chapter-post-reading-editions-heading-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  max-width: 14rem;
+  margin-inline: auto;
+}
+
+.read-chapter-post-reading-editions-heading-rule-line {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--ab-c-bark-700) 28%, transparent);
+}
+
+.dark .read-chapter-post-reading-editions-heading-text {
+  color: color-mix(in srgb, var(--ab-c-cream-100) 92%, transparent);
+}
+
+.dark .read-chapter-post-reading-editions-heading-rule-line {
+  background: color-mix(in srgb, var(--ab-c-cream-200) 25%, transparent);
+}
+
+.read-chapter-post-reading-editions-board-wrap {
+  position: relative;
+  width: 100%;
+}

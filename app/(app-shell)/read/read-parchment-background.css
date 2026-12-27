@@ -1,0 +1,117 @@
+/**
+ * 读经羊皮卷底图（全 /read 路由共用）
+ *
+ * - **1** — `parchment-scroll-bg`（默认；webp + jpg，约 30 KiB / 473×1024）
+ * - **2** — `parchment-scroll-bg-2.png`（深色卷轴）
+ * - **3** — `parchment-scroll-bg-3.png`（顶卷轴 + 纵向羊皮）
+ * - **wide** — `parchment-scroll-bg-wide`（横屏 4:3，1024×768；`100% 100%` 铺满；webp + jpg）
+ *
+ * 深色模式不用羊皮卷（JOSHUA 2026-12-22）：下面 `html.dark` 把底图变量关成 none，所有铺底处一起变纯色。
+ *
+ * 默认 **1**。在 `<html data-read-parchment-bg="1"|"2"|"3">` 上切换。
+ */
+:root {
+  --read-parchment-bg-canvas: var(--ab-c-tan-150);
+  --read-parchment-bg-image: url("/read/parchment-scroll-bg.jpg");
+  --read-parchment-bg-image-wide: url("/read/parchment-scroll-bg-wide.jpg");
+}
+
+/* !important：要压过宽屏时 JS 写在 <html> 行内的横卷图，以及 data-read-parchment-bg 的选择 */
+html.dark {
+  --read-parchment-bg-canvas: var(--ab-bg);
+  --read-parchment-bg-image: none !important;
+  --read-parchment-bg-image-wide: none !important;
+}
+
+@supports (background-image: image-set(url("/read/parchment-scroll-bg.webp") type("image/webp"))) {
+  :root {
+    --read-parchment-bg-image: image-set(
+      url("/read/parchment-scroll-bg.webp") type("image/webp"),
+      url("/read/parchment-scroll-bg.jpg") type("image/jpeg")
+    );
+    --read-parchment-bg-image-wide: image-set(
+      url("/read/parchment-scroll-bg-wide.webp") type("image/webp"),
+      url("/read/parchment-scroll-bg-wide.jpg") type("image/jpeg")
+    );
+  }
+}
+
+html[data-read-parchment-bg="1"] {
+  --read-parchment-bg-image: url("/read/parchment-scroll-bg.jpg");
+}
+
+@supports (background-image: image-set(url("/read/parchment-scroll-bg.webp") type("image/webp"))) {
+  html[data-read-parchment-bg="1"] {
+    --read-parchment-bg-image: image-set(
+      url("/read/parchment-scroll-bg.webp") type("image/webp"),
+      url("/read/parchment-scroll-bg.jpg") type("image/jpeg")
+    );
+  }
+}
+
+html[data-read-parchment-bg="2"] {
+  --read-parchment-bg-image: url("/read/parchment-scroll-bg-2.png");
+}
+
+html[data-read-parchment-bg="3"] {
+  --read-parchment-bg-image: url("/read/parchment-scroll-bg-3.png");
+}
+
+/**
+ * 宽屏横卷：`html::before` 由 `syncReadParchmentWideDataset` 写入横图 url()，
+ * 这里保留默认变量，不再覆盖成纯色。
+ */
+
+/** 弹出层 / Sheet 羊皮底（对齐 App ReadParchmentBackgroundImage） */
+.read-parchment-modal-surface {
+  background-color: var(--read-parchment-bg-canvas, var(--ab-c-tan-150));
+  background-image: var(--read-parchment-bg-image);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.dark .read-parchment-modal-surface {
+  background-color: var(--ab-surface-elevated);
+}
+
+/** 弹出层内按钮 / 格子（半透羊皮控件，fallback 供非 shell 上下文） */
+
+.read-parchment-chip-btn {
+  display: inline-flex;
+  min-height: 40px;
+  min-width: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--parchment-control-radius-sm, 10px);
+  border: 1px solid var(--parchment-control-border, rgb(var(--ab-c-amber-800-rgb) / 0.28));
+  background: var(--parchment-control-fill, rgb(var(--ab-c-paper-50-rgb) / 0.52));
+  padding: 0 0.5rem;
+  font-size: calc(17px * var(--app-text-scale, 1));
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ab-c-ink-900);
+  transition: opacity 160ms ease, transform 120ms ease;
+}
+
+.read-parchment-chip-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.read-parchment-chip-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.read-parchment-chip-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.read-parchment-chip-btn--active {
+  border-color: var(--parchment-control-border-focus, rgb(var(--ab-c-amber-800-rgb) / 0.42));
+  background: var(--parchment-control-fill-strong, rgb(var(--ab-c-paper-50-rgb) / 0.62));
+}
+
+.dark .read-parchment-chip-btn {
+  color: var(--ab-c-cream-100);
+}

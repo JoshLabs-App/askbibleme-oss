@@ -1,0 +1,5 @@
+{
+ "_note": "U-9 存量基线（scripts/check-viewport-css.mjs）：只准往下收。新文件一律 0。改掉存量后跑 --update。",
+ "total": 0,
+ "files": {}
+}

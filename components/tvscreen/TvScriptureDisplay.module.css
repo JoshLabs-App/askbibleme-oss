@@ -1,0 +1,105 @@
+.display {
+  position: absolute;
+  left: 8cqw;
+  right: 8cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-shadow: 0 .3cqh 1cqh rgb(var(--ab-c-black-rgb) / 0.9), 0 0 .4cqh rgb(var(--ab-c-black-rgb) / 0.8);
+}
+
+/* 宋体：只换经文与出处，控制区字体不变。字体栈与读经页经文宋体一致（--ab-font-serif）。 */
+.songti {
+  font-family: var(--ab-font-serif, "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif);
+}
+
+.lines {
+  padding: 1.2cqh 2.6cqw;
+  animation: arrive .26s ease-out;
+}
+
+.current {
+  margin: 0;
+  color: var(--ab-c-white);
+  font-size: calc(4.6cqh * var(--lyric-scale, 1));
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .03em;
+  max-height: 38cqh;
+  overflow: auto;
+  overflow-wrap: break-word;
+}
+
+.withControls {
+  top: 42%;
+}
+
+.paragraph {
+  text-align: left;
+  line-height: 1.6;
+  max-height: 44cqh;
+}
+
+.paragraph [aria-current="true"] {
+  color: #ffe4a3;
+}
+
+.number {
+  font-size: .55em;
+  margin-right: .3em;
+}
+
+.reference {
+  margin: 2cqh 0 0;
+  color: var(--ab-c-white);
+  opacity: 1;
+  font-size: calc(3.2cqh * var(--reference-scale, 1));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .03em;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(1cqh); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines { animation: none; }
+}
+
+/* Reuse the reader's parchment canvas with ink instead of video-overlay shadows. */
+.parchment {
+  top: 5cqh;
+  transform: none;
+  text-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.parchment .reference {
+  order: -1;
+  margin: 0 0 2cqh;
+}
+
+.parchment .paragraph {
+  font-size: calc(3.4cqh * var(--lyric-scale, 1));
+  line-height: 1.65;
+  max-height: 76cqh;
+  scrollbar-width: thin;
+}
+
+.parchment.withControls .paragraph {
+  max-height: 50cqh;
+}
+
+.parchment .current,
+.parchment .reference {
+  color: var(--ab-c-bark-700);
+}
+
+.parchment .paragraph [aria-current="true"] {
+  color: #703d18;
+  background-color: rgba(169, 122, 57, .18);
+}

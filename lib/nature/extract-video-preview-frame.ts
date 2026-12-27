@@ -1,0 +1,79 @@
+import { runFfmpeg } from "@/lib/media/run-ffmpeg";
+import fs from "node:fs/promises";
+import path from "node:path";
+
+/** 预览静图最长边上限（真 4K）；不放大低于此宽度的源 */
+const NATURE_PREVIEW_FRAME_MAX_WIDTH = 3840;
+
+type ExtractVideoPreviewFrameOptions = {
+  /** 最长边上限，默认 3840；仅缩小、不放大 */
+  maxWidth?: number;
+  /** ffmpeg JPEG 质量 -q:v，2 更清晰，默认 2 */
+  quality?: number;
+};
+
+type ExtractVideoSquareThumbOptions = {
+  /** 正方形边长，默认 768 */
+  size?: number;
+  /** ffmpeg JPEG 质量 -q:v，2 更清晰，默认 3 */
+  quality?: number;
+};
+
+/**
+ * 用 ffmpeg 截取视频第 1 帧为 JPEG（自然首页静图 / 预览条）。
+ * 部署环境需安装 ffmpeg（与音乐转码相同）；失败时由调用方吞掉并仅打日志。
+ */
+export async function extractVideoFirstFrameJpeg(
+  videoPath: string,
+  outputJpegPath: string,
+  options?: ExtractVideoPreviewFrameOptions,
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  await fs.mkdir(path.dirname(outputJpegPath), { recursive: true });
+
+  const maxWidth = options?.maxWidth ?? NATURE_PREVIEW_FRAME_MAX_WIDTH;
+  const quality = options?.quality ?? 2;
+
+  return runFfmpeg(
+    [
+      "-i",
+      videoPath,
+      "-vf",
+      `scale='min(${maxWidth},iw)':-2:flags=lanczos`,
+      "-frames:v",
+      "1",
+      "-q:v",
+      String(quality),
+      outputJpegPath,
+    ],
+    "未找到 ffmpeg。请安装 ffmpeg（如 macOS: brew install ffmpeg）；边缘环境无 ffmpeg 时预览帧将跳过。",
+  );
+}
+
+/**
+ * 用 ffmpeg 截取首帧并生成 1:1 正方形封面 JPEG（左侧优先裁切，避免变形）。
+ */
+export async function extractVideoSquareThumbJpeg(
+  videoPath: string,
+  outputJpegPath: string,
+  options?: ExtractVideoSquareThumbOptions,
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  await fs.mkdir(path.dirname(outputJpegPath), { recursive: true });
+
+  const size = Math.max(256, Math.round(options?.size ?? 768));
+  const quality = options?.quality ?? 3;
+
+  return runFfmpeg(
+    [
+      "-i",
+      videoPath,
+      "-vf",
+      `scale='if(gte(iw,ih),-2,${size})':'if(gte(iw,ih),${size},-2)':flags=lanczos,crop=${size}:${size}:0:(ih-oh)/2`,
+      "-frames:v",
+      "1",
+      "-q:v",
+      String(quality),
+      outputJpegPath,
+    ],
+    "未找到 ffmpeg。请安装 ffmpeg（如 macOS: brew install ffmpeg）；无 ffmpeg 时 1:1 小图将跳过。",
+  );
+}

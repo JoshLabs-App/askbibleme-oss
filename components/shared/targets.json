@@ -1,0 +1,38 @@
+{
+  "_说明": "共用组件分发到哪些兄弟仓库（scripts/sync-shared-ui.ts 读）。repo 相对寻到主目录；release 是检查通过、推上 main 之后再执行的上线命令。",
+  "targets": [
+    {
+      "name": "看到",
+      "repo": "../看到3D圣经世界",
+      "components": { "bible-catalog": "src/shared/bible-catalog", "email-login": "src/shared/email-login" },
+      "verifier": "scripts/check-shared-ui.mjs",
+      "check": "npm run fast",
+      "release": "git push origin HEAD:refs/heads/cloud-release"
+    },
+    {
+      "name": "查到",
+      "repo": "../01查到/主仓",
+      "components": { "bible-catalog": "kernel/src/shared/bible-catalog", "email-login": "kernel/src/shared/email-login" },
+      "verifier": "scripts/check-shared-ui.mjs",
+      "check": "npm run fast",
+      "release": "npm run ship:all",
+      "systemDark": true
+    },
+    {
+      "name": "听到",
+      "repo": "../03听到/主仓",
+      "components": { "bible-catalog": "src/shared/bible-catalog", "email-login": "src/shared/email-login" },
+      "verifier": "scripts/check-shared-ui.mjs",
+      "check": "npm run check",
+      "release": "npm run publish:main"
+    },
+    {
+      "name": "唱到",
+      "repo": "../01TovCore",
+      "components": { "email-login": "v2/shared/family/email-login" },
+      "verifier": "scripts/check-shared-ui.mjs",
+      "check": "npm run check",
+      "release": "true"
+    }
+  ]
+}

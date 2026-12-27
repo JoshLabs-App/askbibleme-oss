@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+const rows=JSON.parse(readFileSync('./chapters.json','utf8'));
+const r=rows.find(x=>x.book==='1CH'&&x.chapter===1);
+const SYS='你是圣经美术指导。只输出 JSON 对象，不要任何解释、推理、markdown 标记或多余文字。';
+const u='照范例的写法，为下面这一章写插图画面描述。只输出 JSON：{"title":"中文标题，<=10字","scene":"英文，<=70词","chk":"中文，<=30字"}\n\n章节：历代志上 第 1 章\n本章脉络：\n'+r.lm+'\n\n本章经文：\n'+r.verses;
+const res=await fetch('http://127.0.0.1:11434/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:'qwen4-35b-a3b',stream:false,messages:[{role:'system',content:SYS},{role:'user',content:u}],options:{think:false,temperature:0.45,num_ctx:12288,num_predict:600}})});
+const j=await res.json();
+console.log('=== content ===');
+console.log(j.message?.content ?? '(空)');
+console.log('=== thinking 长度 ===', (j.message?.thinking||'').length);

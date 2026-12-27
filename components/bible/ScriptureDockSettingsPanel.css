@@ -1,0 +1,26 @@
+/* 播放坞「⋯」小浮卡（D-322），只用令牌色 */
+.dock-settings-pop {
+  position: absolute; right: 0.5rem; bottom: calc(100% + 8px); z-index: 5;
+  width: 15rem; padding: 0.25rem 0.75rem; border-radius: 14px;
+  background: var(--ab-surface-elevated);
+  box-shadow: 0 6px 20px rgb(var(--ab-c-ink-900-rgb) / 0.2);
+}
+.dark .dock-settings-pop {
+  border: 1px solid var(--ab-border);
+}
+.dock-settings-pop__row {
+  display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between;
+  border: 0; border-bottom: 1px solid rgb(var(--ab-c-umber-500-rgb) / 0.14); background: transparent;
+  font-size: 14px; color: var(--ab-ink);
+}
+.dock-settings-pop__row:last-child { border-bottom: 0; }
+.dock-settings-pop__row b { font-weight: 600; color: var(--ab-ink-secondary); }
+.dock-settings-pop__row b.dock-settings-pop__val--on { color: var(--ab-accent-ink); }
+.read-scripture-dock__dirty { display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: var(--ab-logo-gold); vertical-align: middle; }
+.dock-settings-pop__options { padding: 0 0 0.25rem; border-bottom: 1px solid rgb(var(--ab-c-umber-500-rgb) / 0.14); }
+.dock-settings-pop__option {
+  display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between;
+  border: 0; background: transparent; padding: 0 0.5rem; border-radius: 10px;
+  font-size: 14px; color: var(--ab-ink); text-align: left;
+}
+.dock-settings-pop__option[aria-checked="true"] { color: var(--ab-accent-ink); font-weight: 600; }
