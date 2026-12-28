@@ -45,3 +45,11 @@ jobs:
         run: |
           find . -name node_modules -prune -o -name '*.json' -print0 \
             | xargs -0 -r python3 -c "import json,sys; [json.load(open(f)) for f in sys.argv[1:]]"
+      # Worker unit tests that need no content data or installed deps.
+      # (teochew-audio-relay needs data/bible manifests and owner-metrics
+      # needs vitest; both stay out of this snapshot gate.)
+      - name: Worker tests (hub + edge)
+        run: |
+          node --test workers/askbible-hub/test/hub.test.mjs
+          node --test workers/askbible-edge/test/edge.test.mjs
+          node --test workers/askbible-edge/test/first-paint-snapshot.test.mjs

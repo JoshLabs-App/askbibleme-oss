@@ -144,6 +144,11 @@ export const STATIC_PALETTE_TOKENS: Record<string, string> = {
   "--ab-c-canon-pauline": "#8C5A2E",
   "--ab-c-canon-general-epistles": "#B04A82",
   "--ab-c-canon-apocalyptic": "#45458F",
+  // 十二使徒专题证据等级标点色（地图圆点/图例，与等级标签同色系）
+  "--ab-c-evidence-bible": "#047857",
+  "--ab-c-evidence-tradition": "#B45309",
+  "--ab-c-evidence-legend": "#78716C",
+  "--ab-c-evidence-artifact": "#0369A1",
 };
 
 /**

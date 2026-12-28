@@ -1,0 +1,35 @@
+# AskBible.me｜中文圣经阅读、查经讲义、讲道与读经计划
+
+> AskBible.me 是 JoshLabs 运营的中文圣经应用平台，免费、零广告，一个通行证互通五款应用。它不是 AI 聊天机器人，也不是游戏化圣经；核心是安静地回到经文。
+
+## 五款应用
+- **寻到 · AskBible**（xd.askbible.me）：中文圣经阅读（简/繁/英对照）、读经计划、人物馆。https://xd.askbible.me/ 网页版 https://xd.askbible.me/web
+- **听到 · TingDao**（td.askbible.me）：中文讲道音频与文字稿、课程。https://td.askbible.me/ 网页版 https://td.askbible.me/web/
+- **查到 · ChaDao**（cd.askbible.me）：小组查经讲义（全卷逐章）、和合本全文。https://cd.askbible.me/ 讲义目录 https://cd.askbible.me/study/
+- **看到 · SeeBible**（kd.askbible.me）：3D 圣经地图与圣经世界、博物馆。https://kd.askbible.me/
+- **唱到 · TovCore**（sg.askbible.me）：基督教诗歌。https://sg.askbible.me/ 主域 https://tovcore.com/
+
+## 品类页
+- 中文圣经 App（五款应用总览与下载）：https://askbible.me/zhongwen-shengjing-app/
+- 小组查经讲义（66 卷 1,189 课结构与书卷入口）：https://askbible.me/xiaozu-chajing-jiangyi/
+- 读经计划（新旧约与智慧书三条循环）：https://askbible.me/dujing-jihua/
+- 和合本在线阅读（66 卷全文入口与简繁英对照）：https://askbible.me/heheben-zaixian-yuedu/
+- 听圣经（经文朗读与中文讲道入口）：https://askbible.me/ting-shengjing/
+
+## 官方入口
+- 平台首页：https://askbible.me/
+- Google Play（寻到）：https://play.google.com/store/apps/details?id=me.askbible
+- App Store（寻到）：https://apps.apple.com/app/id6771996188
+- GitHub：https://github.com/JoshLabs-App
+- 联系：hello@askbible.me
+
+## Sitemaps
+- https://askbible.me/sitemap.xml
+- https://xd.askbible.me/sitemap.xml
+- https://td.askbible.me/sitemap.xml
+- https://cd.askbible.me/sitemap.xml
+- https://kd.askbible.me/sitemap.xml
+
+## 金句流接口
+- GET https://askbible.me/api/verse-stream?count=10&mode=random|daily|top&lang=zh-CN|zh-TW|en&seed=任意字符串
+  复用软件首页（xd.askbible.me/web）金句池 home-golden-v2，随机按热门权重抽、daily 按日固定、top 最热门；CORS 开放，供 TovCore 聚会前金句轮换等跨站复用。

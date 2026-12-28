@@ -156,6 +156,75 @@ async function serveHome(env, origin, request) {
   return new Response(html, { status: 200, headers: res.headers });
 }
 
+
+/**
+ * 金句流接口 GET /api/verse-stream —— 复用软件首页金句池 home-golden-v2
+ * （xd.askbible.me/web 首页轮播同源，清单 data/scripture/home-golden-v2.json，
+ * 公开包 /data/home-prayer-pools/home-golden-v2/pack-<lang>.json），不另建一套。
+ * 参数：count 1-50（默认 10）| mode random（按热门权重抽，默认）/ daily（按日固定）/ top（最热门）
+ *       lang zh-CN（默认）/ zh-TW / en | seed 任意字符串（同 seed 同结果）| date YYYY-MM-DD（daily 用）
+ * 供 TovCore 聚会前金句轮换等跨站复用，CORS 开放。
+ */
+const VERSE_PACK_PATH = (lang) => `/data/home-prayer-pools/home-golden-v2/pack-${lang}.json`;
+const versePackCache = new Map(); // lang -> { at, verses }
+async function loadVersePack(env, lang) {
+  const hit = versePackCache.get(lang);
+  if (hit && Date.now() - hit.at < 3600000) return hit.verses;
+  if (!env.ASKBIBLE_WEB || typeof env.ASKBIBLE_WEB.fetch !== "function") throw new Error("ASKBIBLE_WEB binding unavailable");
+  const res = await env.ASKBIBLE_WEB.fetch(new Request(`${XD_ORIGIN}${VERSE_PACK_PATH(lang)}`));
+  if (!res.ok) throw new Error(`verse pack ${res.status}`);
+  const data = await res.json();
+  const verses = Array.isArray(data.verses) ? data.verses : [];
+  versePackCache.set(lang, { at: Date.now(), verses });
+  return verses;
+}
+function seededRandom(seedStr) {
+  let h = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+}
+export function pickVerses(pack, { count, mode, seed }) {
+  if (mode === "top") return pack.slice(0, count);
+  const rand = seed ? seededRandom(seed) : Math.random;
+  // 按热门权重无放回抽样（Efraimidis-Spirakis）：热门金句更容易出现，与软件首页轮播口径一致
+  return pack
+    .map((v) => ({ v, k: Math.pow(rand(), 1 / Math.max(1, v[1] || 1)) }))
+    .sort((a, b) => b.k - a.k)
+    .slice(0, count)
+    .map((x) => x.v);
+}
+async function serveVerseStream(request, env, url) {
+  const cors = { ...PUBLIC_CORS, "Access-Control-Max-Age": "86400" };
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response(JSON.stringify({ ok: false, error: "method not allowed" }), { status: 405, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
+  }
+  const q = url.searchParams;
+  const lang = ["zh-CN", "zh-TW", "en"].includes(q.get("lang")) ? q.get("lang") : "zh-CN";
+  const mode = ["random", "daily", "top"].includes(q.get("mode")) ? q.get("mode") : "random";
+  const count = Math.min(50, Math.max(1, parseInt(q.get("count") || "10", 10) || 10));
+  let seed = q.get("seed") || "";
+  if (mode === "daily") {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(q.get("date") || "") ? q.get("date")
+      : new Intl.DateTimeFormat("en-CA", { timeZone: request.cf?.timezone || "Asia/Shanghai" }).format(new Date());
+    seed = `daily:${date}:${lang}`;
+  }
+  let pack;
+  try { pack = await loadVersePack(env, lang); } catch (e) {
+    return new Response(JSON.stringify({ ok: false, error: String(e.message || e) }), { status: 502, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
+  }
+  const verses = pickVerses(pack, { count, mode, seed }).map(([key, weight, ref, text]) => ({ key, weight, ref, text }));
+  const body = JSON.stringify({
+    ok: true, source: "AskBible 软件首页金句池 home-golden-v2", translation: lang === "en" ? "KJV" : "和合本",
+    lang, mode, count: verses.length, total: pack.length, verses,
+  });
+  const cache = mode === "daily" ? "public, max-age=3600" : seed || mode === "top" ? "public, max-age=86400" : "no-store";
+  return new Response(request.method === "HEAD" ? null : body, {
+    status: 200,
+    headers: { ...cors, "Content-Type": "application/json; charset=utf-8", "Cache-Control": cache },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -231,6 +300,11 @@ export default {
       return new Response("ASKBIBLE_SYNC binding unavailable", { status: 503 });
     }
 
+    // 3.5 金句流接口（复用软件首页金句池，见 serveVerseStream）
+    if (pathname === "/api/verse-stream") {
+      return serveVerseStream(request, env, url);
+    }
+
     // 4. 老版 App 机器接口、热更包与静态只读数据原地透传 askbible-web（绝不 301）
     if (isMachineOrLegacyAppPath(pathname, request)) {
       if (env.ASKBIBLE_WEB && typeof env.ASKBIBLE_WEB.fetch === "function") {
@@ -240,7 +314,15 @@ export default {
     }
 
     // 5. Hub 平台站自有文档与资源
-    if (request.method === "OPTIONS" && (pathname === "/" || pathname === "/privacy" || pathname === "/terms" || pathname === "/llms.txt" || pathname === "/robots.txt" || pathname === "/sitemap.xml")) {
+    const CATEGORY_PAGES = {
+      "/zhongwen-shengjing-app": "/zhongwen-shengjing-app.html",
+      "/xiaozu-chajing-jiangyi": "/xiaozu-chajing-jiangyi.html",
+      "/dujing-jihua": "/dujing-jihua.html",
+      "/heheben-zaixian-yuedu": "/heheben-zaixian-yuedu.html",
+      "/ting-shengjing": "/ting-shengjing.html",
+    };
+    const categoryPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+    if (request.method === "OPTIONS" && (pathname === "/" || pathname === "/privacy" || pathname === "/terms" || pathname === "/llms.txt" || pathname === "/robots.txt" || pathname === "/sitemap.xml" || CATEGORY_PAGES[categoryPath])) {
       return new Response(null, { status: 204, headers: { ...PUBLIC_CORS, "Access-Control-Max-Age": "86400" } });
     }
 
@@ -255,6 +337,11 @@ export default {
       }
       if (pathname === "/terms" || pathname === "/terms.html") {
         const res = await serveHubAsset(env, url.origin, "/terms.html", "text/html; charset=utf-8");
+        return request.method === "HEAD" ? new Response(null, { status: res.status, headers: res.headers }) : res;
+      }
+      if (CATEGORY_PAGES[categoryPath]) {
+        // SEO 品类页：中文圣经 App / 小组查经讲义 / 读经计划 / 和合本在线阅读 / 听圣经
+        const res = await serveHubAsset(env, url.origin, CATEGORY_PAGES[categoryPath], "text/html; charset=utf-8");
         return request.method === "HEAD" ? new Response(null, { status: res.status, headers: res.headers }) : res;
       }
       if (pathname === "/favicon.ico") {
@@ -272,6 +359,11 @@ export default {
       if (pathname === "/sitemap.xml") {
         const res = await serveHubAsset(env, url.origin, "/sitemap.xml", "application/xml; charset=utf-8", "public, max-age=3600");
         return request.method === "HEAD" ? new Response(null, { status: res.status, headers: res.headers }) : res;
+      }
+      if (/^\/[0-9a-f]{32}\.txt$/.test(pathname)) {
+        // IndexNow 所有权验证 key 文件（SEO P0）
+        const res = await serveHubAsset(env, url.origin, pathname, "text/plain; charset=utf-8", "public, max-age=3600");
+        if (res) return res;
       }
       if (pathname.startsWith("/hub-assets/")) {
         const res = await env.ASSETS.fetch(request);

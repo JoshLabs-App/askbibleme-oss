@@ -223,6 +223,11 @@ export ASKBIBLE_PACK_BUILT_AT="$(git -C "$ROOT" log -1 --format=%cI "$SHA")"
 node scripts/gen-companion-index.mjs --remote --keep-on-fail
 # 静态数据一律按本次提交从头生成（约 10 秒），不拷本机 public/ 旧目录（D-539：旧目录曾把刚上线的 30 位人物冲掉）
 NODE_OPTIONS="$FETCH_NODE_OPTS" npm run prebuild
+# prebuild 的 fetch-assets 会把 data/companion/companion-index.json 覆盖回 R2 资产版，
+# 与上面 --remote 生成并同步到原生目录的新索引不一致（2026-12-27 ship 卡点）；
+# prebuild 后重跑一次远程生成并重新拆分 public 分片，三处回到同一版。
+node scripts/gen-companion-index.mjs --remote --keep-on-fail
+node scripts/gen-companion-index.mjs --emit-public
 # 发布前数据一致性（D-380）：1189 章齐全、新约每章有讲道、音频都是 https、66 卷分片与索引逐章一致
 node scripts/check-companion-data.mjs --require-shards
 # 更新说明格式（探索页底部 + 新版轻提示读 lib/explore/release-notes.json）

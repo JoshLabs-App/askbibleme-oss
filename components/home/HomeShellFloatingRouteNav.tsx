@@ -29,6 +29,7 @@ import {
 } from "@/lib/shell/shell-bottom-dock-clearance";
 import { WEB_APP_HOME_PATH, isWebAppHomePath } from "@/lib/web-app-home-path";
 import shellTabsData from "@/data/shell-tabs.json";
+import { CosmicMediaBarButton, useCosmicMediaBar } from "./cosmic-media-bar";
 
 type ConfiguredShellSlot = {
   slot: number;
@@ -359,6 +360,7 @@ export function HomeShellFloatingRouteNav({ placement, shellRoot = "" }: Props) 
   const hideBottomBarForWideChapter =
     placement === "fixedShell" && isWideChapterLayout && onChapterPage && !isEmbedHost;
   const [readCatalogOpen, setReadCatalogOpen] = useState(false);
+  const [cosmicBarCollapsed, setCosmicBarCollapsed] = useCosmicMediaBar(placement);
   const navItems = buildAllNavItems(shellRoot);
   const onReadTab = navItems.find((item) => item.key === "read")?.match(pathname) ?? false;
   const onMapPage = navItems.find((item) => item.key === "panorama")?.match(pathname) ?? false;
@@ -593,6 +595,7 @@ export function HomeShellFloatingRouteNav({ placement, shellRoot = "" }: Props) 
           "home-bottom-nav pointer-events-none fixed inset-x-0 bottom-0 z-30 flex flex-col items-center justify-end gap-1.5 px-4 pb-[max(0.5rem,var(--askbible-safe-bottom,0px),env(safe-area-inset-bottom,0px))] pt-0",
           hideBottomBarForWideChapter ? "home-bottom-nav--wide-reader" : "",
           showFullScriptureDock && readChapterRoute !== null ? "home-bottom-nav--read-fade" : "",
+          cosmicBarCollapsed ? "home-bottom-nav--cosmic-collapsed" : "",
         ]
           .filter(Boolean)
           .join(" ")
@@ -747,8 +750,10 @@ export function HomeShellFloatingRouteNav({ placement, shellRoot = "" }: Props) 
     ) : null;
 
   return (
+    <>
     <div
       ref={outerRef}
+      aria-hidden={cosmicBarCollapsed || undefined}
       className={outer}
       style={
         isEmbedHost && placement === "fixedShell"
@@ -775,5 +780,7 @@ export function HomeShellFloatingRouteNav({ placement, shellRoot = "" }: Props) 
       ) : null}
       <Suspense fallback={null}>{readCatalogSheet}</Suspense>
     </div>
+    {cosmicBarCollapsed ? <CosmicMediaBarButton locale={locale} onShow={() => setCosmicBarCollapsed(false)} /> : null}
+    </>
   );
 }

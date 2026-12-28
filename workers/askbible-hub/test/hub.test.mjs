@@ -16,6 +16,11 @@ function createMockEnv() {
     ["/robots.txt", { body: "User-agent: *\nAllow: /", type: "text/plain; charset=utf-8" }],
     ["/sitemap.xml", { body: "<urlset></urlset>", type: "application/xml; charset=utf-8" }],
     ["/favicon.ico", { body: "ico", type: "image/x-icon" }],
+    ["/zhongwen-shengjing-app.html", { body: "<html><body>中文圣经 App</body></html>", type: "text/html; charset=utf-8" }],
+    ["/xiaozu-chajing-jiangyi.html", { body: "<html><body>小组查经讲义</body></html>", type: "text/html; charset=utf-8" }],
+    ["/dujing-jihua.html", { body: "<html><body>读经计划</body></html>", type: "text/html; charset=utf-8" }],
+    ["/heheben-zaixian-yuedu.html", { body: "<html><body>和合本在线阅读</body></html>", type: "text/html; charset=utf-8" }],
+    ["/ting-shengjing.html", { body: "<html><body>听圣经</body></html>", type: "text/html; charset=utf-8" }],
   ]);
 
   return {
@@ -33,6 +38,14 @@ function createMockEnv() {
       async fetch(req) {
         const u = new URL(req.url);
         webCalls.push({ method: req.method, pathname: u.pathname, search: u.search });
+        if (u.pathname.startsWith("/data/home-prayer-pools/home-golden-v2/pack-")) {
+          return new Response(JSON.stringify({ version: 1, verses: [
+            ["PRO.3.5-PRO.3.6", 275, "箴言 3:5–6", "你要专心仰赖耶和华"],
+            ["ROM.15.13", 267, "罗马书 15:13", "但愿使人有盼望的神"],
+            ["PSA.23.1", 200, "诗篇 23:1", "耶和华是我的牧者"],
+            ["JHN.3.16", 190, "约翰福音 3:16", "神爱世人"],
+          ] }), { status: 200, headers: { "Content-Type": "application/json" } });
+        }
         return new Response(JSON.stringify({ proxiedTo: "askbible-web", pathname: u.pathname }), {
           status: 200,
           headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -81,6 +94,21 @@ describe("askbible-hub worker", () => {
     const icoRes = await worker.fetch(new Request("https://askbible.me/favicon.ico"), env);
     assert.equal(icoRes.status, 200);
     assert.equal(icoRes.headers.get("Content-Type"), "image/x-icon");
+  });
+
+  it("serves SEO category pages with and without trailing slash", async () => {
+    const env = createMockEnv();
+    for (const [p, text] of [
+      ["/zhongwen-shengjing-app/", /中文圣经 App/],
+      ["/xiaozu-chajing-jiangyi", /小组查经讲义/],
+      ["/dujing-jihua/", /读经计划/],
+      ["/heheben-zaixian-yuedu/", /和合本在线阅读/],
+      ["/ting-shengjing", /听圣经/],
+    ]) {
+      const res = await worker.fetch(new Request(`https://askbible.me${p}`), env);
+      assert.equal(res.status, 200, p);
+      assert.match(await res.text(), text);
+    }
   });
 
   it("preserves legacy app & machine routes in-place (200, never 301)", async () => {
@@ -225,11 +253,46 @@ describe("askbible-hub worker", () => {
   });
 
   it("每段经文的地图、底图和五个链接都在", () => {
+    // Open-source snapshot ships without hub-assets media; only assert
+    // asset files when the directory is present (private/official tree).
+    const assetsPresent = existsSync(new URL("../public/hub-assets/daily/", import.meta.url));
     for (const d of DAILY) {
-      for (const f of [d.id, `bg-${d.bg}`]) {
-        assert.ok(existsSync(new URL(`../public/hub-assets/daily/${f}.webp`, import.meta.url)), f);
+      if (assetsPresent) {
+        for (const f of [d.id, `bg-${d.bg}`]) {
+          assert.ok(existsSync(new URL(`../public/hub-assets/daily/${f}.webp`, import.meta.url)), f);
+        }
       }
       for (const k of ["xd", "td", "cd", "kd", "sg"]) assert.match(d.url[k], /^https:\/\//, `${d.id} ${k}`);
     }
+  });
+});
+
+describe("金句流接口 /api/verse-stream", () => {
+  it("random 取 N 条、CORS 开放、复用软件首页金句池", async () => {
+    const env = createMockEnv();
+    const res = await worker.fetch(new Request("https://askbible.me/api/verse-stream?count=2&seed=tovcore"), env);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("access-control-allow-origin"), "*");
+    const d = await res.json();
+    assert.equal(d.ok, true);
+    assert.equal(d.count, 2);
+    assert.equal(d.total, 4);
+    assert.ok(d.verses.every((v) => v.key && v.ref && v.text));
+    assert.ok(env.webCalls.some((c) => c.pathname === "/data/home-prayer-pools/home-golden-v2/pack-zh-CN.json"));
+    assert.equal(env.webCalls.some((c) => c.pathname === "/api/verse-stream"), false);
+  });
+  it("同 seed 同结果，daily 按日固定，top 取最热门", async () => {
+    const env = createMockEnv();
+    const get = async (qs) => (await (await worker.fetch(new Request(`https://askbible.me/api/verse-stream?${qs}`), env)).json()).verses.map((v) => v.key);
+    assert.deepEqual(await get("count=3&seed=a"), await get("count=3&seed=a"));
+    assert.deepEqual(await get("count=2&mode=daily&date=2026-12-28"), await get("count=2&mode=daily&date=2026-12-28"));
+    assert.deepEqual(await get("count=2&mode=top"), ["PRO.3.5-PRO.3.6", "ROM.15.13"]);
+  });
+  it("OPTIONS 预检与 count 上限", async () => {
+    const env = createMockEnv();
+    const pre = await worker.fetch(new Request("https://askbible.me/api/verse-stream", { method: "OPTIONS" }), env);
+    assert.equal(pre.status, 204);
+    const d = await (await worker.fetch(new Request("https://askbible.me/api/verse-stream?count=999"), env)).json();
+    assert.ok(d.count <= 50);
   });
 });

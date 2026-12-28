@@ -7,3 +7,8 @@ Disallow: /api/sync/
 Disallow: /api/auth/
 
 Sitemap: https://askbible.me/sitemap.xml
+Sitemap: https://xd.askbible.me/sitemap.xml
+Sitemap: https://td.askbible.me/sitemap.xml
+Sitemap: https://cd.askbible.me/sitemap.xml
+Sitemap: https://kd.askbible.me/sitemap.xml
+# LLMs context: https://askbible.me/llms.txt

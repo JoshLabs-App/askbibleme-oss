@@ -466,6 +466,30 @@ html[data-shell-bottom-tone="cosmic"] .read-scripture-dock__play--paused {
   color: var(--ab-c-ink-900);
 }
 
+/* 地图星空阶段：下面的媒体栏（播放坞 + 底栏）整条滑出屏幕收起，不挡星空的播放控制；
+   收起后 visibility:hidden + 子元素 pointer-events:none，不留透明层吃点击（JOSHUA 2026-12-27） */
+.home-bottom-nav {
+  transition: transform 0.45s ease, opacity 0.45s ease, visibility 0s;
+}
+
+.home-bottom-nav--cosmic-collapsed {
+  transform: translateY(calc(100% + 1rem));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.45s ease, opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.home-bottom-nav--cosmic-collapsed * {
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-bottom-nav {
+    transition: none;
+  }
+}
+
 .home-bottom-nav__tab {
   position: relative;
   display: inline-flex;

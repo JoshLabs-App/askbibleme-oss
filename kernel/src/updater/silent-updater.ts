@@ -47,10 +47,66 @@ export function tryAutoChunkReload(): boolean {
     if (log.length >= 2) return false;
     log.push(now);
     window.sessionStorage.setItem(CHUNK_RELOAD_KEY, JSON.stringify(log));
-    window.location.reload();
+    hardRecoveryReload();
     return true;
   } catch {
     return false;
+  }
+}
+
+/**
+ * 分包缺失时的硬恢复重载（2026-12-27 十二使徒专题加载出错根因）：
+ * 普通 location.reload() 可能仍被 SW 缓存的旧壳 / 浏览器缓存的旧 index 喂回来，
+ * 旧壳继续请求已被新版替换掉的旧哈希分包 → 404 → 重载预算耗尽卡在错误页。
+ * 这里先清掉 pack 缓存并注销 SW，再带 cache-bust 参数跳回当前页，强制拿到新壳。
+ */
+export function hardRecoveryReload(): void {
+  const bust = () => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("__ab_reload", String(Date.now()));
+      window.location.replace(u.toString());
+    } catch {
+      window.location.reload();
+    }
+  };
+  try {
+    const jobs: Promise<unknown>[] = [];
+    if ("caches" in window) {
+      jobs.push(
+        caches
+          .keys()
+          .then((keys) =>
+            Promise.all(
+              keys
+                .filter((k) => k.startsWith("askbible-pack-") || k.startsWith("selah-"))
+                .map((k) => caches.delete(k)),
+            ),
+          ),
+      );
+    }
+    if (typeof navigator !== "undefined" && navigator.serviceWorker?.getRegistrations) {
+      jobs.push(
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((rs) => Promise.all(rs.map((r) => r.unregister()))),
+      );
+    }
+    if (!jobs.length) {
+      bust();
+      return;
+    }
+    let done = false;
+    const go = () => {
+      if (!done) {
+        done = true;
+        bust();
+      }
+    };
+    void Promise.allSettled(jobs).then(go);
+    window.setTimeout(go, 1500);
+  } catch {
+    bust();
   }
 }
 

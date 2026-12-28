@@ -13,7 +13,7 @@ import {
   navigateSpa,
   useKernelLocationSnapshot,
 } from "./shims/next-navigation";
-import { setCurrentViewSnapshotProvider, startSilentUpdater, tryAutoChunkReload } from "./updater/silent-updater";
+import { hardRecoveryReload, setCurrentViewSnapshotProvider, startSilentUpdater, tryAutoChunkReload } from "./updater/silent-updater";
 import { runWhenIdle } from "./utils/view-transition";
 
 const AppShellFrame = lazy(() => import("./routes/AppShellFrame"));
@@ -367,7 +367,7 @@ applyRootBrandCssVars();
 
 function isDynamicChunkError(err: unknown): boolean {
   const msg = err instanceof Error ? err.message : String(err || "");
-  return /ChunkLoadError|Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(
+  return /ChunkLoadError|Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk|Loading CSS chunk|Cannot read properties of undefined \(reading '[A-Za-z0-9_$]+(?:Content|Page|Route|Client)'\)/i.test(
     msg,
   );
 }
@@ -427,7 +427,7 @@ class KernelRouteErrorBoundary extends Component<
         </p>
         <button
           type="button"
-          onClick={() => window.location.reload()}
+          onClick={() => hardRecoveryReload()}
           className="mt-1 rounded-xl bg-[var(--ab-c-amber-800)] px-5 py-2.5 text-[14px] font-semibold text-[var(--ab-c-paper-50)]"
         >
           {isEn ? "Reload" : "重新加载"}

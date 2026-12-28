@@ -73,6 +73,10 @@
   --ab-c-canon-pauline: #8C5A2E;
   --ab-c-canon-general-epistles: #B04A82;
   --ab-c-canon-apocalyptic: #45458F;
+  --ab-c-evidence-bible: #047857;
+  --ab-c-evidence-tradition: #B45309;
+  --ab-c-evidence-legend: #78716C;
+  --ab-c-evidence-artifact: #0369A1;
   --ab-c-ink-900-rgb: 28 20 16;
   --ab-c-cream-200-rgb: 237 226 207;
   --ab-c-cream-100-rgb: 244 235 225;
@@ -102,6 +106,10 @@
   --ab-c-canon-pauline-rgb: 140 90 46;
   --ab-c-canon-general-epistles-rgb: 176 74 130;
   --ab-c-canon-apocalyptic-rgb: 69 69 143;
+  --ab-c-evidence-bible-rgb: 4 120 87;
+  --ab-c-evidence-tradition-rgb: 180 83 9;
+  --ab-c-evidence-legend-rgb: 120 113 108;
+  --ab-c-evidence-artifact-rgb: 3 105 161;
 }
 
 html.dark {

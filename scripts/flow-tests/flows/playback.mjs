@@ -83,6 +83,8 @@ export default [
       await page.waitForTimeout(1500);
       if (!(await versePlaying())) throw new Error('切到地图，金句停了');
       step('在地图上开始读经');
+      // 地图打开即星空态，媒体栏自动收起（JOSHUA 2026-12-27）；先展开再点播放坞
+      if (await h.hasButton(page, '展开媒体栏')) await h.tap(page, '展开媒体栏');
       await h.tap(page, '播放今日读经');
       await h.waitFor(async () => (await audio(page, h, FHL))?.paused === false, '读经没开始', 12000);
       await h.waitFor(async () => !(await versePlaying()), '读经开始了，金句还在念，两个声音叠在一起');
